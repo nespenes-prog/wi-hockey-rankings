@@ -1,0 +1,557 @@
+{
+"9644952": {
+"conf": "Badger",
+"g": "B",
+"name": "Baraboo/Portage"
+},
+"9644953": {
+"conf": "Badger",
+"g": "B",
+"name": "Beaver Dam"
+},
+"9644954": {
+"conf": "Badger",
+"g": "B",
+"name": "Madison Edgewood"
+},
+"9644955": {
+"conf": "Badger",
+"g": "B",
+"name": "Milton"
+},
+"9644956": {
+"conf": "Badger",
+"g": "B",
+"name": "Monroe"
+},
+"9644957": {
+"conf": "Badger",
+"g": "B",
+"name": "Monona Grove"
+},
+"9644958": {
+"conf": "Badger",
+"g": "B",
+"name": "McFarland"
+},
+"9644959": {
+"conf": "Badger",
+"g": "B",
+"name": "Oregon"
+},
+"9644960": {
+"conf": "Badger",
+"g": "B",
+"name": "Reedsburg/Wis. Dells"
+},
+"9644961": {
+"conf": "Badger",
+"g": "B",
+"name": "Sauk Prairie"
+},
+"9644962": {
+"conf": "Badger",
+"g": "B",
+"name": "South Central"
+},
+"9644963": {
+"conf": "Badger",
+"g": "B",
+"name": "Stoughton"
+},
+"9644964": {
+"conf": "Badger",
+"g": "B",
+"name": "Waunakee"
+},
+"9644968": {
+"conf": "Badgerland",
+"g": "B",
+"name": "Appleton United"
+},
+"9644969": {
+"conf": "Badgerland",
+"g": "B",
+"name": "Fond du Lac"
+},
+"9644971": {
+"conf": "Badgerland",
+"g": "B",
+"name": "Fond du Lac Springs"
+},
+"9644972": {
+"conf": "Badgerland",
+"g": "B",
+"name": "Fox Cities"
+},
+"9644974": {
+"conf": "Badgerland",
+"g": "B",
+"name": "Neenah/Hortonville/Menasha"
+},
+"9644975": {
+"conf": "Badgerland",
+"g": "B",
+"name": "Oshkosh"
+},
+"9644976": {
+"conf": "Badgerland",
+"g": "B",
+"name": "Waupun"
+},
+"9644978": {
+"conf": "Big Eight",
+"g": "B",
+"name": "Beloit Memorial"
+},
+"9644979": {
+"conf": "Big Eight",
+"g": "B",
+"name": "Janesville"
+},
+"9644981": {
+"conf": "Big Eight",
+"g": "B",
+"name": "Madison Memorial"
+},
+"9644982": {
+"conf": "Big Eight",
+"g": "B",
+"name": "Madison West"
+},
+"9644983": {
+"conf": "Big Eight",
+"g": "B",
+"name": "Middleton"
+},
+"9644984": {
+"conf": "Big Eight",
+"g": "B",
+"name": "Sun Prairie"
+},
+"9644985": {
+"conf": "Big Eight",
+"g": "B",
+"name": "Verona"
+},
+"9644987": {
+"conf": "Big Rivers",
+"g": "B",
+"name": "Chippewa Falls"
+},
+"9644990": {
+"conf": "Big Rivers",
+"g": "B",
+"name": "Eau Claire Memorial"
+},
+"9644991": {
+"conf": "Big Rivers",
+"g": "B",
+"name": "Eau Claire North"
+},
+"9644992": {
+"conf": "Big Rivers",
+"g": "B",
+"name": "Hudson"
+},
+"9644993": {
+"conf": "Big Rivers",
+"g": "B",
+"name": "Menomonie"
+},
+"9644994": {
+"conf": "Big Rivers",
+"g": "B",
+"name": "New Richmond"
+},
+"9644995": {
+"conf": "Big Rivers",
+"g": "B",
+"name": "Rice Lake"
+},
+"9644996": {
+"conf": "Big Rivers",
+"g": "B",
+"name": "River Falls"
+},
+"9644998": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "Arrowhead"
+},
+"9644999": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "Brookfield"
+},
+"9645001": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "Cedarburg"
+},
+"9645002": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "Homestead"
+},
+"9645003": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "Muskego"
+},
+"9645004": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "Kenosha"
+},
+"9645005": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "KMMO"
+},
+"9645006": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "Marquette"
+},
+"9645008": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "Waukesha"
+},
+"9645009": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "West Bend"
+},
+"9645010": {
+"conf": "Classic Eight",
+"g": "B",
+"name": "Whitefish Bay"
+},
+"9645013": {
+"conf": "Fox River Classic",
+"g": "B",
+"name": "Bay Area Storm"
+},
+"9645014": {
+"conf": "Fox River Classic",
+"g": "B",
+"name": "De Pere"
+},
+"9645015": {
+"conf": "Fox River Classic",
+"g": "B",
+"name": "Notre Dame"
+},
+"9645016": {
+"conf": "Fox River Classic",
+"g": "B",
+"name": "Sheboygan"
+},
+"9645017": {
+"conf": "Fox River Classic",
+"g": "B",
+"name": "Manitowoc"
+},
+"9645021": {
+"conf": "Great Northern",
+"g": "B",
+"name": "Antigo"
+},
+"9645023": {
+"conf": "Great Northern",
+"g": "B",
+"name": "Lakeland"
+},
+"9645024": {
+"conf": "Great Northern",
+"g": "B",
+"name": "Medford"
+},
+"9645025": {
+"conf": "Great Northern",
+"g": "B",
+"name": "Mosinee"
+},
+"9645026": {
+"conf": "Great Northern",
+"g": "B",
+"name": "Northland Pines"
+},
+"9645027": {
+"conf": "Great Northern",
+"g": "B",
+"name": "Rhinelander"
+},
+"9645028": {
+"conf": "Great Northern",
+"g": "B",
+"name": "Tomahawk"
+},
+"9645029": {
+"conf": "Great Northern",
+"g": "B",
+"name": "Waupaca"
+},
+"9645031": {
+"conf": "Middle Border",
+"g": "B",
+"name": "Amery"
+},
+"9645032": {
+"conf": "Middle Border",
+"g": "B",
+"name": "Ashland"
+},
+"9645033": {
+"conf": "Middle Border",
+"g": "B",
+"name": "Baldwin-Woodville"
+},
+"9645034": {
+"conf": "Middle Border",
+"g": "B",
+"name": "Hayward"
+},
+"9645035": {
+"conf": "Middle Border",
+"g": "B",
+"name": "Northwest Icemen"
+},
+"9645036": {
+"conf": "Middle Border",
+"g": "B",
+"name": "Regis/Altoona/McDonell"
+},
+"9645037": {
+"conf": "Middle Border",
+"g": "B",
+"name": "Somerset"
+},
+"9645038": {
+"conf": "Middle Border",
+"g": "B",
+"name": "Spooner"
+},
+"9645042": {
+"conf": "Western Wisconsin",
+"g": "B",
+"name": "Avalanche"
+},
+"9645044": {
+"conf": "Western Wisconsin",
+"g": "B",
+"name": "Black River Falls"
+},
+"9645045": {
+"conf": "Western Wisconsin",
+"g": "B",
+"name": "Onalaska/La Crosse"
+},
+"9645046": {
+"conf": "Western Wisconsin",
+"g": "B",
+"name": "Tomah/Sparta"
+},
+"9645047": {
+"conf": "Western Wisconsin",
+"g": "B",
+"name": "Viroqua"
+},
+"9645048": {
+"conf": "Western Wisconsin",
+"g": "B",
+"name": "West Salem"
+},
+"9645050": {
+"conf": "Wisconsin Valley",
+"g": "B",
+"name": "D.C. Everest"
+},
+"9645051": {
+"conf": "Wisconsin Valley",
+"g": "B",
+"name": "Marshfield"
+},
+"9645053": {
+"conf": "Wisconsin Valley",
+"g": "B",
+"name": "Stevens Point"
+},
+"9645055": {
+"conf": "Wisconsin Valley",
+"g": "B",
+"name": "Wausau West"
+},
+"9645056": {
+"conf": "Wisconsin Valley",
+"g": "B",
+"name": "Wisconsin Rapids"
+},
+"9645058": {
+"conf": "Independents",
+"g": "B",
+"name": "Chequamegon/Phillips/Butternut"
+},
+"9645059": {
+"conf": "Independents",
+"g": "B",
+"name": "Superior"
+},
+"9645060": {
+"conf": "Independents",
+"g": "B",
+"name": "WSFLG"
+},
+"9645063": {
+"conf": "Independents",
+"g": "B",
+"name": "Shawano/Bonduel"
+},
+"9645065": {
+"conf": "Independents",
+"g": "B",
+"name": "University School"
+},
+"9645396": {
+"conf": "Badger Conference",
+"g": "G",
+"name": "Badger Lightning"
+},
+"9645397": {
+"conf": "Badger Conference",
+"g": "G",
+"name": "Beaver Dam"
+},
+"9645398": {
+"conf": "Badger Conference",
+"g": "G",
+"name": "Icebergs"
+},
+"9645400": {
+"conf": "Badger Conference",
+"g": "G",
+"name": "Metro Lynx"
+},
+"9645401": {
+"conf": "Badger Conference",
+"g": "G",
+"name": "Bluebirds"
+},
+"9645402": {
+"conf": "Badger Conference",
+"g": "G",
+"name": "Cap City Cougars"
+},
+"9645403": {
+"conf": "Badger Conference",
+"g": "G",
+"name": "Viroqua"
+},
+"9645405": {
+"conf": "Big Rivers",
+"g": "G",
+"name": "CFM Sabers"
+},
+"9645406": {
+"conf": "Big Rivers",
+"g": "G",
+"name": "ECA Stars"
+},
+"9645407": {
+"conf": "Big Rivers",
+"g": "G",
+"name": "Hudson"
+},
+"9645408": {
+"conf": "Big Rivers",
+"g": "G",
+"name": "St. Croix Valley"
+},
+"9645409": {
+"conf": "Big Rivers",
+"g": "G",
+"name": "Western Wisconsin"
+},
+"9645411": {
+"conf": "Eastern Shores",
+"g": "G",
+"name": "Arrowhead"
+},
+"9645412": {
+"conf": "Eastern Shores",
+"g": "G",
+"name": "Bay Area"
+},
+"9645417": {
+"conf": "Eastern Shores",
+"g": "G",
+"name": "Brookfield"
+},
+"9645419": {
+"conf": "Eastern Shores",
+"g": "G",
+"name": "Fox Cities Stars"
+},
+"9645423": {
+"conf": "Eastern Shores",
+"g": "G",
+"name": "Lakeshore Lightning"
+},
+"9645425": {
+"conf": "Eastern Shores",
+"g": "G",
+"name": "USM Wildcats"
+},
+"9645427": {
+"conf": "Eastern Shores",
+"g": "G",
+"name": "Warbirds"
+},
+"9645431": {
+"conf": "Wisconsin Valley",
+"g": "G",
+"name": "Black River Falls"
+},
+"9645432": {
+"conf": "Wisconsin Valley",
+"g": "G",
+"name": "Central Wisconsin"
+},
+"9645433": {
+"conf": "Wisconsin Valley",
+"g": "G",
+"name": "Medford"
+},
+"9645434": {
+"conf": "Wisconsin Valley",
+"g": "G",
+"name": "Northland Pines"
+},
+"9645435": {
+"conf": "Wisconsin Valley",
+"g": "G",
+"name": "Wis Valley Union"
+},
+"9645437": {
+"conf": "Independents",
+"g": "G",
+"name": "Coulee Region"
+},
+"9645438": {
+"conf": "Independents",
+"g": "G",
+"name": "Hayward Co-Op"
+},
+"9645440": {
+"conf": "Independents",
+"g": "G",
+"name": "Superior Spartans"
+},
+"9691313": {
+"conf": "Great Northern",
+"g": "B",
+"name": "Merrill"
+}
+}
