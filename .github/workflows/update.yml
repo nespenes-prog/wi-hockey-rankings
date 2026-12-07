@@ -2,7 +2,8 @@ name: Update rankings
 
 on:
   schedule:
-    - cron: "7 16 * 11,12,1,2,3 *"   # 10:07 AM Central, November through March only (GitHub's clock is UTC)
+    - cron: "15 16 * 11,12,1,2,3 *"   # 10:15 AM Central, November through March only (GitHub's clock is UTC);
+                                      # the first step then waits a random 0-30 minutes, so it runs 10:15-10:45
   workflow_dispatch:         # adds a "Run workflow" button on the Actions tab
     inputs:
       full:
@@ -18,8 +19,14 @@ concurrency: rankings
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55
     steps:
+      - name: Random start time (scheduled runs only)
+        if: github.event_name == 'schedule'
+        run: |
+          WAIT=$(( RANDOM % 1801 ))
+          echo "Waiting $(( WAIT / 60 )) min $(( WAIT % 60 )) s before starting"
+          sleep $WAIT
       - uses: actions/checkout@v4
         with:
           ref: main
