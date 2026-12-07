@@ -87,8 +87,8 @@
 
   <script>
   (function () {
-    // Your GitHub Pages address goes here (see README step 6).
-    var DATA_URL = "https://YOUR-GITHUB-NAME.github.io/wi-hockey-rankings/data/rankings.json";
+    // Data file published by GitHub Pages each morning.
+    var DATA_URL = "https://nespenes-prog.github.io/wi-hockey-rankings/data/rankings.json";
 
     var root = document.getElementById("dchr");
     var $ = function (id) { return document.getElementById(id); };
@@ -261,7 +261,7 @@
       var u = new Date(d.updated);
       $("dchr-updated").textContent = "Updated " + u.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ".";
       drawAll();
-    }).catch(function (e) { $("dchr-lede").textContent = "Couldn't load the rankings data (" + e.message + "). Check the DATA_URL address at the bottom of this block."; });
+    }).catch(function (e) { $("dchr-lede").textContent = "Couldn't load the rankings data (" + e.message + "). If the morning job hasn't published yet, try again in a few minutes."; });
   })();
   </script>
 </div>
