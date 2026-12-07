@@ -34,6 +34,9 @@
     #dchr details { margin-top: 18px; font-size: 14px; line-height: 1.5; color: #333; }
     #dchr details summary { cursor: pointer; color: #2B7BB9; font-weight: 600; }
     #dchr a { color: #2B7BB9; }
+    #dchr th[data-tip] { cursor: help; }
+    #dchr .dchr-q { display: inline-block; width: 14px; height: 14px; line-height: 14px; margin-left: 4px; border-radius: 50%; background: #E5E5E5; color: #1F4E79; font-size: 10px; font-weight: 700; text-align: center; vertical-align: 1px; }
+    #dchr .dchr-pop { position: fixed; z-index: 99999; max-width: 280px; background: #1F4E79; color: #fff; font-size: 13px; font-weight: 400; line-height: 1.45; padding: 10px 12px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); white-space: normal; text-align: left; pointer-events: none; }
   </style>
 
   <h2>Area High School Hockey Power Rankings</h2>
@@ -45,8 +48,10 @@
       <button type="button" data-g="B" aria-pressed="true">Boys</button>
       <button type="button" data-g="G" aria-pressed="false">Girls</button>
     </div>
-    <div class="dchr-seg" role="group" aria-label="Scope">
+    <div class="dchr-seg" role="group" aria-label="Which teams">
       <button type="button" data-scope="area" aria-pressed="true">Our area</button>
+      <button type="button" data-scope="Badger" data-only="B" aria-pressed="false">Badger</button>
+      <button type="button" data-scope="Big Eight" data-only="B" aria-pressed="false">Big Eight</button>
       <button type="button" data-scope="state" aria-pressed="false">Statewide</button>
     </div>
     <select id="dchr-week" aria-label="Rankings as of"></select>
@@ -57,7 +62,7 @@
   <div class="dchr-card">
     <div class="dchr-scroll">
       <table>
-        <thead><tr><th class="n">State #</th><th class="n">Area #</th><th class="n">Move</th><th>Team</th><th>Conf.</th><th>Record</th><th class="n">Rating</th><th class="n">Sched. strength</th><th class="n">Goal rating</th></tr></thead>
+        <thead><tr><th class="n">State #</th><th class="n" id="dchr-col2">Area #</th><th class="n" data-tip="Change in statewide rank since the previous week. &#x25B2; = moved up, &#x25BC; = moved down, &#x201C;new&#x201D; = first week with a game.">Move<span class="dchr-q">?</span></th><th>Team</th><th>Conf.</th><th>Record</th><th class="n" data-tip="Power rating (KRACH). Built from who beat whom and how strong those opponents are. Score margins don&#x2019;t count, so running up the score earns nothing. 100 = an average team. A team rated twice as high as another is expected to win about 2 of 3 meetings.">Rating<span class="dchr-q">?</span></th><th class="n" data-tip="Strength of schedule: the average rating of the opponents this team has played so far. 100 = an average opponent. Higher means a tougher schedule, which is why a team with losses can still rank well.">Sched. strength<span class="dchr-q">?</span></th><th class="n" data-tip="A second opinion based on scores: how many goals per game better (+) or worse (&#x2212;) than an average team, adjusted for opponents. Each game counts at most a 5-goal margin so blowouts don&#x2019;t skew it. When this and Rating disagree, a team has likely been lucky or unlucky in close games.">Goal rating<span class="dchr-q">?</span></th></tr></thead>
         <tbody id="dchr-table" class="dchr-click"></tbody>
       </table>
     </div>
@@ -99,22 +104,26 @@
     function fmtDate(s) { var d = new Date(s + "T12:00:00"); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
     function G() { return D.genders[S.g] || { weeks: [], results: [], upcoming: [], area: [] }; }
     function area() { return new Set(G().area); }
+    function isConf() { return S.scope !== "area" && S.scope !== "state"; }
+    function inScope(x) { return S.scope === "state" ? true : S.scope === "area" ? area().has(x.id) : ((D.conf && D.conf[x.id]) === S.scope); }
     function weekObj() { var w = G().weeks; if (!w.length) return null; return w.find(function (x) { return x.through === S.week; }) || w[w.length - 1]; }
     function rows() { var w = weekObj(); return w ? w.rows : []; }
     function selTeam() {
       var r = rows(), a = area();
       if (S.team && r.some(function (x) { return x.id === S.team; })) return S.team;
-      var f = r.find(function (x) { return a.has(x.id); }) || r[0];
+      var f = r.find(function (x) { return S.scope !== "state" && inScope(x); }) || r.find(function (x) { return a.has(x.id); }) || r[0];
       return f ? f.id : null;
     }
     function weekLabel(w) { return (w.live ? "Live \u00B7 thru " : "Week ending ") + fmtDate(w.through); }
 
     function drawLede() {
       var r = rows(), a = area(), lede = $("dchr-lede");
-      var top = r.find(function (x) { return a.has(x.id); });
-      if (!top) { lede.textContent = "No area results yet."; return; }
-      var mover = r.filter(function (x) { return a.has(x.id) && x.chg > 0; }).sort(function (p, q) { return q.chg - p.chg; })[0];
-      lede.textContent = name(top.id) + " is the top-rated area " + (S.g === "B" ? "boys" : "girls") + " team, #" + top.rk + " of " + r.length + " statewide." +
+      var pool = function (x) { return isConf() ? inScope(x) : a.has(x.id); };
+      var grp = isConf() ? S.scope + " Conference" : "area " + (S.g === "B" ? "boys" : "girls");
+      var top = r.find(pool);
+      if (!top) { lede.textContent = "No " + grp + " results yet."; return; }
+      var mover = r.filter(function (x) { return pool(x) && x.chg > 0; }).sort(function (p, q) { return q.chg - p.chg; })[0];
+      lede.textContent = name(top.id) + " is the top-rated " + grp + " team, #" + top.rk + " of " + r.length + " statewide." +
         (mover ? " Biggest climb in the latest update: " + name(mover.id) + " (up " + mover.chg + ")." : "");
       var thin = r.filter(function (x) { return x.w + x.l + x.t < 3; }).length;
       $("dchr-note").hidden = thin < r.length / 3;
@@ -129,13 +138,14 @@
     function drawTable() {
       var tb = $("dchr-table"); tb.innerHTML = "";
       var a = area(), sel = selTeam();
-      var r = rows().filter(function (x) { return S.scope === "state" || a.has(x.id); });
+      var r = rows().filter(inScope);
+      $("dchr-col2").textContent = isConf() ? "Conf #" : "Area #";
       if (!r.length) { var td = el("td", "dchr-muted", "No results yet."); td.colSpan = 9; tb.appendChild(el("tr")).appendChild(td); }
-      r.forEach(function (x) {
+      r.forEach(function (x, idx) {
         var tr = el("tr");
         if (x.id === sel) tr.className = "dchr-sel"; else if (x.w + x.l + x.t < 3) tr.className = "dchr-thin";
         function c(t, cls) { var td = el("td", cls, t); tr.appendChild(td); return td; }
-        c(x.rk, "n"); c(x.ark || "", "n");
+        c(x.rk, "n"); c(isConf() ? idx + 1 : (x.ark || ""), "n");
         if (x.chg == null) c("new", "n flat"); else if (x.chg > 0) c("\u25B2" + x.chg, "n up"); else if (x.chg < 0) c("\u25BC" + (-x.chg), "n down"); else c("\u2013", "n flat");
         var t = c(name(x.id)); t.style.fontWeight = 600;
         if (S.scope === "state" && a.has(x.id)) t.appendChild(el("span", "dchr-tag", "area"));
@@ -145,7 +155,7 @@
         tb.appendChild(tr);
       });
       var have = new Set(rows().map(function (x) { return x.id; }));
-      var miss = G().area.filter(function (id) { return !have.has(id) && D.names[id]; }).map(name).sort();
+      var miss = G().area.filter(function (id) { return !have.has(id) && D.names[id] && (!isConf() || (D.conf && D.conf[id]) === S.scope); }).map(name).sort();
       $("dchr-unplayed").textContent = miss.length ? "No results yet: " + miss.join(", ") + "." : "";
     }
 
@@ -153,12 +163,12 @@
       var box = $("dchr-chart"); box.innerHTML = "";
       var weeks = G().weeks, a = area(), sel = selTeam(), cur = rows();
       if (!weeks.length) return;
-      var ids = (S.scope === "area" ? cur.filter(function (x) { return a.has(x.id); }) : cur.slice(0, 15)).map(function (x) { return x.id; });
+      var ids = (S.scope === "state" ? cur.slice(0, 15) : cur.filter(inScope)).map(function (x) { return x.id; });
       if (sel && ids.indexOf(sel) < 0) ids.push(sel);
       var series = ids.map(function (id) {
         return { id: id, pts: weeks.map(function (w, i) { var r = w.rows.find(function (x) { return x.id === id; }); return r ? { i: i, rk: r.rk, rec: r.w + "-" + r.l + "-" + r.t, w: w } : null; }).filter(Boolean) };
       });
-      var W = box.clientWidth || 400, labelled = S.scope === "area" ? ids.length : 1;
+      var W = box.clientWidth || 400, labelled = S.scope !== "state" ? ids.length : 1;
       var H = Math.max(300, labelled * 14 + 50), m = { t: 12, r: 125, b: 26, l: 36 };
       var maxR = 1; series.forEach(function (s) { s.pts.forEach(function (p) { maxR = Math.max(maxR, p.rk); }); });
       maxR = Math.ceil(maxR / 5) * 5;
@@ -196,7 +206,7 @@
           c.addEventListener("mouseleave", function () { tip.style.display = "none"; });
         });
       });
-      var labs = series.filter(function (s) { return s.pts.length && (s.id === sel || S.scope === "area"); }).map(function (s) {
+      var labs = series.filter(function (s) { return s.pts.length && (s.id === sel || S.scope !== "state"); }).map(function (s) {
         var p = s.pts[s.pts.length - 1]; return { s: s, x: X(p.i) + 9, y0: Y(p.rk) + 4, y: Y(p.rk) + 4 };
       }).sort(function (p, q) { return p.y0 - q.y0; });
       for (var i = 1; i < labs.length; i++) labs[i].y = Math.max(labs[i].y, labs[i - 1].y + 14);
@@ -247,12 +257,34 @@
 
     function drawAll() {
       root.querySelectorAll("[data-g]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-g") === S.g)); });
-      root.querySelectorAll("[data-scope]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-scope") === S.scope)); });
+      root.querySelectorAll("[data-scope]").forEach(function (b) {
+        var only = b.getAttribute("data-only");
+        b.hidden = !!only && only !== S.g;
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-scope") === S.scope));
+      });
       drawWeeks(); drawLede(); drawTable(); drawChart(); drawTeam();
     }
 
-    root.querySelectorAll("[data-g]").forEach(function (b) { b.addEventListener("click", function () { S.g = b.getAttribute("data-g"); S.team = null; S.week = null; drawAll(); }); });
-    root.querySelectorAll("[data-scope]").forEach(function (b) { b.addEventListener("click", function () { S.scope = b.getAttribute("data-scope"); drawAll(); }); });
+    root.querySelectorAll("[data-g]").forEach(function (b) { b.addEventListener("click", function () { S.g = b.getAttribute("data-g"); S.team = null; S.week = null; if (isConf()) S.scope = "area"; drawAll(); }); });
+    root.querySelectorAll("[data-scope]").forEach(function (b) { b.addEventListener("click", function () { S.scope = b.getAttribute("data-scope"); S.team = null; drawAll(); }); });
+    var pop = null;
+    function showTip(th) {
+      hideTip();
+      pop = el("div", "dchr-pop", th.getAttribute("data-tip")); root.appendChild(pop);
+      var b = th.getBoundingClientRect(), w = pop.offsetWidth;
+      var left = Math.max(8, Math.min(b.right - w, window.innerWidth - w - 8));
+      pop.style.left = left + "px"; pop.style.top = (b.bottom + 6) + "px";
+    }
+    function hideTip() { if (pop) { pop.remove(); pop = null; } }
+    root.querySelectorAll("th[data-tip]").forEach(function (th) {
+      th.setAttribute("tabindex", "0");
+      th.addEventListener("mouseenter", function () { showTip(th); });
+      th.addEventListener("mouseleave", hideTip);
+      th.addEventListener("focus", function () { showTip(th); });
+      th.addEventListener("blur", hideTip);
+      th.addEventListener("click", function () { if (pop) hideTip(); else showTip(th); });
+    });
+    window.addEventListener("scroll", hideTip, true);
     $("dchr-week").addEventListener("change", function (e) { S.week = e.target.value; drawAll(); });
     var lastW = 0; window.addEventListener("resize", function () { if (D && Math.abs(window.innerWidth - lastW) > 40) { lastW = window.innerWidth; drawChart(); } });
 
