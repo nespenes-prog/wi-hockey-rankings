@@ -43,6 +43,10 @@ GHOST_RATING = 100.0  # every team gets one virtual tie vs. an average team
 GOAL_CAP = 5          # cap goal differential per game for the goal rating
 GOAL_RIDGE = 2.0      # pulls the goal rating toward 0 for teams with few games
 
+# Projected scores (Poisson attack/defense model)
+SCORE_GOAL_CAP = 8      # count at most 8 goals per team per game (blowouts)
+SCORE_PRIOR_GAMES = 3   # every team starts as if it had played 3 average games
+
 # Backup list of area team ids (from the 2026-27 standings), used only if the
 # standings page can't be read.
 AREA_TEAM_IDS = {

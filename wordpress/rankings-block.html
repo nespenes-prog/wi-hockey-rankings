@@ -85,14 +85,16 @@
       <div class="dchr-sub">Results</div>
       <div class="dchr-scroll"><table><tbody id="dchr-results"></tbody></table></div>
       <div class="dchr-sub">Next up</div>
-      <div class="dchr-scroll"><table><tbody id="dchr-next"></tbody></table></div>
+      <div class="dchr-scroll"><table>
+        <thead><tr><th>Date</th><th>Opponent</th><th class="n" data-tip="Chance of winning, from the two teams&#x2019; Ratings: team rating &#xF7; (team rating + opponent rating).">Win chance<span class="dchr-q">?</span></th><th class="n" data-tip="Projected score: the average number of goals each team would be expected to score, based on how many goals each team has scored and allowed so far, adjusted for opponents. Shown with decimals because it&#x2019;s an average, not a final score. Early in the season, these swing a lot.">Proj. score<span class="dchr-q">?</span></th></tr></thead>
+        <tbody id="dchr-next"></tbody></table></div>
     </div>
   </div>
 
   <details>
     <summary>How the ratings work</summary>
     <p><b>Rating (KRACH)</b> is the college-hockey method: the strength numbers that best explain who beat whom. Beating a strong team helps a lot, beating a weak one helps a little, and margin of victory doesn't count. A rating twice another team's means it's expected to win about 2 of 3 meetings. Each team also gets one imaginary tie against an average (100) team so a perfect start can't produce an infinite rating.</p>
-    <p><b>Schedule strength</b> is the average rating of opponents played. <b>Goal rating</b> is a second opinion: goals per game better than an average team, adjusted for opponents (each game capped at &#xB1;5). <b>Win chance</b> = team rating &#xF7; (team rating + opponent rating). Out-of-state opponents count in the math but aren't ranked. Boys divisions follow the WIAA's 2026&#x2013;27 tournament assignments; the girls have a single division.</p>
+    <p><b>Schedule strength</b> is the average rating of opponents played. <b>Goal rating</b> is a second opinion: goals per game better than an average team, adjusted for opponents (each game capped at &#xB1;5). <b>Win chance</b> = team rating &#xF7; (team rating + opponent rating). <b>Projected score</b> uses a separate goals model: each team gets an attack strength (goals scored compared with what its opponents usually allow) and a defense strength (goals allowed compared with what its opponents usually score), and the projection multiplies the league-average score by one team&#x2019;s attack and the other&#x2019;s defense. Each team starts as if it had played three average games, and each game counts at most 8 goals per team, so early results and blowouts don&#x2019;t swing it too far. Out-of-state opponents count in the math but aren't ranked. Boys divisions follow the WIAA's 2026&#x2013;27 tournament assignments; the girls have a single division.</p>
   </details>
 
   <script>
@@ -254,7 +256,7 @@
       });
       var nb = $("dchr-next"); nb.innerHTML = "";
       var up = G().upcoming.filter(function (g) { return g[1] === id || g[2] === id; }).slice(0, 6);
-      if (!up.length) { var td2 = el("td", "dchr-muted", id && area().has(id) ? "No games scheduled." : "Schedules are loaded for area teams only."); nb.appendChild(el("tr")).appendChild(td2); }
+      if (!up.length) { var td2 = el("td", "dchr-muted", id && area().has(id) ? "No games scheduled." : "Schedules are loaded for area teams only."); td2.colSpan = 4; nb.appendChild(el("tr")).appendChild(td2); }
       up.forEach(function (g) {
         var home = g[2] === id, opp = home ? g[1] : g[2], tr = el("tr");
         tr.appendChild(el("td", null, fmtDate(g[0])));
@@ -266,7 +268,15 @@
           var bar = el("span", "dchr-bar"), f = el("span"); f.style.width = p + "%"; f.style.background = p >= 50 ? "#1E7B4A" : "#B42318";
           bar.appendChild(f); td.appendChild(bar); td.appendChild(document.createTextNode(p + "%"));
         }
-        tr.appendChild(td); nb.appendChild(tr);
+        tr.appendChild(td);
+        var xs = el("td", "n");
+        if (g[4] == null || g[5] == null) { xs.textContent = "\u2013"; xs.className = "n flat"; }
+        else {
+          var mine = home ? g[5] : g[4], theirs = home ? g[4] : g[5];
+          xs.textContent = mine.toFixed(1) + "\u2013" + theirs.toFixed(1);
+          xs.className = "n " + (mine > theirs ? "up" : mine < theirs ? "down" : "flat");
+        }
+        tr.appendChild(xs); nb.appendChild(tr);
       });
     }
 

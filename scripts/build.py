@@ -41,6 +41,27 @@ def goal_rating(games):
         if done: break
     return R
 
+def score_model(games):
+    """Attack and defense strengths so that expected goals = avg * attack(team) * defense(opponent).
+    Each team is pulled toward average by SCORE_PRIOR_GAMES imaginary average games."""
+    teams = sorted({t for x in games for t in (x["a"], x["h"])})
+    sides = [(x["a"], x["h"], min(x["ag"], C.SCORE_GOAL_CAP)) for x in games] + \
+            [(x["h"], x["a"], min(x["hg"], C.SCORE_GOAL_CAP)) for x in games]
+    avg = sum(g for _, _, g in sides) / len(sides)
+    att = {t: 1.0 for t in teams}; dfn = {t: 1.0 for t in teams}
+    k = C.SCORE_PRIOR_GAMES
+    for _ in range(300):
+        gf = defaultdict(float); ef = defaultdict(float); ga = defaultdict(float); ea = defaultdict(float)
+        for t, o, g in sides:
+            gf[t] += g; ef[t] += avg * dfn[o]
+            ga[o] += g; ea[o] += avg * att[t]
+        new_att = {t: (gf[t] + k * avg) / (ef[t] + k * avg) for t in teams}
+        new_dfn = {t: (ga[t] + k * avg) / (ea[t] + k * avg) for t in teams}
+        done = max(max(abs(new_att[t] - att[t]), abs(new_dfn[t] - dfn[t])) for t in teams) < 1e-9
+        att, dfn = new_att, new_dfn
+        if done: break
+    return avg, att, dfn
+
 def record(games, t):
     w = l = tie = 0
     for x in games:
@@ -92,6 +113,9 @@ def main():
             prev = {r["id"]: r["rk"] for r in rows}
             weeks.append(dict(through=c.isoformat(), live=(c == latest and c.weekday() != 6), rows=rows))
         K, _ = krach(played)
+        avg, att, dfn = score_model(played)
+        def xg(t, o):  # expected goals for t against o; unplayed teams count as average
+            return round(avg * att.get(t, 1.0) * dfn.get(o, 1.0), 1)
         results = sorted(([x["date"], x["a"], x["h"], x["ag"], x["hg"], int(x["ot"])] for x in played), reverse=True)
         upcoming = []
         for x in sorted((x for x in games if x["g"] == g and x["ag"] is None and dt.date.fromisoformat(x["date"]) >= today), key=lambda x: x["date"]):
@@ -100,7 +124,7 @@ def main():
             tbd = a == "?" or h == "?" or "TBD" in (x["a_name"] + x["h_name"]).upper()
             ka, kh = K.get(a, C.GHOST_RATING), K.get(h, C.GHOST_RATING)  # unplayed teams count as average
             ph = None if tbd else round(kh / (ka + kh), 3)
-            upcoming.append([x["date"], a, h, ph])
+            upcoming.append([x["date"], a, h, ph, None if tbd else xg(a, h), None if tbd else xg(h, a)])
             names.setdefault(a, x["a_name"]); names.setdefault(h, x["h_name"])
         unknown = sorted({names.get(t, t) for x in played for t in (x["a"], x["h"]) if not t.startswith("x") and ranked_ok is not None and t not in ranked_ok})
         if unknown:
