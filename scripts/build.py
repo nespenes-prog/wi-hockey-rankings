@@ -108,6 +108,7 @@ def main():
         out["genders"][g] = dict(weeks=weeks, results=results, upcoming=upcoming, area=sorted(area))
     out["names"] = {t: n for t, n in names.items() if t}
     out["conf"] = {tid: t.get("conf", "") for tid, t in teams.items()}
+    out["div"] = {tid: (2 if tid in C.DIVISION2_TEAM_IDS else 1) for tid, t in teams.items() if t.get("g") == "B"}
     (DATA / "rankings.json").write_text(json.dumps(out, separators=(",", ":")))
     for w in out["warnings"]:
         print("WARNING:", w)

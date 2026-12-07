@@ -50,3 +50,42 @@ AREA_TEAM_IDS = {
          "9644978 9644979 9644981 9644982 9644983 9644984 9644985".split(),
     "G": "9645396 9645397 9645398 9645400 9645401 9645402 9645403".split(),
 }
+
+# WIAA boys Division 2 teams for 2026-27, from the WIAA's Division 2 assignments
+# (wiaawi.org, d2bhockeyassignments26-27.pdf), matched to this site's team ids.
+# Every other ranked Wisconsin boys team is Division 1. Girls have one division.
+# Update each fall when the WIAA posts new assignments.
+DIVISION2_TEAM_IDS = {
+    "9645032",  # Ashland/Hurley/Ironwood/Washburn
+    "9645021",  # Antigo/Wittenberg-Birnamwood
+    "9645058",  # Chequamegon/Butternut/Phillips
+    "9691313",  # Merrill
+    "9645034",  # Hayward/Lac Courte Oreilles
+    "9645025",  # Mosinee
+    "9645023",  # Lakeland
+    "9645061",  # Pacelli co-op
+    "9645024",  # Medford co-op
+    "9644971",  # Saint Mary's Springs (Fond du Lac Springs)
+    "9645026",  # Northland Pines
+    "9645063",  # Shawano/Bonduel
+    "9645027",  # Rhinelander co-op
+    "9645029",  # Waupaca
+    "9645038",  # Spooner/Shell Lake
+    "9645056",  # Wisconsin Rapids Lincoln
+    "9645033",  # Baldwin-Woodville/Saint Croix Central
+    "9644952",  # Baraboo/Portage
+    "9645035",  # Northwest Icemen (Barron/Bloomer/Cameron/Chetek-Weyerhaeuser/Cumberland/Turtle Lake)
+    "9645044",  # Black River Falls co-op
+    "9645060",  # WSFLG (Luck/Frederic/Grantsburg/Siren/Webster)
+    "9645001",  # Cedarburg
+    "9644993",  # Menomonie
+    "9644958",  # McFarland
+    "9644994",  # New Richmond
+    "9644961",  # Sauk Prairie/Wisconsin Heights
+    "9644995",  # Rice Lake
+    "9645047",  # Viroqua co-op
+    "9644996",  # River Falls
+    "9644976",  # Waupun
+    "9645037",  # Somerset/Saint Croix Falls
+    "9645048",  # West Salem/Bangor
+}

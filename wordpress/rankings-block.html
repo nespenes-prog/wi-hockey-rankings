@@ -54,6 +54,11 @@
       <button type="button" data-scope="Big Eight" data-only="B" aria-pressed="false">Big Eight</button>
       <button type="button" data-scope="state" aria-pressed="false">Statewide</button>
     </div>
+    <select id="dchr-div" aria-label="WIAA division" hidden>
+      <option value="">All divisions</option>
+      <option value="1">Division 1</option>
+      <option value="2">Division 2</option>
+    </select>
     <select id="dchr-week" aria-label="Rankings as of"></select>
   </div>
 
@@ -62,7 +67,7 @@
   <div class="dchr-card">
     <div class="dchr-scroll">
       <table>
-        <thead><tr><th class="n">State #</th><th class="n" id="dchr-col2">Area #</th><th class="n" data-tip="Change in statewide rank since the previous week. &#x25B2; = moved up, &#x25BC; = moved down, &#x201C;new&#x201D; = first week with a game.">Move<span class="dchr-q">?</span></th><th>Team</th><th>Conf.</th><th>Record</th><th class="n" data-tip="Power rating (KRACH). Built from who beat whom and how strong those opponents are. Score margins don&#x2019;t count, so running up the score earns nothing. 100 = an average team. A team rated twice as high as another is expected to win about 2 of 3 meetings.">Rating<span class="dchr-q">?</span></th><th class="n" data-tip="Strength of schedule: the average rating of the opponents this team has played so far. 100 = an average opponent. Higher means a tougher schedule, which is why a team with losses can still rank well.">Sched. strength<span class="dchr-q">?</span></th><th class="n" data-tip="A second opinion based on scores: how many goals per game better (+) or worse (&#x2212;) than an average team, adjusted for opponents. Each game counts at most a 5-goal margin so blowouts don&#x2019;t skew it. When this and Rating disagree, a team has likely been lucky or unlucky in close games.">Goal rating<span class="dchr-q">?</span></th></tr></thead>
+        <thead><tr><th class="n">State #</th><th class="n" id="dchr-col2">Area #</th><th class="n" data-tip="Change in statewide rank since the previous week. &#x25B2; = moved up, &#x25BC; = moved down, &#x201C;new&#x201D; = first week with a game.">Move<span class="dchr-q">?</span></th><th>Team</th><th>Conf.</th><th class="n" id="dchr-divcol">Div.</th><th>Record</th><th class="n" data-tip="Power rating (KRACH). Built from who beat whom and how strong those opponents are. Score margins don&#x2019;t count, so running up the score earns nothing. 100 = an average team. A team rated twice as high as another is expected to win about 2 of 3 meetings.">Rating<span class="dchr-q">?</span></th><th class="n" data-tip="Strength of schedule: the average rating of the opponents this team has played so far. 100 = an average opponent. Higher means a tougher schedule, which is why a team with losses can still rank well.">Sched. strength<span class="dchr-q">?</span></th><th class="n" data-tip="A second opinion based on scores: how many goals per game better (+) or worse (&#x2212;) than an average team, adjusted for opponents. Each game counts at most a 5-goal margin so blowouts don&#x2019;t skew it. When this and Rating disagree, a team has likely been lucky or unlucky in close games.">Goal rating<span class="dchr-q">?</span></th></tr></thead>
         <tbody id="dchr-table" class="dchr-click"></tbody>
       </table>
     </div>
@@ -87,7 +92,7 @@
   <details>
     <summary>How the ratings work</summary>
     <p><b>Rating (KRACH)</b> is the college-hockey method: the strength numbers that best explain who beat whom. Beating a strong team helps a lot, beating a weak one helps a little, and margin of victory doesn't count. A rating twice another team's means it's expected to win about 2 of 3 meetings. Each team also gets one imaginary tie against an average (100) team so a perfect start can't produce an infinite rating.</p>
-    <p><b>Schedule strength</b> is the average rating of opponents played. <b>Goal rating</b> is a second opinion: goals per game better than an average team, adjusted for opponents (each game capped at &#xB1;5). <b>Win chance</b> = team rating &#xF7; (team rating + opponent rating). Out-of-state opponents count in the math but aren't ranked.</p>
+    <p><b>Schedule strength</b> is the average rating of opponents played. <b>Goal rating</b> is a second opinion: goals per game better than an average team, adjusted for opponents (each game capped at &#xB1;5). <b>Win chance</b> = team rating &#xF7; (team rating + opponent rating). Out-of-state opponents count in the math but aren't ranked. Boys divisions follow the WIAA's 2026&#x2013;27 tournament assignments; the girls have a single division.</p>
   </details>
 
   <script>
@@ -97,7 +102,7 @@
 
     var root = document.getElementById("dchr");
     var $ = function (id) { return document.getElementById(id); };
-    var S = { g: "B", scope: "area", week: null, team: null }, D = null;
+    var S = { g: "B", scope: "area", div: "", week: null, team: null }, D = null;
 
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     function name(id) { return (D.names && D.names[id]) || (id ? String(id).replace(/^x/, "") : "TBD"); }
@@ -105,7 +110,13 @@
     function G() { return D.genders[S.g] || { weeks: [], results: [], upcoming: [], area: [] }; }
     function area() { return new Set(G().area); }
     function isConf() { return S.scope !== "area" && S.scope !== "state"; }
-    function inScope(x) { return S.scope === "state" ? true : S.scope === "area" ? area().has(x.id) : ((D.conf && D.conf[x.id]) === S.scope); }
+    function hasDiv() { return S.g === "B" && D && D.div; }
+    function divOf(id) { return hasDiv() ? D.div[id] : null; }
+    function inScope(x) {
+      if (S.div && hasDiv() && String(divOf(x.id)) !== S.div) return false;
+      return S.scope === "state" ? true : S.scope === "area" ? area().has(x.id) : ((D.conf && D.conf[x.id]) === S.scope);
+    }
+    function rankedView() { return isConf() || (S.div && hasDiv()); }
     function weekObj() { var w = G().weeks; if (!w.length) return null; return w.find(function (x) { return x.through === S.week; }) || w[w.length - 1]; }
     function rows() { var w = weekObj(); return w ? w.rows : []; }
     function selTeam() {
@@ -118,8 +129,9 @@
 
     function drawLede() {
       var r = rows(), a = area(), lede = $("dchr-lede");
-      var pool = function (x) { return isConf() ? inScope(x) : a.has(x.id); };
-      var grp = isConf() ? S.scope + " Conference" : "area " + (S.g === "B" ? "boys" : "girls");
+      var pool = function (x) { return (isConf() || (S.div && hasDiv())) ? inScope(x) : a.has(x.id); };
+      var dv = (S.div && hasDiv()) ? "Division " + S.div + " " : "";
+      var grp = isConf() ? dv + S.scope + " Conference" : (S.scope === "state" && dv ? dv + "boys" : dv + "area " + (S.g === "B" ? "boys" : "girls"));
       var top = r.find(pool);
       if (!top) { lede.textContent = "No " + grp + " results yet."; return; }
       var mover = r.filter(function (x) { return pool(x) && x.chg > 0; }).sort(function (p, q) { return q.chg - p.chg; })[0];
@@ -139,23 +151,26 @@
       var tb = $("dchr-table"); tb.innerHTML = "";
       var a = area(), sel = selTeam();
       var r = rows().filter(inScope);
-      $("dchr-col2").textContent = isConf() ? "Conf #" : "Area #";
-      if (!r.length) { var td = el("td", "dchr-muted", "No results yet."); td.colSpan = 9; tb.appendChild(el("tr")).appendChild(td); }
+      $("dchr-col2").textContent = isConf() ? "Conf #" : (S.div && hasDiv() && S.scope === "state") ? "Div #" : "Area #";
+      $("dchr-divcol").hidden = !hasDiv();
+      if (!r.length) { var td = el("td", "dchr-muted", "No results yet."); td.colSpan = 10; tb.appendChild(el("tr")).appendChild(td); }
       r.forEach(function (x, idx) {
         var tr = el("tr");
         if (x.id === sel) tr.className = "dchr-sel"; else if (x.w + x.l + x.t < 3) tr.className = "dchr-thin";
         function c(t, cls) { var td = el("td", cls, t); tr.appendChild(td); return td; }
-        c(x.rk, "n"); c(isConf() ? idx + 1 : (x.ark || ""), "n");
+        c(x.rk, "n"); c(rankedView() ? idx + 1 : (x.ark || ""), "n");
         if (x.chg == null) c("new", "n flat"); else if (x.chg > 0) c("\u25B2" + x.chg, "n up"); else if (x.chg < 0) c("\u25BC" + (-x.chg), "n down"); else c("\u2013", "n flat");
         var t = c(name(x.id)); t.style.fontWeight = 600;
         if (S.scope === "state" && a.has(x.id)) t.appendChild(el("span", "dchr-tag", "area"));
-        c((D.conf && D.conf[x.id]) || ""); c(x.w + "-" + x.l + "-" + x.t); c(x.k, "n"); c(x.sos, "n");
+        c((D.conf && D.conf[x.id]) || "");
+        if (hasDiv()) c(divOf(x.id) ? "D" + divOf(x.id) : "", "n");
+        c(x.w + "-" + x.l + "-" + x.t); c(x.k, "n"); c(x.sos, "n");
         c((x.gr > 0 ? "+" : "") + x.gr.toFixed(2), "n");
         tr.addEventListener("click", function () { S.team = x.id; drawAll(); });
         tb.appendChild(tr);
       });
       var have = new Set(rows().map(function (x) { return x.id; }));
-      var miss = G().area.filter(function (id) { return !have.has(id) && D.names[id] && (!isConf() || (D.conf && D.conf[id]) === S.scope); }).map(name).sort();
+      var miss = G().area.filter(function (id) { return !have.has(id) && D.names[id] && (!isConf() || (D.conf && D.conf[id]) === S.scope) && (!S.div || !hasDiv() || String(divOf(id)) === S.div); }).map(name).sort();
       $("dchr-unplayed").textContent = miss.length ? "No results yet: " + miss.join(", ") + "." : "";
     }
 
@@ -262,10 +277,11 @@
         b.hidden = !!only && only !== S.g;
         b.setAttribute("aria-pressed", String(b.getAttribute("data-scope") === S.scope));
       });
+      var ds = $("dchr-div"); ds.hidden = !hasDiv(); ds.value = S.div;
       drawWeeks(); drawLede(); drawTable(); drawChart(); drawTeam();
     }
 
-    root.querySelectorAll("[data-g]").forEach(function (b) { b.addEventListener("click", function () { S.g = b.getAttribute("data-g"); S.team = null; S.week = null; if (isConf()) S.scope = "area"; drawAll(); }); });
+    root.querySelectorAll("[data-g]").forEach(function (b) { b.addEventListener("click", function () { S.g = b.getAttribute("data-g"); S.team = null; S.week = null; if (isConf()) S.scope = "area"; if (S.g !== "B") S.div = ""; drawAll(); }); });
     root.querySelectorAll("[data-scope]").forEach(function (b) { b.addEventListener("click", function () { S.scope = b.getAttribute("data-scope"); S.team = null; drawAll(); }); });
     var pop = null;
     function showTip(th) {
@@ -285,6 +301,7 @@
       th.addEventListener("click", function () { if (pop) hideTip(); else showTip(th); });
     });
     window.addEventListener("scroll", hideTip, true);
+    $("dchr-div").addEventListener("change", function (e) { S.div = e.target.value; S.team = null; drawAll(); });
     $("dchr-week").addEventListener("change", function (e) { S.week = e.target.value; drawAll(); });
     var lastW = 0; window.addEventListener("resize", function () { if (D && Math.abs(window.innerWidth - lastW) > 40) { lastW = window.innerWidth; drawChart(); } });
 
