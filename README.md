@@ -1,6 +1,6 @@
 # Wisconsin HS hockey power rankings
 
-Every morning at about 5 AM Central, GitHub runs `scripts/scrape.py` (results and
+Every morning at about 10 AM Central, GitHub runs `scripts/scrape.py` (results and
 schedules from wisconsinprephockey.net) and `scripts/build.py` (KRACH ratings,
 weekly history, win chances), and saves `docs/data/rankings.json`. GitHub Pages
 publishes that file, and the private web page (`wordpress/rankings-block.html`)
