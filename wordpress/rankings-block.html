@@ -121,9 +121,18 @@
       <div><span class="dchr-big" id="dchr-pteam">&#x2014;</span> <span class="dchr-muted" id="dchr-pteamline"></span></div>
       <div class="dchr-sub">Most common calls</div>
       <ul class="dchr-calls" id="dchr-pcalls"></ul>
+      <div class="dchr-sub">Penalty leaders</div>
+      <div class="dchr-scroll"><table>
+        <thead><tr><th>Player</th><th class="n">Penalties</th><th class="n">PIM</th></tr></thead>
+        <tbody id="dchr-pleaders"></tbody></table></div>
+      <p class="dchr-muted">Shown by jersey number; names are on Wisconsin Prep Hockey&#x2019;s box scores.</p>
     </div>
     <div class="dchr-card">
-      <h3>Reading this list</h3>
+      <div class="dchr-sub" style="margin-top:0">Next up &#x2013; projected penalties</div>
+      <div class="dchr-scroll"><table>
+        <thead><tr><th>Date</th><th>Opponent</th><th class="n" data-tip="Projected penalties for each team in that game: league average &#xD7; one team&#x2019;s Taking rating &#xD7; the other team&#x2019;s Drawing rating. Shown as this team&#x2013;opponent, with decimals because it&#x2019;s an average.">Proj. penalties<span class="dchr-q">?</span></th></tr></thead>
+        <tbody id="dchr-pnext"></tbody></table></div>
+      <h3 style="margin-top:18px">Reading this list</h3>
       <p class="dchr-muted" style="font-size:14px;line-height:1.5">Penalty counts reflect the officiating as well as the players: a crew calling it tight raises both teams&#x2019; numbers that night. Over a season that mostly evens out. A team high on this list takes more penalties than its opponents usually cause, which can mean undisciplined as much as rough, so read it as &#x201C;most penalized,&#x201D; not &#x201C;dirtiest.&#x201D;</p>
     </div>
   </div>
@@ -370,6 +379,22 @@
       var x = penRows().find(function (q) { return q.id === sel; });
       $("dchr-pteam").textContent = sel ? name(sel) : "\u2014";
       $("dchr-pteamline").textContent = x ? "#" + x.rk + " most penalized statewide \u00B7 taking " + x.take + " \u00B7 drawing " + x.draw + " \u00B7 " + x.ppg.toFixed(1) + " pen/game" : "";
+      var lb = $("dchr-pleaders"); lb.innerHTML = "";
+      var lead = (x && x.leaders) || [];
+      if (!lead.length) { var tdl = el("td", "dchr-muted", "No player details yet."); tdl.colSpan = 3; lb.appendChild(el("tr")).appendChild(tdl); }
+      lead.forEach(function (p) {
+        var tr = el("tr"); tr.appendChild(el("td", null, "#" + p[0])); tr.appendChild(el("td", "n", p[1])); tr.appendChild(el("td", "n", p[2])); lb.appendChild(tr);
+      });
+      var nb = $("dchr-pnext"); nb.innerHTML = "";
+      var nx = (x && x.next) || [];
+      if (!nx.length) { var tdn = el("td", "dchr-muted", "No upcoming games loaded."); tdn.colSpan = 3; nb.appendChild(el("tr")).appendChild(tdn); }
+      nx.forEach(function (g) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, fmtDate(g[0])));
+        tr.appendChild(el("td", null, (g[2] ? "vs " : "@ ") + name(g[1])));
+        tr.appendChild(el("td", "n " + (g[3] > g[4] ? "down" : g[3] < g[4] ? "up" : "flat"), g[3].toFixed(1) + "\u2013" + g[4].toFixed(1)));
+        nb.appendChild(tr);
+      });
       var ul = $("dchr-pcalls"); ul.innerHTML = "";
       var top = x ? x.top : [];
       if (!top.length) { ul.appendChild(el("li", "dchr-muted", "No call details yet.")); }

@@ -35,6 +35,7 @@ def main():
     for g in C.LEAGUES:
         ranked = {tid for tid, t in teams.items() if t.get("g") == g}
         rows = []  # (date, team, opp, pen, pim, major, types)
+        players = defaultdict(dict)  # team -> jersey -> [penalties, minutes]
         played = 0
         for gid, x in games.items():
             if x["g"] != g or x["ag"] is None or not x["a"] or not x["h"]:
@@ -46,6 +47,9 @@ def main():
             d = dt.date.fromisoformat(x["date"])
             rows.append((d, x["a"], x["h"], b["a_pen"], b["a_pim"], b.get("a_major", 0), b.get("a_types", {})))
             rows.append((d, x["h"], x["a"], b["h_pen"], b["h_pim"], b.get("h_major", 0), b.get("h_types", {})))
+            for side, t in (("a", x["a"]), ("h", x["h"])):
+                for num, (n, m) in b.get(side + "_players", {}).items():
+                    pl = players[t].setdefault(num, [0, 0]); pl[0] += n; pl[1] += m
         if not rows:
             out["genders"][g] = dict(weeks=[], coverage=[0, played]); continue
         first, latest = min(r[0] for r in rows), max(r[0] for r in rows)
@@ -76,6 +80,22 @@ def main():
                 r["chg"] = (prev[r["id"]] - r["rk"]) if r["id"] in prev else None
             prev = {r["id"]: r["rk"] for r in out_rows}
             weeks.append(dict(through=c.isoformat(), live=(c == latest and c.weekday() != 6), avg=round(avg, 2), rows=out_rows))
+        # Season penalty leaders (by jersey number) and projected penalties, on the latest week only
+        avg, take, draw = fit([(r[1], r[2], r[3]) for r in rows])
+        today = dt.date.today()
+        upcoming = defaultdict(list)
+        for x in sorted(games.values(), key=lambda x: x["date"]):
+            if x["g"] != g or x["ag"] is not None or not x["a"] or not x["h"] or dt.date.fromisoformat(x["date"]) < today:
+                continue
+            for t, o, home in ((x["a"], x["h"], False), (x["h"], x["a"], True)):
+                if len(upcoming[t]) < 6:
+                    upcoming[t].append([x["date"], o, home,
+                                        round(avg * take.get(t, 1.0) * draw.get(o, 1.0), 1),
+                                        round(avg * take.get(o, 1.0) * draw.get(t, 1.0), 1)])
+        for r in weeks[-1]["rows"]:
+            pl = sorted(players.get(r["id"], {}).items(), key=lambda kv: (-kv[1][1], -kv[1][0], int(kv[0])))[:5]
+            r["leaders"] = [[num, n, m] for num, (n, m) in pl]
+            r["next"] = upcoming.get(r["id"], [])
         with_data = len({gid for gid, b in box.items() if b.get("status") == "ok" and games.get(gid, {}).get("g") == g})
         out["genders"][g] = dict(weeks=weeks, coverage=[with_data, played])
     (DATA / "penalties.json").write_text(json.dumps(out, separators=(",", ":")))

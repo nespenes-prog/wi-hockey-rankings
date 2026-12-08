@@ -13,7 +13,11 @@ SITE = "https://www.wisconsinprephockey.net"
 # Season settings. Update these each fall from the Boys / Girls season pages.
 SEASON_START_YEAR = 2026
 SEASON_FIRST_DAY = "2026-11-09"
-SEASON_LAST_DAY = "2027-02-28"
+SEASON_LAST_DAY = "2027-03-15"
+
+# The daily jobs only run between these dates (month, day) each year.
+ACTIVE_FROM = (11, 15)   # November 15
+ACTIVE_TO = (3, 15)      # March 15
 LEAGUES = {
     # gender: (league_instance id, subseason id, standings page id)
     "B": (233007, 967574, 9644948),

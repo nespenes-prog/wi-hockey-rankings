@@ -17,6 +17,10 @@ draws the rankings from it.
 
 ## Each season
 
+The jobs only run from **November 15 to March 15**. Over the summer GitHub may switch
+the schedules off after 60 days without activity; in November, open the Actions tab and
+click **Enable workflow** on both "Update rankings" and "Penalty catch-up" if it asks.
+
 Update the season dates and the league / subseason / standings ids in `scripts/config.py`
 (they're in the links on the site's Boys and Girls season pages), then run the workflow
 with *Reload the whole season* ticked.

@@ -13,7 +13,7 @@ from scrape import get, DATA
 
 GAMES_FILE = DATA / "games.json"
 BOX_FILE = DATA / "boxscores.json"
-PARSER_VERSION = 2  # bump when the reader improves; older games get re-read once, last in line
+PARSER_VERSION = 3  # bump when the reader improves; older games get re-read once, last in line
 TOTALS_RE = re.compile(r"(\d+)\s+minutes?\s+on\s+(\d+)\s+infractions?", re.I)
 TYPE_RE = re.compile(r"[-–]\s*(Double Minor|Minor|Major|Gross Misconduct|Game Misconduct|Misconduct|Match)\b", re.I)
 
@@ -59,6 +59,7 @@ def parse_box(html, a_name, h_name):
         out[s + "_pim"], out[s + "_pen"] = mins, count
         out[s + "_types"] = {}
         out[s + "_major"] = 0
+        out[s + "_players"] = {}   # jersey number -> [penalties, minutes]; names are not stored
 
     # Penalty summary lines. The site lists them as
     #   <li class="scoring_info"><ul><li class="team_name">Team</li><li class="play_details">#17 Name Tripping - Minor (2:00)</li></ul></li>
@@ -81,6 +82,13 @@ def parse_box(html, a_name, h_name):
         team = which_team(label, a_name, h_name)
         if not team:
             continue
+        full = desc_cell.get_text(" ", strip=True)
+        num = re.search(r"#\s*(\d+)", full)
+        mins = re.search(r"\((\d+):(\d+)\)", full)
+        if num:
+            p = out[team + "_players"].setdefault(num.group(1), [0, 0])
+            p[0] += 1
+            p[1] += int(mins.group(1)) if mins else 0
         for a in desc_cell.find_all("a"):
             a.extract()  # drop the player's name
         text = re.sub(r"#\d+", "", desc_cell.get_text(" ", strip=True))

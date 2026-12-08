@@ -25,24 +25,38 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Random start time (scheduled runs only)
+      - name: Off-season check (scheduled runs only)
+        id: check
         if: github.event_name == 'schedule'
+        run: |
+          MD=$(date -u -d "-6 hours" +%m%d)   # today's date in Central time
+          if [ "$MD" -lt 1115 ] && [ "$MD" -gt 0315 ]; then
+            echo "Off-season (runs Nov 15 - Mar 15) - nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Random start time (scheduled runs only)
+        if: github.event_name == 'schedule' && steps.check.outputs.skip != 'true'
         run: |
           WAIT=$(( RANDOM % 1201 ))
           echo "Waiting $(( WAIT / 60 )) min $(( WAIT % 60 )) s before starting"
           sleep $WAIT
       - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != 'true'
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4
+        if: steps.check.outputs.skip != 'true'
       - name: Read box scores
+        if: steps.check.outputs.skip != 'true'
         continue-on-error: true
         env:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: python scripts/penalties.py
       - name: Compute penalty ratings
+        if: steps.check.outputs.skip != 'true'
         run: python scripts/build_penalties.py
       - name: Save results
+        if: steps.check.outputs.skip != 'true'
         run: |
           git config user.name "rankings-bot"
           git config user.email "rankings-bot@users.noreply.github.com"

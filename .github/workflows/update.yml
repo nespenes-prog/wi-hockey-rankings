@@ -26,9 +26,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Skip if today's update already ran (scheduled runs only)
+      - name: Skip if today's update already ran, or it's the off-season (scheduled runs only)
         id: check
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            MD=$(date -u -d "-6 hours" +%m%d)   # today's date in Central time
+            if [ "$MD" -lt 1115 ] && [ "$MD" -gt 0315 ]; then
+              echo "Off-season (runs Nov 15 - Mar 15) - nothing to do."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
           if [ "${{ github.event_name }}" = "schedule" ] && [ -f docs/data/last_run.txt ] && \
              [ "$(cut -c1-10 docs/data/last_run.txt)" = "$(date -u +%Y-%m-%d)" ]; then
             echo "Already updated today - nothing to do."
