@@ -5,9 +5,10 @@ name: Penalty catch-up
 # When there's nothing waiting, a run reads no pages at all.
 on:
   schedule:
-    - cron: "15 21 * 11,12,1,2,3 *"   # 3:15 PM Central
-    - cron: "15 1 * 11,12,1,2,3 *"    # 7:15 PM Central
-    - cron: "15 5 * 11,12,1,2,3 *"    # 11:15 PM Central
+    # Off-peak only: never during or right after evening games, when the site is busiest.
+    - cron: "15 21 * 11,12,1,2,3 *"   # 3:15 PM Central (before games start)
+    - cron: "15 9 * 11,12,1,2,3 *"    # 3:15 AM Central (overnight)
+    - cron: "15 12 * 11,12,1,2,3 *"   # 6:15 AM Central (early morning)
   workflow_dispatch:
 
 permissions:
