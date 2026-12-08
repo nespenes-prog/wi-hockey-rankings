@@ -35,6 +35,14 @@
     #dchr details summary { cursor: pointer; color: #2B7BB9; font-weight: 600; }
     #dchr a { color: #2B7BB9; }
     #dchr th[data-tip] { cursor: help; }
+    #dchr .dchr-views { margin-top: 14px; }
+    #dchr .dchr-views button { font-size: 15px; padding: 8px 20px; }
+    #dchr .dchr-calls { list-style: none; padding: 0; margin: 6px 0 0; }
+    #dchr .dchr-calls li { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid #E5E5E5; font-size: 14px; }
+    #dchr .dchr-calls .nm { flex: 0 0 150px; }
+    #dchr .dchr-calls .bar { flex: 1; height: 8px; background: #E5E5E5; border-radius: 4px; overflow: hidden; }
+    #dchr .dchr-calls .bar span { display: block; height: 100%; background: #C2450F; }
+    #dchr .dchr-calls .ct { flex: 0 0 28px; text-align: right; font-variant-numeric: tabular-nums; }
     #dchr .dchr-q { display: inline-block; width: 14px; height: 14px; line-height: 14px; margin-left: 4px; border-radius: 50%; background: #E5E5E5; color: #1F4E79; font-size: 10px; font-weight: 700; text-align: center; vertical-align: 1px; }
     #dchr .dchr-pop { position: fixed; z-index: 99999; max-width: 280px; background: #1F4E79; color: #fff; font-size: 13px; font-weight: 400; line-height: 1.45; padding: 10px 12px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); white-space: normal; text-align: left; pointer-events: none; }
   </style>
@@ -42,6 +50,11 @@
   <h2>Area High School Hockey Power Rankings</h2>
   <p class="dchr-lede" id="dchr-lede">Loading rankings&#x2026;</p>
   <p class="dchr-muted">Rated from every Wisconsin boys and girls varsity result statewide. Area = Badger and Big Eight (boys), Badger Conference (girls). Data: <a href="https://www.wisconsinprephockey.net/" target="_blank" rel="noopener">Wisconsin Prep Hockey</a>. <span id="dchr-updated"></span></p>
+
+  <div class="dchr-seg dchr-views" role="group" aria-label="View">
+    <button type="button" data-view="rank" aria-pressed="true">Power Rankings</button>
+    <button type="button" data-view="pen" aria-pressed="false">Most Penalized</button>
+  </div>
 
   <div class="dchr-controls">
     <div class="dchr-seg" role="group" aria-label="Gender">
@@ -64,6 +77,7 @@
 
   <div class="dchr-note" id="dchr-note" hidden>Early season: many teams have only a few games, so ratings swing a lot week to week. Grayed rows have fewer than 3 games.</div>
 
+  <div id="dchr-rankview">
   <div class="dchr-card">
     <div class="dchr-scroll">
       <table>
@@ -90,11 +104,36 @@
         <tbody id="dchr-next"></tbody></table></div>
     </div>
   </div>
+  </div>
+
+  <div id="dchr-penview" hidden>
+  <div class="dchr-card">
+    <div class="dchr-scroll">
+      <table>
+        <thead><tr><th class="n">State #</th><th class="n" id="dchr-pcol2">Area #</th><th class="n" data-tip="Change in this ranking since the previous week. &#x25B2; = more penalized than before, &#x25BC; = less.">Move<span class="dchr-q">?</span></th><th>Team</th><th>Conf.</th><th class="n" id="dchr-pdivcol">Div.</th><th class="n" data-tip="Games with penalty details in the box score. Games where the penalties weren&#x2019;t entered are left out.">Games<span class="dchr-q">?</span></th><th class="n" data-tip="Penalties taken per game (number of infractions, not minutes).">Pen/game<span class="dchr-q">?</span></th><th class="n" data-tip="Penalty minutes per game. Misconducts add a lot of minutes, which is why the ranking counts penalties instead.">PIM/game<span class="dchr-q">?</span></th><th class="n" data-tip="Majors, misconducts, game misconducts and match penalties, season total.">Majors &amp; misc.<span class="dchr-q">?</span></th><th class="n" data-tip="Taking rating: how often this team goes to the box compared with what its opponents usually cause. 100 = average. 150 = 50% more penalties than expected given who they played. This is what the ranking is sorted by.">Taking<span class="dchr-q">?</span></th><th class="n" data-tip="Drawing rating: how often opponents go to the box against this team, compared with what those opponents usually take. 100 = average. High usually means a fast, skilled team that forces penalties.">Drawing<span class="dchr-q">?</span></th></tr></thead>
+        <tbody id="dchr-ptable" class="dchr-click"></tbody>
+      </table>
+    </div>
+    <p class="dchr-muted" id="dchr-pcover"></p>
+  </div>
+  <div class="dchr-grid">
+    <div class="dchr-card">
+      <div><span class="dchr-big" id="dchr-pteam">&#x2014;</span> <span class="dchr-muted" id="dchr-pteamline"></span></div>
+      <div class="dchr-sub">Most common calls</div>
+      <ul class="dchr-calls" id="dchr-pcalls"></ul>
+    </div>
+    <div class="dchr-card">
+      <h3>Reading this list</h3>
+      <p class="dchr-muted" style="font-size:14px;line-height:1.5">Penalty counts reflect the officiating as well as the players: a crew calling it tight raises both teams&#x2019; numbers that night. Over a season that mostly evens out. A team high on this list takes more penalties than its opponents usually cause, which can mean undisciplined as much as rough, so read it as &#x201C;most penalized,&#x201D; not &#x201C;dirtiest.&#x201D;</p>
+    </div>
+  </div>
+  </div>
 
   <details>
     <summary>How the ratings work</summary>
     <p><b>Rating (KRACH)</b> is the college-hockey method: the strength numbers that best explain who beat whom. Beating a strong team helps a lot, beating a weak one helps a little, and margin of victory doesn't count. A rating twice another team's means it's expected to win about 2 of 3 meetings. Each team also gets one imaginary tie against an average (100) team so a perfect start can't produce an infinite rating.</p>
     <p><b>Schedule strength</b> is the average rating of opponents played. <b>Goal rating</b> is a second opinion: goals per game better than an average team, adjusted for opponents (each game capped at &#xB1;5). <b>Win chance</b> = team rating &#xF7; (team rating + opponent rating). <b>Projected score</b> uses a separate goals model: each team gets an attack strength (goals scored compared with what its opponents usually allow) and a defense strength (goals allowed compared with what its opponents usually score), and the projection multiplies the league-average score by one team&#x2019;s attack and the other&#x2019;s defense. Each team starts as if it had played three average games, and each game counts at most 8 goals per team, so early results and blowouts don&#x2019;t swing it too far. Out-of-state opponents count in the math but aren't ranked. Boys divisions follow the WIAA's 2026&#x2013;27 tournament assignments; the girls have a single division.</p>
+    <p><b>Most Penalized</b> uses the same idea as the Rating, applied to penalties from each game&#x2019;s box score: expected penalties = league average &#xD7; the team&#x2019;s <b>Taking</b> rating &#xD7; the opponent&#x2019;s <b>Drawing</b> rating. A team that piles up penalties against everyone rates high; one that only did it against a single physical opponent gets some of that blamed on the opponent. It counts infractions rather than minutes, so one misconduct doesn&#x2019;t outweigh four minors, and each team starts as if it had played three average games. Games whose penalties weren&#x2019;t entered are left out.</p>
   </details>
 
   <script>
@@ -104,7 +143,8 @@
 
     var root = document.getElementById("dchr");
     var $ = function (id) { return document.getElementById(id); };
-    var S = { g: "B", scope: "area", div: "", week: null, team: null }, D = null;
+    var S = { view: "rank", g: "B", scope: "area", div: "", week: null, team: null }, D = null, P = null;
+    var PEN_URL = DATA_URL.replace("rankings.json", "penalties.json");
 
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     function name(id) { return (D.names && D.names[id]) || (id ? String(id).replace(/^x/, "") : "TBD"); }
@@ -119,10 +159,15 @@
       return S.scope === "state" ? true : S.scope === "area" ? area().has(x.id) : ((D.conf && D.conf[x.id]) === S.scope);
     }
     function rankedView() { return isConf() || (S.div && hasDiv()); }
-    function weekObj() { var w = G().weeks; if (!w.length) return null; return w.find(function (x) { return x.through === S.week; }) || w[w.length - 1]; }
+    function PG() { return (P && P.genders[S.g]) || { weeks: [], coverage: [0, 0] }; }
+    function curWeeks() { return S.view === "pen" ? PG().weeks : G().weeks; }
+    function pickWeek(w) { if (!w.length) return null; return w.find(function (x) { return x.through === S.week; }) || w[w.length - 1]; }
+    function weekObj() { return pickWeek(G().weeks); }
     function rows() { var w = weekObj(); return w ? w.rows : []; }
+    function penRows() { var w = pickWeek(PG().weeks); return w ? w.rows : []; }
+    function curRows() { return S.view === "pen" ? penRows() : rows(); }
     function selTeam() {
-      var r = rows(), a = area();
+      var r = curRows(), a = area();
       if (S.team && r.some(function (x) { return x.id === S.team; })) return S.team;
       var f = r.find(function (x) { return S.scope !== "state" && inScope(x); }) || r.find(function (x) { return a.has(x.id); }) || r[0];
       return f ? f.id : null;
@@ -130,6 +175,7 @@
     function weekLabel(w) { return (w.live ? "Latest \u00B7 games thru " : "Week ending ") + fmtDate(w.through); }
 
     function drawLede() {
+      if (S.view === "pen") return drawPenLede();
       var r = rows(), a = area(), lede = $("dchr-lede");
       var pool = function (x) { return (isConf() || (S.div && hasDiv())) ? inScope(x) : a.has(x.id); };
       var dv = (S.div && hasDiv()) ? "Division " + S.div + " " : "";
@@ -145,8 +191,8 @@
 
     function drawWeeks() {
       var sel = $("dchr-week"); sel.innerHTML = "";
-      G().weeks.slice().reverse().forEach(function (w) { var o = new Option(weekLabel(w), w.through); sel.add(o); });
-      var w = weekObj(); if (w) sel.value = w.through;
+      curWeeks().slice().reverse().forEach(function (w) { var o = new Option(weekLabel(w), w.through); sel.add(o); });
+      var w = pickWeek(curWeeks()); if (w) sel.value = w.through;
     }
 
     function drawTable() {
@@ -280,6 +326,61 @@
       });
     }
 
+    function groupName() {
+      var dv = (S.div && hasDiv()) ? "Division " + S.div + " " : "";
+      if (isConf()) return dv + S.scope + " Conference";
+      if (S.scope === "state") return dv ? dv + "boys" : (S.g === "B" ? "boys" : "girls") + " statewide";
+      return dv + "area " + (S.g === "B" ? "boys" : "girls");
+    }
+    function drawPenLede() {
+      var lede = $("dchr-lede");
+      if (!P) { lede.textContent = "Penalty data isn\u2019t available yet."; return; }
+      var r = penRows().filter(inScope);
+      if (!r.length) { lede.textContent = "No penalty data yet for these teams."; return; }
+      var t = r[0];
+      lede.textContent = name(t.id) + " is the most penalized " + groupName() + " team: " + t.ppg.toFixed(1) +
+        " penalties a game, " + (t.take >= 100 ? (t.take - 100) + "% more" : (100 - t.take) + "% fewer") + " than expected against the teams it has played.";
+      $("dchr-note").hidden = true;
+    }
+    function drawPen() {
+      var tb = $("dchr-ptable"); tb.innerHTML = "";
+      $("dchr-pcol2").textContent = isConf() ? "Conf #" : (S.div && hasDiv() && S.scope === "state") ? "Div #" : (S.scope === "state" ? "#" : "Area #");
+      $("dchr-pdivcol").hidden = !hasDiv();
+      var cov = PG().coverage;
+      $("dchr-pcover").textContent = P ? "Penalty details from " + cov[0] + " of " + cov[1] + " completed " + (S.g === "B" ? "boys" : "girls") + " games so far. Grayed rows have fewer than 3 games." : "";
+      if (!P) { var td0 = el("td", "dchr-muted", "Penalty data isn\u2019t available yet. It\u2019s added by the daily job."); td0.colSpan = 12; tb.appendChild(el("tr")).appendChild(td0); return; }
+      var sel = selTeam(), r = penRows().filter(inScope);
+      if (!r.length) { var td = el("td", "dchr-muted", "No penalty data yet."); td.colSpan = 12; tb.appendChild(el("tr")).appendChild(td); }
+      r.forEach(function (x, idx) {
+        var tr = el("tr");
+        if (x.id === sel) tr.className = "dchr-sel"; else if (x.gp < 3) tr.className = "dchr-thin";
+        function c(t, cls) { var td = el("td", cls, t); tr.appendChild(td); return td; }
+        c(x.rk, "n"); c(idx + 1, "n");
+        if (x.chg == null) c("new", "n flat"); else if (x.chg > 0) c("\u25B2" + x.chg, "n down"); else if (x.chg < 0) c("\u25BC" + (-x.chg), "n up"); else c("\u2013", "n flat");
+        var t = c(name(x.id)); t.style.fontWeight = 600;
+        if (S.scope === "state" && area().has(x.id)) t.appendChild(el("span", "dchr-tag", "area"));
+        c((D.conf && D.conf[x.id]) || "");
+        if (hasDiv()) c(divOf(x.id) ? "D" + divOf(x.id) : "", "n");
+        c(x.gp, "n"); c(x.ppg.toFixed(1), "n"); c(x.pimpg.toFixed(1), "n"); c(x.maj, "n");
+        var tk = c(x.take, "n"); tk.style.fontWeight = 700; if (x.take >= 125) tk.style.color = "#B42318";
+        c(x.draw, "n");
+        tr.addEventListener("click", function () { S.team = x.id; drawAll(); });
+        tb.appendChild(tr);
+      });
+      var x = penRows().find(function (q) { return q.id === sel; });
+      $("dchr-pteam").textContent = sel ? name(sel) : "\u2014";
+      $("dchr-pteamline").textContent = x ? "#" + x.rk + " most penalized statewide \u00B7 taking " + x.take + " \u00B7 drawing " + x.draw + " \u00B7 " + x.ppg.toFixed(1) + " pen/game" : "";
+      var ul = $("dchr-pcalls"); ul.innerHTML = "";
+      var top = x ? x.top : [];
+      if (!top.length) { ul.appendChild(el("li", "dchr-muted", "No call details yet.")); }
+      var mx = top.length ? top[0][1] : 1;
+      top.forEach(function (kv) {
+        var li = el("li"); li.appendChild(el("span", "nm", kv[0]));
+        var bar = el("span", "bar"), f = el("span"); f.style.width = Math.round(kv[1] / mx * 100) + "%"; bar.appendChild(f); li.appendChild(bar);
+        li.appendChild(el("span", "ct", kv[1])); ul.appendChild(li);
+      });
+    }
+
     function drawAll() {
       root.querySelectorAll("[data-g]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-g") === S.g)); });
       root.querySelectorAll("[data-scope]").forEach(function (b) {
@@ -288,9 +389,13 @@
         b.setAttribute("aria-pressed", String(b.getAttribute("data-scope") === S.scope));
       });
       var ds = $("dchr-div"); ds.hidden = !hasDiv(); ds.value = S.div;
-      drawWeeks(); drawLede(); drawTable(); drawChart(); drawTeam();
+      root.querySelectorAll("[data-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === S.view)); });
+      $("dchr-rankview").hidden = S.view !== "rank"; $("dchr-penview").hidden = S.view !== "pen";
+      drawWeeks(); drawLede();
+      if (S.view === "pen") { drawPen(); } else { drawTable(); drawChart(); drawTeam(); }
     }
 
+    root.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { S.view = b.getAttribute("data-view"); S.week = null; drawAll(); }); });
     root.querySelectorAll("[data-g]").forEach(function (b) { b.addEventListener("click", function () { S.g = b.getAttribute("data-g"); S.team = null; S.week = null; if (isConf()) S.scope = "area"; if (S.g !== "B") S.div = ""; drawAll(); }); });
     root.querySelectorAll("[data-scope]").forEach(function (b) { b.addEventListener("click", function () { S.scope = b.getAttribute("data-scope"); S.team = null; drawAll(); }); });
     var pop = null;
@@ -315,6 +420,7 @@
     $("dchr-week").addEventListener("change", function (e) { S.week = e.target.value; drawAll(); });
     var lastW = 0; window.addEventListener("resize", function () { if (D && Math.abs(window.innerWidth - lastW) > 40) { lastW = window.innerWidth; drawChart(); } });
 
+    fetch(PEN_URL + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) { P = p; if (D) drawAll(); }).catch(function () {});
     fetch(DATA_URL + "?t=" + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       D = d; lastW = window.innerWidth;
       var u = new Date(d.updated);

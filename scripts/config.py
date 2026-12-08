@@ -93,3 +93,8 @@ DIVISION2_TEAM_IDS = {
     "9645037",  # Somerset/Saint Croix Falls
     "9645048",  # West Salem/Bangor
 }
+
+# Penalty data (box scores)
+BOX_MAX_PER_RUN = 120     # most game pages fetched in one run (keeps the first backfill gentle)
+BOX_RECHECK_DAYS = 7      # keep re-checking a game with no penalty details for this many days
+PEN_PRIOR_GAMES = 3       # every team starts as if it had played 3 average games

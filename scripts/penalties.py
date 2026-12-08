@@ -1,0 +1,138 @@
+"""Fetch penalty details from each completed game's box score.
+
+Each game page is fetched once. A game whose penalty details aren't entered yet is
+re-checked once a day for BOX_RECHECK_DAYS days, then left alone. At most
+BOX_MAX_PER_RUN pages are fetched per run, newest games first, so the first
+backfill of the season is spread over several mornings.
+"""
+import datetime as dt, difflib, json, re, sys
+from pathlib import Path
+from bs4 import BeautifulSoup
+import config as C
+from scrape import get, DATA
+
+GAMES_FILE = DATA / "games.json"
+BOX_FILE = DATA / "boxscores.json"
+TOTALS_RE = re.compile(r"(\d+)\s+minutes?\s+on\s+(\d+)\s+infractions?", re.I)
+TYPE_RE = re.compile(r"[-–]\s*(Double Minor|Minor|Major|Gross Misconduct|Game Misconduct|Misconduct|Match)\b", re.I)
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+def which_team(label, a_name, h_name):
+    """Return 'a' or 'h' for a (possibly shortened) team label, or None."""
+    lab = norm(re.sub(r"(\.\.\.|…)$", "", (label or "").strip()))
+    if not lab:
+        return None
+    na, nh = norm(a_name), norm(h_name)
+    hits = [s for s, n in (("a", na), ("h", nh)) if n.startswith(lab) or lab.startswith(n)]
+    if len(hits) == 1:
+        return hits[0]
+    ra, rh = difflib.SequenceMatcher(None, lab, na).ratio(), difflib.SequenceMatcher(None, lab, nh).ratio()
+    if max(ra, rh) >= 0.6 and abs(ra - rh) > 0.1:
+        return "a" if ra > rh else "h"
+    return None
+
+def parse_box(html, a_name, h_name):
+    soup = BeautifulSoup(html, "html.parser")
+    totals = []
+    for tr in soup.find_all("tr"):
+        if tr.find("tr"):
+            continue  # only the innermost rows
+        m = TOTALS_RE.search(tr.get_text(" ", strip=True))
+        if not m:
+            continue
+        cells = tr.find_all(["td", "th"])
+        label = cells[0].get_text(" ", strip=True) if cells else ""
+        totals.append((label, int(m.group(1)), int(m.group(2))))
+    if len(totals) < 2:  # not in a table: read the page text in order
+        totals = [("", int(m.group(1)), int(m.group(2))) for m in TOTALS_RE.finditer(soup.get_text(" "))]
+    if len(totals) < 2:
+        return dict(status="missing", reason="no penalty totals")
+    totals = totals[:2]
+    side = [which_team(t[0], a_name, h_name) for t in totals]
+    if sorted(s for s in side if s) != ["a", "h"]:
+        side = ["a", "h"]  # fall back to page order: visitor first, like the scoreboard
+    out = dict(status="ok")
+    for (label, mins, count), s in zip(totals, side):
+        out[s + "_pim"], out[s + "_pen"] = mins, count
+        out[s + "_types"] = {}
+        out[s + "_major"] = 0
+
+    # Penalty summary lines: "#17 Name Tripping - Minor (2:00)" next to a team label
+    for tr in soup.find_all("tr"):
+        cells = tr.find_all("td")
+        if len(cells) < 2:
+            continue
+        desc_cell = next((c for c in cells if TYPE_RE.search(c.get_text(" ", strip=True)) and "(" in c.get_text()), None)
+        if not desc_cell:
+            continue
+        team = None
+        for c in cells:
+            if c is desc_cell:
+                continue
+            team = which_team(c.get_text(" ", strip=True), a_name, h_name)
+            if team:
+                break
+        if not team:
+            continue
+        for a in desc_cell.find_all("a"):
+            a.extract()  # drop the player's name
+        text = re.sub(r"#\d+", "", desc_cell.get_text(" ", strip=True))
+        m = re.search(r"([A-Za-z][A-Za-z'/ \-]*?)\s*[-–]\s*(Double Minor|Minor|Major|Gross Misconduct|Game Misconduct|Misconduct|Match)\b", text, re.I)
+        if not m:
+            continue
+        call, kind = m.group(1).strip().title(), m.group(2).title()
+        if call:
+            out[team + "_types"][call] = out[team + "_types"].get(call, 0) + 1
+        if kind in ("Major", "Game Misconduct", "Misconduct", "Gross Misconduct", "Match"):
+            out[team + "_major"] += 1
+
+    # A zero-zero game with no player stats table is "not entered", not "clean"
+    if out["a_pen"] == 0 and out["h_pen"] == 0 and "PIM" not in soup.get_text():
+        return dict(status="missing", reason="zero penalties and no player stats")
+    return out
+
+def main():
+    games = json.loads(GAMES_FILE.read_text())
+    box = json.loads(BOX_FILE.read_text()) if BOX_FILE.exists() else {}
+    today = dt.date.today()
+    todo = []
+    for gid, g in games.items():
+        if g["ag"] is None or g["hg"] is None or not g["a"] or not g["h"]:
+            continue
+        b = box.get(gid)
+        if b and b["status"] == "ok":
+            continue
+        gday = dt.date.fromisoformat(g["date"])
+        if b and b["status"] == "missing":
+            if (today - gday).days > C.BOX_RECHECK_DAYS or b.get("checked") == today.isoformat():
+                continue
+        todo.append(g)
+    todo.sort(key=lambda g: g["date"], reverse=True)
+    batch = todo[:C.BOX_MAX_PER_RUN]
+    ok = miss = err = 0
+    for g in batch:
+        try:
+            html = get(f"/game/show/{g['id']}?subseason={C.LEAGUES[g['g']][1]}")
+            r = parse_box(html, g["a_name"], g["h_name"])
+        except SystemExit:
+            raise
+        except Exception as e:
+            err += 1
+            print(f"WARNING: box score {g['id']}: {e}")
+            continue
+        r["checked"] = today.isoformat()
+        box[g["id"]] = r
+        ok += r["status"] == "ok"; miss += r["status"] == "missing"
+        if err > 10:
+            break
+    BOX_FILE.write_text(json.dumps(box, sort_keys=True, separators=(",", ":")))
+    have = sum(1 for b in box.values() if b["status"] == "ok")
+    print(f"Box scores: fetched {len(batch)} this run ({ok} with penalties, {miss} not entered yet, {err} errors); "
+          f"{len(todo) - len(batch)} still waiting; {have} games with penalty data in total")
+    if err > 10:
+        sys.exit("Too many failed box score pages - check the page layout.")
+
+if __name__ == "__main__":
+    main()

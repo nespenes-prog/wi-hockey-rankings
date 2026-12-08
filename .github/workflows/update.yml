@@ -54,6 +54,16 @@ jobs:
       - name: Compute ratings
         if: steps.check.outputs.skip != 'true'
         run: python scripts/build.py
+      - name: Fetch box scores (penalties)
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true     # a problem here never blocks the rankings
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: python scripts/penalties.py
+      - name: Compute penalty ratings
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/build_penalties.py
       - name: Save results
         if: steps.check.outputs.skip != 'true'
         run: |

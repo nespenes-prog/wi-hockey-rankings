@@ -1,0 +1,86 @@
+"""Opponent-adjusted penalty ratings ("Most Penalized") with weekly history.
+
+Expected penalties a team takes in a game = league average * its Taking rating *
+the opponent's Drawing rating. 100 = average for both. Every team starts as if it
+had played PEN_PRIOR_GAMES average games, so one wild night can't dominate.
+"""
+import datetime as dt, json
+from collections import defaultdict
+import config as C
+from scrape import DATA
+
+def fit(games):
+    """games: list of (team, opp, penalties_taken). Returns avg, take, draw."""
+    teams = sorted({t for t, o, _ in games} | {o for t, o, _ in games})
+    avg = sum(p for _, _, p in games) / len(games)
+    take = {t: 1.0 for t in teams}; draw = {t: 1.0 for t in teams}
+    k = C.PEN_PRIOR_GAMES
+    for _ in range(300):
+        tk = defaultdict(float); te = defaultdict(float); dk = defaultdict(float); de = defaultdict(float)
+        for t, o, p in games:
+            tk[t] += p; te[t] += avg * draw[o]
+            dk[o] += p; de[o] += avg * take[t]
+        nt = {t: (tk[t] + k * avg) / (te[t] + k * avg) for t in teams}
+        nd = {t: (dk[t] + k * avg) / (de[t] + k * avg) for t in teams}
+        done = max(max(abs(nt[t] - take[t]), abs(nd[t] - draw[t])) for t in teams) < 1e-9
+        take, draw = nt, nd
+        if done: break
+    return avg, take, draw
+
+def main():
+    games = json.loads((DATA / "games.json").read_text())
+    box = json.loads((DATA / "boxscores.json").read_text()) if (DATA / "boxscores.json").exists() else {}
+    teams = json.loads((DATA / "teams.json").read_text()) if (DATA / "teams.json").exists() else {}
+    out = dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), genders={})
+    for g in C.LEAGUES:
+        ranked = {tid for tid, t in teams.items() if t.get("g") == g}
+        rows = []  # (date, team, opp, pen, pim, major, types)
+        played = 0
+        for gid, x in games.items():
+            if x["g"] != g or x["ag"] is None or not x["a"] or not x["h"]:
+                continue
+            played += 1
+            b = box.get(gid)
+            if not b or b.get("status") != "ok":
+                continue
+            d = dt.date.fromisoformat(x["date"])
+            rows.append((d, x["a"], x["h"], b["a_pen"], b["a_pim"], b.get("a_major", 0), b.get("a_types", {})))
+            rows.append((d, x["h"], x["a"], b["h_pen"], b["h_pim"], b.get("h_major", 0), b.get("h_types", {})))
+        if not rows:
+            out["genders"][g] = dict(weeks=[], coverage=[0, played]); continue
+        first, latest = min(r[0] for r in rows), max(r[0] for r in rows)
+        cuts, sun = [], first + dt.timedelta(days=(6 - first.weekday()) % 7)
+        while sun < latest:
+            cuts.append(sun); sun += dt.timedelta(days=7)
+        cuts.append(latest)
+        weeks, prev = [], {}
+        for c in cuts:
+            rs = [r for r in rows if r[0] <= c]
+            avg, take, draw = fit([(r[1], r[2], r[3]) for r in rs])
+            agg = defaultdict(lambda: dict(gp=0, pen=0, pim=0, maj=0, drawn=0, types=defaultdict(int)))
+            for d, t, o, pen, pim, maj, types in rs:
+                a = agg[t]; a["gp"] += 1; a["pen"] += pen; a["pim"] += pim; a["maj"] += maj
+                for k, v in types.items(): a["types"][k] += v
+                agg[o]["drawn"] += pen
+            out_rows = []
+            for t, a in agg.items():
+                if t.startswith("x") or (ranked and t not in ranked):
+                    continue
+                top = sorted(a["types"].items(), key=lambda kv: (-kv[1], kv[0]))[:5]
+                out_rows.append(dict(id=t, gp=a["gp"], ppg=round(a["pen"] / a["gp"], 2), pimpg=round(a["pim"] / a["gp"], 1),
+                                     maj=a["maj"], dpg=round(a["drawn"] / a["gp"], 2),
+                                     take=round(take[t] * 100), draw=round(draw[t] * 100), top=top))
+            out_rows.sort(key=lambda r: (-r["take"], -r["ppg"]))
+            for i, r in enumerate(out_rows):
+                r["rk"] = i + 1
+                r["chg"] = (prev[r["id"]] - r["rk"]) if r["id"] in prev else None
+            prev = {r["id"]: r["rk"] for r in out_rows}
+            weeks.append(dict(through=c.isoformat(), live=(c == latest and c.weekday() != 6), avg=round(avg, 2), rows=out_rows))
+        with_data = len({gid for gid, b in box.items() if b.get("status") == "ok" and games.get(gid, {}).get("g") == g})
+        out["genders"][g] = dict(weeks=weeks, coverage=[with_data, played])
+    (DATA / "penalties.json").write_text(json.dumps(out, separators=(",", ":")))
+    for g, v in out["genders"].items():
+        print(f"{g}: penalty data for {v['coverage'][0]} of {v['coverage'][1]} completed games")
+
+if __name__ == "__main__":
+    main()
