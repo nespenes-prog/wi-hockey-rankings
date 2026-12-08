@@ -111,28 +111,35 @@ def main():
         todo.append(g)
     todo.sort(key=lambda g: g["date"], reverse=True)
     batch = todo[:C.BOX_MAX_PER_RUN]
-    ok = miss = err = 0
-    for g in batch:
-        try:
-            html = get(f"/game/show/{g['id']}?subseason={C.LEAGUES[g['g']][1]}")
-            r = parse_box(html, g["a_name"], g["h_name"])
-        except SystemExit:
-            raise
-        except Exception as e:
-            err += 1
-            print(f"WARNING: box score {g['id']}: {e}")
-            continue
-        r["checked"] = today.isoformat()
-        box[g["id"]] = r
-        ok += r["status"] == "ok"; miss += r["status"] == "missing"
-        if err > 10:
-            break
-    BOX_FILE.write_text(json.dumps(box, sort_keys=True, separators=(",", ":")))
+    ok = miss = err = done = 0
+    stopped = None
+    try:
+        for g in batch:
+            try:
+                html = get(f"/game/show/{g['id']}?subseason={C.LEAGUES[g['g']][1]}", pause=(C.BOX_PAUSE_MIN, C.BOX_PAUSE_MAX))
+                r = parse_box(html, g["a_name"], g["h_name"])
+            except SystemExit as e:
+                stopped = str(e)
+                break
+            except Exception as e:
+                err += 1
+                print(f"WARNING: box score {g['id']}: {e}")
+                if err > 10:
+                    stopped = "Too many failed box score pages - check the page layout."
+                    break
+                continue
+            r["checked"] = today.isoformat()
+            box[g["id"]] = r
+            done += 1
+            ok += r["status"] == "ok"; miss += r["status"] == "missing"
+    finally:
+        # Save whatever was read, even if the run stopped early
+        BOX_FILE.write_text(json.dumps(box, sort_keys=True, separators=(",", ":")))
     have = sum(1 for b in box.values() if b["status"] == "ok")
-    print(f"Box scores: fetched {len(batch)} this run ({ok} with penalties, {miss} not entered yet, {err} errors); "
-          f"{len(todo) - len(batch)} still waiting; {have} games with penalty data in total")
-    if err > 10:
-        sys.exit("Too many failed box score pages - check the page layout.")
+    print(f"Box scores: read {done} this run ({ok} with penalties, {miss} not entered yet, {err} errors); "
+          f"{len(todo) - done} still waiting; {have} games with penalty data in total")
+    if stopped:
+        sys.exit(stopped)
 
 if __name__ == "__main__":
     main()

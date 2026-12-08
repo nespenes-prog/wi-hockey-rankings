@@ -16,8 +16,9 @@ TEAMS_FILE = DATA / "teams.json"
 session = requests.Session()
 session.headers["User-Agent"] = C.USER_AGENT
 
-def get(path):
-    time.sleep(random.uniform(C.REQUEST_PAUSE_MIN, C.REQUEST_PAUSE_MAX))
+def get(path, pause=None):
+    lo, hi = pause or (C.REQUEST_PAUSE_MIN, C.REQUEST_PAUSE_MAX)
+    time.sleep(random.uniform(lo, hi))
     r = session.get(C.SITE + path, timeout=30)
     if r.status_code in (403, 429, 503):
         # The site is refusing or asking us to slow down: stop right away, never retry around it.
