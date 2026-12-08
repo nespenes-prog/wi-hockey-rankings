@@ -35,6 +35,11 @@ jobs:
               echo "Off-season (runs Nov 15 - Mar 15) - nothing to do."
               echo "skip=true" >> "$GITHUB_OUTPUT"
             fi
+            HM=$(date -u -d "-6 hours" +%H%M)   # Central time, for the quiet hours check
+            if [ "$HM" -lt 0530 ] || [ "$HM" -ge 1730 ]; then
+              echo "Quiet hours (5:30 PM - 5:30 AM Central) - nothing to do."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            fi
           fi
           if [ "${{ github.event_name }}" = "schedule" ] && [ -f docs/data/last_run.txt ] && \
              [ "$(cut -c1-10 docs/data/last_run.txt)" = "$(date -u +%Y-%m-%d)" ]; then
