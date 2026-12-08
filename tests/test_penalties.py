@@ -35,3 +35,29 @@ assert parse_box(empty, "A", "B")["status"] == "missing"
 assert parse_box("<p>no box score</p>", "A", "B")["status"] == "missing"
 assert which_team("Madison Me...", "Madison Memorial", "Madison West") == "a"
 print("penalty parser ok")
+
+LIST_PAGE = """<table><tr><td>Regis/Altoona/McDonell</td><td>8 minutes on 4 infractions</td></tr>
+<tr><td>Viroqua Blackhawks</td><td>10 minutes on 5 infractions</td></tr></table>
+<h3>Scoring Summary</h3><ul class="scoring_summary">
+<li class="scoring_info odd"><ul><li class="game_clock">4:41</li><li class="team_name">Regis/Altoona/McDonell</li>
+<li class="play_details">#12 <a href="#">Isak Fedie</a> (power play) (#19 Sean Wagner)</li></ul></li></ul>
+<h3>Penalty Summary</h3>
+<ul class="scoring_summary">
+  <li class="interval_row"><ul><li><span>1st</span> Period</li><li class="game_clock"></li><li class="team_name"></li><li class="play_details"></li></ul></li>
+  <li class="scoring_info even"><ul><li class="game_clock">10:24</li><li class="team_name">Regis/Altoona/McDonell</li>
+    <li class="play_details"><span class="playerLink">
+    #17 <a class="" href="https://x/roster_players/1">Quentin Daniel</a> Tripping - Minor (2:00)</span></li></ul></li>
+  <li class="scoring_info odd"><ul><li class="game_clock">13:07</li><li class="team_name">Regis/Altoona/McDonell</li>
+    <li class="play_details"><span class="playerLink">
+    #18 <a class="" href="https://x/roster_players/2">Masen Hopwood</a> Elbowing - Minor (2:00)</span></li></ul></li>
+  <li class="scoring_info even"><ul><li class="game_clock">9:32</li><li class="team_name">Regis/Altoona/McDonell</li>
+    <li class="play_details"><span class="playerLink">Too Many Men on the Ice - Minor (2:00)</span></li></ul></li>
+  <li class="scoring_info odd"><ul><li class="game_clock">7:56</li><li class="team_name">Viroqua Blackhawks</li>
+    <li class="play_details"><span class="playerLink">#20 <a href="#">Logan Gronemus</a> Boarding - Major (5:00)</span></li></ul></li>
+  <li class="scoring_info even"><ul><li class="game_clock">7:56</li><li class="team_name">Viroqua Blackhawks</li>
+    <li class="play_details"><span class="playerLink">#20 <a href="#">Logan Gronemus</a> Boarding - Game Misconduct (10:00)</span></li></ul></li>
+</ul><table><tr><th>PIM</th></tr></table>"""
+r = parse_box(LIST_PAGE, "Regis/Altoona/McDonell", "Viroqua")
+assert r["a_types"] == {"Tripping": 1, "Elbowing": 1, "Too Many Men On The Ice": 1}, r["a_types"]
+assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 2, r
+print("list layout ok")

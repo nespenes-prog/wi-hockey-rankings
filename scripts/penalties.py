@@ -13,6 +13,7 @@ from scrape import get, DATA
 
 GAMES_FILE = DATA / "games.json"
 BOX_FILE = DATA / "boxscores.json"
+PARSER_VERSION = 2  # bump when the reader improves; older games get re-read once, last in line
 TOTALS_RE = re.compile(r"(\d+)\s+minutes?\s+on\s+(\d+)\s+infractions?", re.I)
 TYPE_RE = re.compile(r"[-–]\s*(Double Minor|Minor|Major|Gross Misconduct|Game Misconduct|Misconduct|Match)\b", re.I)
 
@@ -53,27 +54,31 @@ def parse_box(html, a_name, h_name):
     side = [which_team(t[0], a_name, h_name) for t in totals]
     if sorted(s for s in side if s) != ["a", "h"]:
         side = ["a", "h"]  # fall back to page order: visitor first, like the scoreboard
-    out = dict(status="ok")
+    out = dict(status="ok", v=PARSER_VERSION)
     for (label, mins, count), s in zip(totals, side):
         out[s + "_pim"], out[s + "_pen"] = mins, count
         out[s + "_types"] = {}
         out[s + "_major"] = 0
 
-    # Penalty summary lines: "#17 Name Tripping - Minor (2:00)" next to a team label
-    for tr in soup.find_all("tr"):
-        cells = tr.find_all("td")
-        if len(cells) < 2:
-            continue
-        desc_cell = next((c for c in cells if TYPE_RE.search(c.get_text(" ", strip=True)) and "(" in c.get_text()), None)
-        if not desc_cell:
-            continue
-        team = None
-        for c in cells:
-            if c is desc_cell:
-                continue
-            team = which_team(c.get_text(" ", strip=True), a_name, h_name)
-            if team:
-                break
+    # Penalty summary lines. The site lists them as
+    #   <li class="scoring_info"><ul><li class="team_name">Team</li><li class="play_details">#17 Name Tripping - Minor (2:00)</li></ul></li>
+    # (table rows are handled too, in case the layout changes).
+    lines = []
+    for li in soup.select("li.scoring_info"):
+        t, d = li.select_one(".team_name"), li.select_one(".play_details")
+        if t and d:
+            lines.append((t.get_text(" ", strip=True), d))
+    if not lines:
+        for tr in soup.find_all("tr"):
+            cells = tr.find_all("td")
+            d = next((c for c in cells if TYPE_RE.search(c.get_text(" ", strip=True)) and "(" in c.get_text()), None)
+            if d:
+                t = next((c.get_text(" ", strip=True) for c in cells if c is not d and which_team(c.get_text(" ", strip=True), a_name, h_name)), "")
+                lines.append((t, d))
+    for label, desc_cell in lines:
+        if not (TYPE_RE.search(desc_cell.get_text(" ", strip=True)) and "(" in desc_cell.get_text()):
+            continue  # a goal, not a penalty
+        team = which_team(label, a_name, h_name)
         if not team:
             continue
         for a in desc_cell.find_all("a"):
@@ -97,12 +102,14 @@ def main():
     games = json.loads(GAMES_FILE.read_text())
     box = json.loads(BOX_FILE.read_text()) if BOX_FILE.exists() else {}
     today = dt.date.today()
-    todo = []
+    todo, redo = [], []
     for gid, g in games.items():
         if g["ag"] is None or g["hg"] is None or not g["a"] or not g["h"]:
             continue
         b = box.get(gid)
         if b and b["status"] == "ok":
+            if b.get("v", 1) < PARSER_VERSION:
+                redo.append(g)
             continue
         gday = dt.date.fromisoformat(g["date"])
         if b and b["status"] == "missing":
@@ -110,6 +117,7 @@ def main():
                 continue
         todo.append(g)
     todo.sort(key=lambda g: g["date"], reverse=True)
+    todo += sorted(redo, key=lambda g: g["date"], reverse=True)  # re-reads go after new games
     batch = todo[:C.BOX_MAX_PER_RUN]
     ok = miss = err = done = 0
     stopped = None
