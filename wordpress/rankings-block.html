@@ -127,7 +127,7 @@
       var f = r.find(function (x) { return S.scope !== "state" && inScope(x); }) || r.find(function (x) { return a.has(x.id); }) || r[0];
       return f ? f.id : null;
     }
-    function weekLabel(w) { return (w.live ? "Live \u00B7 thru " : "Week ending ") + fmtDate(w.through); }
+    function weekLabel(w) { return (w.live ? "Latest \u00B7 games thru " : "Week ending ") + fmtDate(w.through); }
 
     function drawLede() {
       var r = rows(), a = area(), lede = $("dchr-lede");
@@ -205,7 +205,7 @@
       }
       weeks.forEach(function (w, i) {
         var t = sv("text", { x: X(i), y: H - 6, "text-anchor": "middle", "font-size": 11, fill: "#888" });
-        t.textContent = w.live ? "Live" : fmtDate(w.through);
+        t.textContent = w.live ? "Latest" : fmtDate(w.through);
       });
       var tip = el("div", "dchr-tip"); box.appendChild(tip);
       series.sort(function (p, q) { return (p.id === sel) - (q.id === sel); }).forEach(function (s) {
@@ -318,7 +318,10 @@
     fetch(DATA_URL + "?t=" + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       D = d; lastW = window.innerWidth;
       var u = new Date(d.updated);
-      $("dchr-updated").textContent = "Updated " + u.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + ".";
+      var lastGame = null;
+      Object.keys(d.genders).forEach(function (g) { var w = d.genders[g].weeks; if (w.length && (!lastGame || w[w.length - 1].through > lastGame)) lastGame = w[w.length - 1].through; });
+      $("dchr-updated").textContent = "Updated " + u.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) +
+        (lastGame ? ", with results through " + fmtDate(lastGame) : "") + ".";
       drawAll();
     }).catch(function (e) { $("dchr-lede").textContent = "Couldn't load the rankings data (" + e.message + "). If the morning job hasn't published yet, try again in a few minutes."; });
   })();

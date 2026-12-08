@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "15 16 * 11,12,1,2,3 *"   # 10:15 AM Central, November through March only (GitHub's clock is UTC);
                                       # the first step then waits a random 0-30 minutes, so it runs 10:15-10:45
+    - cron: "15 19 * 11,12,1,2,3 *"   # 1:15 PM Central backup, in case GitHub skips the morning run;
+                                      # it does nothing if the day's update already happened
   workflow_dispatch:         # adds a "Run workflow" button on the Actions tab
     inputs:
       full:
@@ -21,26 +23,39 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Skip if today's update already ran (scheduled runs only)
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f docs/data/last_run.txt ] && \
+             [ "$(cut -c1-10 docs/data/last_run.txt)" = "$(date -u +%Y-%m-%d)" ]; then
+            echo "Already updated today - nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Random start time (scheduled runs only)
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' && steps.check.outputs.skip != 'true'
         run: |
           WAIT=$(( RANDOM % 1801 ))
           echo "Waiting $(( WAIT / 60 )) min $(( WAIT % 60 )) s before starting"
           sleep $WAIT
-      - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != 'true'
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4
+        if: steps.check.outputs.skip != 'true'
       - name: Fetch games
+        if: steps.check.outputs.skip != 'true'
         env:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: python scripts/scrape.py ${{ inputs.full && '--full' || '' }}
       - name: Compute ratings
+        if: steps.check.outputs.skip != 'true'
         run: python scripts/build.py
       - name: Save results
+        if: steps.check.outputs.skip != 'true'
         run: |
           date -u +"%Y-%m-%dT%H:%MZ" > docs/data/last_run.txt
           git config user.name "rankings-bot"
