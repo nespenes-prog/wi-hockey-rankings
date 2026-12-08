@@ -95,8 +95,8 @@ DIVISION2_TEAM_IDS = {
 }
 
 # Penalty data (box scores)
-BOX_MAX_PER_RUN = 40      # most game pages fetched in one run (keeps the backfill gentle)
-BOX_PAUSE_MIN = 6.0       # game pages are bigger, so wait longer between them
-BOX_PAUSE_MAX = 12.0
+BOX_MAX_PER_RUN = 20      # most game pages fetched in one run (keeps the backfill gentle)
+BOX_PAUSE_MIN = 10.0      # game pages are bigger, so wait longer between them
+BOX_PAUSE_MAX = 15.0
 BOX_RECHECK_DAYS = 7      # keep re-checking a game with no penalty details for this many days
 PEN_PRIOR_GAMES = 3       # every team starts as if it had played 3 average games
