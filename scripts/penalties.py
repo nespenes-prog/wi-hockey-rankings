@@ -155,6 +155,10 @@ def main():
                 stopped = str(e)
                 break
             except Exception as e:
+                if "404" in str(e):  # game page removed (cancelled or re-entered game): don't count as an error
+                    box[g["id"]] = dict(status="missing", reason="game page not found", checked=today.isoformat(), mn_tried=True)
+                    done += 1; miss += 1
+                    continue
                 err += 1
                 print(f"WARNING: box score {g['id']}: {e}")
                 if err > 10:
