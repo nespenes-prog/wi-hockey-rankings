@@ -120,20 +120,37 @@ def main():
                 redo.append(g)
             continue
         gday = dt.date.fromisoformat(g["date"])
+        mn_game = g["a"].startswith("x") or g["h"].startswith("x")
         if b and b["status"] == "missing":
-            if (today - gday).days > C.BOX_RECHECK_DAYS or b.get("checked") == today.isoformat():
+            if b.get("checked") == today.isoformat():
+                continue
+            if (today - gday).days > C.BOX_RECHECK_DAYS and not (mn_game and not b.get("mn_tried")):
                 continue
         todo.append(g)
     todo.sort(key=lambda g: g["date"], reverse=True)
     todo += sorted(redo, key=lambda g: g["date"], reverse=True)  # re-reads go after new games
     batch = todo[:C.BOX_MAX_PER_RUN]
-    ok = miss = err = done = 0
+    ok = miss = err = done = mn_found = 0
     stopped = None
     try:
         for g in batch:
             try:
                 html = get(f"/game/show/{g['id']}?subseason={C.LEAGUES[g['g']][1]}", pause=(C.BOX_PAUSE_MIN, C.BOX_PAUSE_MAX))
                 r = parse_box(html, g["a_name"], g["h_name"])
+                if r["status"] == "missing" and (g["a"].startswith("x") or g["h"].startswith("x")):
+                    # Try the same game number on Minnesota Hockey Hub
+                    try:
+                        r2 = parse_box(get(f"{C.MN_SITE}/game/show/{g['id']}", pause=(C.BOX_PAUSE_MIN, C.BOX_PAUSE_MAX)), g["a_name"], g["h_name"])
+                    except SystemExit:
+                        raise
+                    except Exception as e:
+                        r2 = dict(status="missing", reason=f"Minnesota page: {e}")
+                    if r2["status"] == "ok":
+                        r2["source"] = "mn"; mn_found += 1
+                    else:
+                        r2["reason"] = r.get("reason", "") + "; not on Minnesota Hockey Hub either"
+                    r2["mn_tried"] = True
+                    r = r2
             except SystemExit as e:
                 stopped = str(e)
                 break
@@ -152,7 +169,7 @@ def main():
         # Save whatever was read, even if the run stopped early
         BOX_FILE.write_text(json.dumps(box, sort_keys=True, separators=(",", ":")))
     have = sum(1 for b in box.values() if b["status"] == "ok")
-    print(f"Box scores: read {done} this run ({ok} with penalties, {miss} not entered yet, {err} errors); "
+    print(f"Box scores: read {done} this run ({ok} with penalties, {mn_found} of them from Minnesota Hockey Hub, {miss} not entered yet, {err} errors); "
           f"{len(todo) - done} still waiting; {have} games with penalty data in total")
     if stopped:
         sys.exit(stopped)

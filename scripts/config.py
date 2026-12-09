@@ -104,3 +104,7 @@ BOX_PAUSE_MIN = 10.0      # game pages are bigger, so wait longer between them
 BOX_PAUSE_MAX = 15.0
 BOX_RECHECK_DAYS = 7      # keep re-checking a game with no penalty details for this many days
 PEN_PRIOR_GAMES = 3       # every team starts as if it had played 3 average games
+
+# Games against Minnesota teams often have their box score on Minnesota Hockey Hub
+# (same SportsEngine system, same game number). Checked only when this site has none.
+MN_SITE = "https://stats.mnhockeyhub.com"
