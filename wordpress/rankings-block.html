@@ -128,7 +128,11 @@
       <p class="dchr-muted">Shown by jersey number; names are on Wisconsin Prep Hockey&#x2019;s box scores.</p>
     </div>
     <div class="dchr-card">
-      <div class="dchr-sub" style="margin-top:0">Next up &#x2013; projected penalties</div>
+      <div class="dchr-sub" style="margin-top:0">Results &#x2013; penalties</div>
+      <div class="dchr-scroll"><table>
+        <thead><tr><th>Date</th><th>Opponent</th><th class="n">Score</th><th class="n" data-tip="Penalties taken in that game, this team&#x2013;opponent (number of infractions). Red = this team took more than its expected number, blue = fewer.">Penalties<span class="dchr-q">?</span></th><th class="n" data-tip="What the model expected for that matchup, this team&#x2013;opponent, using current ratings.">Expected<span class="dchr-q">?</span></th><th class="n">PIM</th></tr></thead>
+        <tbody id="dchr-presults"></tbody></table></div>
+      <div class="dchr-sub">Next up &#x2013; projected penalties</div>
       <div class="dchr-scroll"><table>
         <thead><tr><th>Date</th><th>Opponent</th><th class="n" data-tip="Projected penalties for each team in that game: league average &#xD7; one team&#x2019;s Taking rating &#xD7; the other team&#x2019;s Drawing rating. Shown as this team&#x2013;opponent, with decimals because it&#x2019;s an average.">Proj. penalties<span class="dchr-q">?</span></th></tr></thead>
         <tbody id="dchr-pnext"></tbody></table></div>
@@ -445,6 +449,25 @@
       if (!lead.length) { var tdl = el("td", "dchr-muted", "No player details yet."); tdl.colSpan = 3; lb.appendChild(el("tr")).appendChild(tdl); }
       lead.forEach(function (p) {
         var tr = el("tr"); tr.appendChild(el("td", null, "#" + p[0])); tr.appendChild(el("td", "n", p[1])); tr.appendChild(el("td", "n", p[2])); lb.appendChild(tr);
+      });
+      var rb = $("dchr-presults"); rb.innerHTML = "";
+      var gl = (x && x.games) || [];
+      if (!gl.length) { var tdr = el("td", "dchr-muted", "No games yet."); tdr.colSpan = 6; rb.appendChild(el("tr")).appendChild(tdr); }
+      gl.forEach(function (g) {
+        // [date, opp, home, goals for, goals against, state, pen for, pen against, pim, exp for, exp against]
+        var tr = el("tr");
+        tr.appendChild(el("td", null, fmtDate(g[0])));
+        tr.appendChild(el("td", null, (g[2] ? "vs " : "@ ") + name(g[1])));
+        if (g[5] === "pending") { var w = el("td", "flat", "Awaiting result"); w.colSpan = 4; tr.appendChild(w); rb.appendChild(tr); return; }
+        var res = g[3] > g[4] ? "W" : g[3] < g[4] ? "L" : "T";
+        tr.appendChild(el("td", "n " + (res === "W" ? "up" : res === "L" ? "down" : "flat"), res + " " + g[3] + "-" + g[4]));
+        if (g[5] === "missing") { var m = el("td", "flat", "Penalties not entered"); m.colSpan = 2; m.style.color = "#888"; tr.appendChild(m); tr.appendChild(el("td", "n", "")); rb.appendChild(tr); return; }
+        var pt = el("td", "n", g[6] + "\u2013" + g[7]); pt.style.fontWeight = 600;
+        if (g[6] >= g[9] + 1.5) pt.style.color = "#B42318"; else if (g[6] <= g[9] - 1.5) pt.style.color = "#1D4ED8";
+        tr.appendChild(pt);
+        tr.appendChild(el("td", "n flat", g[9].toFixed(1) + "\u2013" + g[10].toFixed(1)));
+        tr.appendChild(el("td", "n", g[8]));
+        rb.appendChild(tr);
       });
       var nb = $("dchr-pnext"); nb.innerHTML = "";
       var nx = (x && x.next) || [];

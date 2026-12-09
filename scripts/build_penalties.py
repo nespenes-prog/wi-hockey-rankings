@@ -101,7 +101,28 @@ def main():
                     upcoming[t].append([x["date"], o, home,
                                         round(avg * take.get(t, 1.0) * draw.get(o, 1.0), 1),
                                         round(avg * take.get(o, 1.0) * draw.get(t, 1.0), 1)])
+        # Every game this season for each team, newest first: penalties both ways, expected, or why there's no data
+        played_list = defaultdict(list)
+        for gid, x in games.items():
+            if x["g"] != g or not x["a"] or not x["h"]:
+                continue
+            gday = dt.date.fromisoformat(x["date"])
+            if x["ag"] is None and not (today - dt.timedelta(days=14) <= gday < today):
+                continue  # future game, or an old one that was never played
+            b = box.get(gid)
+            for side, t, o, home in (("a", x["a"], x["h"], False), ("h", x["h"], x["a"], True)):
+                ef, ea = round(avg * take.get(t, 1.0) * draw.get(o, 1.0), 1), round(avg * take.get(o, 1.0) * draw.get(t, 1.0), 1)
+                mine, theirs = (x["ag"], x["hg"]) if side == "a" else (x["hg"], x["ag"])
+                if x["ag"] is None:
+                    state, pf, pa, pim = "pending", None, None, None
+                elif b and b.get("status") == "ok":
+                    other = "h" if side == "a" else "a"
+                    state, pf, pa, pim = "ok", b[side + "_pen"], b[other + "_pen"], b[side + "_pim"]
+                else:
+                    state, pf, pa, pim = "missing", None, None, None
+                played_list[t].append([x["date"], o, home, mine, theirs, state, pf, pa, pim, ef, ea])
         for r in weeks[-1]["rows"]:
+            r["games"] = sorted(played_list.get(r["id"], []), key=lambda e: e[0], reverse=True)
             pl = sorted(players.get(r["id"], {}).items(), key=lambda kv: (-kv[1][1], -kv[1][0], int(kv[0])))[:5]
             r["leaders"] = [[num, n, m] for num, (n, m) in pl]
             r["next"] = upcoming.get(r["id"], [])
