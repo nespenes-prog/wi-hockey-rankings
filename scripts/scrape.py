@@ -55,12 +55,19 @@ def parse_day(html, gender):
         img = tr.select_one("td.nowrap img")
         status = img.get("alt", "") if img else (tds[5].get_text(strip=True) if len(tds) > 5 else "")
         vs, hs = tds[1].get_text(strip=True), tds[3].get_text(strip=True)
+        # Start time shows in the status column until the game is final; keep it when we see it
+        tm = re.search(r"\b(\d{1,2}:\d{2})\s*([AP])\.?M", tr.get_text(" ", strip=True), re.I)
+        loc_td = tr.select_one("td.location, td[class*=location]") or (tds[4] if len(tds) > 5 else None)
+        rink = loc_td.get_text(" ", strip=True) if loc_td else ""
+        if re.search(r"final|^\d+$|:\d\d|postponed|cancel", rink, re.I):
+            rink = ""
         games.append(dict(
             id=tr["id"].replace("game_list_row_", ""), g=gender, date=day.isoformat(),
             a=team_id(ta), a_name=clean_name(tds[0].get_text(" ")),
             h=team_id(ha), h_name=clean_name(tds[2].get_text(" ")),
             ag=int(vs) if vs.isdigit() else None, hg=int(hs) if hs.isdigit() else None,
             ot=bool(re.search(r"OT", status, re.I)), final=bool(re.search(r"final", status, re.I)),
+            time=(tm.group(1) + " " + tm.group(2).upper() + "M") if tm else None, rink=rink or None,
         ))
     return day, games
 
@@ -114,6 +121,10 @@ def main():
             if real and real not in seen_days:
                 seen_days.add(real)
                 for row in rows:
+                    old = games.get(row["id"], {})
+                    for k in ("time", "rink"):  # a final game no longer shows its start time
+                        if not row.get(k) and old.get(k):
+                            row[k] = old[k]
                     games[row["id"]] = row
             d += dt.timedelta(days=1)
 
@@ -121,7 +132,8 @@ def main():
     if teams:
         TEAMS_FILE.write_text(json.dumps(teams, indent=0, sort_keys=True))
     scored = sum(1 for x in games.values() if x["ag"] is not None and x["hg"] is not None)
-    print(f"{len(games)} games stored ({scored} with scores); checked {start} to {end}")
+    print(f"{len(games)} games stored ({scored} with scores); checked {start} to {end}; "
+          f"{sum(1 for x in games.values() if x.get('time'))} with a start time, {sum(1 for x in games.values() if x.get('rink'))} with a rink")
     for w in warnings:
         print("WARNING:", w)
     if len(warnings) > 10:

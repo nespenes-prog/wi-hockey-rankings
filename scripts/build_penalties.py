@@ -34,7 +34,8 @@ def main():
     out = dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), genders={})
     for g in C.LEAGUES:
         ranked = {tid for tid, t in teams.items() if t.get("g") == g}
-        rows = []  # (date, team, opp, pen, pim, major, types)
+        rows = []  # (date, team, opp, pen, pim, major, types, kinds or None if not split yet)
+        big = defaultdict(list)  # team -> majors/misconducts/DQs with when and where, for finding video
         players = defaultdict(dict)  # team -> jersey -> [penalties, minutes]
         played = 0
         for gid, x in games.items():
@@ -45,8 +46,12 @@ def main():
             if not b or b.get("status") != "ok":
                 continue
             d = dt.date.fromisoformat(x["date"])
-            rows.append((d, x["a"], x["h"], b["a_pen"], b["a_pim"], b.get("a_major", 0), b.get("a_types", {})))
-            rows.append((d, x["h"], x["a"], b["h_pen"], b["h_pim"], b.get("h_major", 0), b.get("h_types", {})))
+            split = b.get("v", 1) >= 4
+            rows.append((d, x["a"], x["h"], b["a_pen"], b["a_pim"], b.get("a_major", 0), b.get("a_types", {}), b.get("a_kinds") if split else None))
+            rows.append((d, x["h"], x["a"], b["h_pen"], b["h_pim"], b.get("h_major", 0), b.get("h_types", {}), b.get("h_kinds") if split else None))
+            for side, t, o, home in (("a", x["a"], x["h"], False), ("h", x["h"], x["a"], True)):
+                for per, clk, num, call, kind in b.get(side + "_big", []):
+                    big[t].append([x["date"], o, home, per, clk, num, call, kind, x.get("time"), x.get("rink"), gid])
             for side, t in (("a", x["a"]), ("h", x["h"])):
                 for num, (n, m) in b.get(side + "_players", {}).items():
                     pl = players[t].setdefault(num, [0, 0]); pl[0] += n; pl[1] += m
@@ -61,9 +66,13 @@ def main():
         for c in cuts:
             rs = [r for r in rows if r[0] <= c]
             avg, take, draw = fit([(r[1], r[2], r[3]) for r in rs])
-            agg = defaultdict(lambda: dict(gp=0, pen=0, pim=0, maj=0, drawn=0, types=defaultdict(int)))
-            for d, t, o, pen, pim, maj, types in rs:
+            agg = defaultdict(lambda: dict(gp=0, pen=0, pim=0, maj=0, drawn=0, mj=0, mc=0, dq=0, unsorted=0, types=defaultdict(int)))
+            for d, t, o, pen, pim, maj, types, kinds in rs:
                 a = agg[t]; a["gp"] += 1; a["pen"] += pen; a["pim"] += pim; a["maj"] += maj
+                if kinds is None:
+                    a["unsorted"] += maj  # read before majors/misconducts/DQs were counted separately
+                else:
+                    a["mj"] += kinds.get("Major", 0); a["mc"] += kinds.get("Misconduct", 0); a["dq"] += kinds.get("DQ", 0)
                 for k, v in types.items(): a["types"][k] += v
                 agg[o]["drawn"] += pen
             out_rows = []
@@ -72,7 +81,7 @@ def main():
                     continue
                 top = sorted(a["types"].items(), key=lambda kv: (-kv[1], kv[0]))[:5]
                 out_rows.append(dict(id=t, gp=a["gp"], ppg=round(a["pen"] / a["gp"], 2), pimpg=round(a["pim"] / a["gp"], 1),
-                                     maj=a["maj"], dpg=round(a["drawn"] / a["gp"], 2),
+                                     maj=a["maj"], mj=a["mj"], mc=a["mc"], dq=a["dq"], unsorted=a["unsorted"], dpg=round(a["drawn"] / a["gp"], 2),
                                      take=round(take[t] * 100), draw=round(draw[t] * 100), top=top))
             out_rows.sort(key=lambda r: (-r["take"], -r["ppg"]))
             for i, r in enumerate(out_rows):
@@ -96,6 +105,7 @@ def main():
             pl = sorted(players.get(r["id"], {}).items(), key=lambda kv: (-kv[1][1], -kv[1][0], int(kv[0])))[:5]
             r["leaders"] = [[num, n, m] for num, (n, m) in pl]
             r["next"] = upcoming.get(r["id"], [])
+            r["big"] = sorted(big.get(r["id"], []), key=lambda e: (e[0], e[10], e[3], e[4]), reverse=True)
         with_data = len({gid for gid, b in box.items() if b.get("status") == "ok" and games.get(gid, {}).get("g") == g})
         out["genders"][g] = dict(weeks=weeks, coverage=[with_data, played])
     (DATA / "penalties.json").write_text(json.dumps(out, separators=(",", ":")))

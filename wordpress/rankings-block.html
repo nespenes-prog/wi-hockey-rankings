@@ -110,7 +110,7 @@
   <div class="dchr-card">
     <div class="dchr-scroll">
       <table>
-        <thead><tr><th class="n">State #</th><th class="n" id="dchr-pcol2">Area #</th><th class="n" data-tip="Change in this ranking since the previous week. &#x25B2; = more penalized than before, &#x25BC; = less.">Move<span class="dchr-q">?</span></th><th>Team</th><th>Conf.</th><th class="n" id="dchr-pdivcol">Div.</th><th class="n" data-tip="Games with penalty details in the box score. Games where the penalties weren&#x2019;t entered are left out.">Games<span class="dchr-q">?</span></th><th class="n" data-tip="Penalties taken per game (number of infractions, not minutes).">Pen/game<span class="dchr-q">?</span></th><th class="n" data-tip="Penalty minutes per game. Misconducts add a lot of minutes, which is why the ranking counts penalties instead.">PIM/game<span class="dchr-q">?</span></th><th class="n" data-tip="Majors, misconducts, game misconducts and match penalties, season total.">Majors &amp; misc.<span class="dchr-q">?</span></th><th class="n" data-tip="Taking rating: how often this team goes to the box compared with what its opponents usually cause. 100 = average. 150 = 50% more penalties than expected given who they played. This is what the ranking is sorted by.">Taking<span class="dchr-q">?</span></th><th class="n" data-tip="Drawing rating: how often opponents go to the box against this team, compared with what those opponents usually take. 100 = average. High usually means a fast, skilled team that forces penalties.">Drawing<span class="dchr-q">?</span></th></tr></thead>
+        <thead><tr><th class="n">State #</th><th class="n" id="dchr-pcol2">Area #</th><th class="n" data-tip="Change in this ranking since the previous week. &#x25B2; = more penalized than before, &#x25BC; = less.">Move<span class="dchr-q">?</span></th><th>Team</th><th>Conf.</th><th class="n" id="dchr-pdivcol">Div.</th><th class="n" data-tip="Games with penalty details in the box score. Games where the penalties weren&#x2019;t entered are left out.">Games<span class="dchr-q">?</span></th><th class="n" data-tip="Penalties taken per game (number of infractions, not minutes).">Pen/game<span class="dchr-q">?</span></th><th class="n" data-tip="Penalty minutes per game. Misconducts add a lot of minutes, which is why the ranking counts penalties instead.">PIM/game<span class="dchr-q">?</span></th><th class="n" id="dchr-pmj" data-tip="5-minute majors, season total. Shown only when a team in this list has one.">Majors<span class="dchr-q">?</span></th><th class="n" id="dchr-pmc" data-tip="10-minute misconducts, season total. Shown only when a team in this list has one.">Misc.<span class="dchr-q">?</span></th><th class="n" id="dchr-pdq" data-tip="Disqualifications: game misconducts, match penalties and gross misconducts, season total. Shown only when a team in this list has one.">DQs<span class="dchr-q">?</span></th><th class="n" id="dchr-pun" data-tip="Majors, misconducts and DQs from games read before they were counted separately. These games are being re-read and will move into the three columns.">Not yet sorted<span class="dchr-q">?</span></th><th class="n" data-tip="Taking rating: how often this team goes to the box compared with what its opponents usually cause. 100 = average. 150 = 50% more penalties than expected given who they played. This is what the ranking is sorted by.">Taking<span class="dchr-q">?</span></th><th class="n" data-tip="Drawing rating: how often opponents go to the box against this team, compared with what those opponents usually take. 100 = average. High usually means a fast, skilled team that forces penalties.">Drawing<span class="dchr-q">?</span></th></tr></thead>
         <tbody id="dchr-ptable" class="dchr-click"></tbody>
       </table>
     </div>
@@ -135,6 +135,13 @@
       <h3 style="margin-top:18px">Reading this list</h3>
       <p class="dchr-muted" style="font-size:14px;line-height:1.5">Penalty counts reflect the officiating as well as the players: a crew calling it tight raises both teams&#x2019; numbers that night. Over a season that mostly evens out. A team high on this list takes more penalties than its opponents usually cause, which can mean undisciplined as much as rough, so read it as &#x201C;most penalized,&#x201D; not &#x201C;dirtiest.&#x201D;</p>
     </div>
+  </div>
+  <div class="dchr-card">
+    <div class="dchr-sub" style="margin-top:0" id="dchr-pbighead">Majors, misconducts &amp; DQs &#x2013; finding the video</div>
+    <div class="dchr-scroll"><table>
+      <thead><tr><th data-tip="Rough time of day to start looking in the video: the game&#x2019;s start time plus a typical length for each period with intermissions (about 40 minutes a period). Runs late when a game has lots of stoppages.">Look around<span class="dchr-q">?</span></th><th>Date</th><th>Game</th><th>Rink</th><th data-tip="Period and the game clock shown in the box score. Use this to pin it down once you&#x2019;re in the right stretch of video.">Period &#xB7; clock<span class="dchr-q">?</span></th><th>Player</th><th>Penalty</th><th></th></tr></thead>
+      <tbody id="dchr-pbig"></tbody></table></div>
+    <p class="dchr-muted" id="dchr-pbignote"></p>
   </div>
   </div>
 
@@ -358,6 +365,44 @@
         " penalties a game, " + (t.take >= 100 ? (t.take - 100) + "% more" : (100 - t.take) + "% fewer") + " than expected against the teams it has played.";
       $("dchr-note").hidden = true;
     }
+    function lookAround(start, per) {
+      // start like "7:00 PM"; each period about 40 minutes with the intermission
+      var m = /^(\d{1,2}):(\d{2}) ([AP])M$/.exec(start || "");
+      var win = { "1st": [0, 35], "2nd": [40, 80], "3rd": [80, 120], "OT": [120, 145] }[per];
+      if (!m || !win) return null;
+      var t0 = (parseInt(m[1], 10) % 12 + (m[3] === "P" ? 12 : 0)) * 60 + parseInt(m[2], 10);
+      function f(t) { var h = Math.floor(t / 60) % 24, mm = t % 60, ap = h >= 12 ? "PM" : "AM"; return ((h + 11) % 12 + 1) + ":" + (mm < 10 ? "0" : "") + mm + " " + ap; }
+      var a = f(t0 + win[0]), b = f(t0 + win[1]);
+      return "\u2248" + a.replace(/ (AM|PM)$/, a.slice(-2) === b.slice(-2) ? "" : " $1") + "\u2013" + b;
+    }
+    function drawBig(sel, x) {
+      var tb = $("dchr-pbig"); tb.innerHTML = "";
+      $("dchr-pbighead").textContent = (sel ? name(sel) + " \u2013 " : "") + "Majors, misconducts & DQs \u2013 finding the video";
+      var list = (x && x.big) || [], waiting = (x && x.unsorted) || 0, noTime = 0;
+      if (!list.length) {
+        var td = el("td", "dchr-muted", !x ? "Pick a team in the table." : waiting ? "None with details yet \u2013 " + waiting + " from earlier games are waiting to be re-read." : "None this season.");
+        td.colSpan = 8; tb.appendChild(el("tr")).appendChild(td);
+      }
+      list.forEach(function (e) {
+        // [date, opp, home, period, clock, jersey, call, kind, start time, rink, game id]
+        var tr = el("tr"), when = lookAround(e[8], e[3]);
+        if (!e[8]) noTime++;
+        var w = el("td", null, when || (e[8] ? "Start " + e[8] : "Start time n/a")); w.style.fontWeight = when ? 700 : 400; if (!when) w.style.color = "#888"; tr.appendChild(w);
+        tr.appendChild(el("td", null, fmtDate(e[0]) + (e[8] ? " \u00B7 " + e[8] : "")));
+        tr.appendChild(el("td", null, (e[2] ? "vs " : "@ ") + name(e[1])));
+        tr.appendChild(el("td", null, e[9] || (name(e[2] ? sel : e[1]) + " home rink")));
+        tr.appendChild(el("td", null, [e[3], e[4]].filter(Boolean).join(" \u00B7 ") || "\u2014"));
+        tr.appendChild(el("td", null, e[5] ? "#" + e[5] : "Team"));
+        var dq = /game misconduct|match|gross/i.test(e[7]);
+        var pk = el("td", null, e[6] + " \u2013 " + e[7]); if (dq) { pk.style.color = "#B42318"; pk.style.fontWeight = 700; } tr.appendChild(pk);
+        var lk = el("td"), a = el("a", null, "Box score"); a.href = "https://www.wisconsinprephockey.net/game/show/" + e[10]; a.target = "_blank"; a.rel = "noopener"; lk.appendChild(a); tr.appendChild(lk);
+        tb.appendChild(tr);
+      });
+      var notes = [];
+      if (list.length && waiting) notes.push(waiting + " more from earlier games are waiting to be re-read and will be added.");
+      if (noTime) notes.push("Start times are picked up from the schedule on game day, so games before Dec. 10 don\u2019t have one; the date, rink and period still narrow it down.");
+      $("dchr-pbignote").textContent = notes.join(" ");
+    }
     function drawPen() {
       var tb = $("dchr-ptable"); tb.innerHTML = "";
       $("dchr-pcol2").textContent = isConf() ? "Conf #" : (S.div && hasDiv() && S.scope === "state") ? "Div #" : (S.scope === "state" ? "#" : "Area #");
@@ -366,6 +411,9 @@
       $("dchr-pcover").textContent = P ? "Penalty details from " + cov[0] + " of " + cov[1] + " completed " + (S.g === "B" ? "boys" : "girls") + " games so far. Grayed rows have fewer than 3 games." : "";
       if (!P) { var td0 = el("td", "dchr-muted", "Penalty data isn\u2019t available yet. It\u2019s added by the daily job."); td0.colSpan = 12; tb.appendChild(el("tr")).appendChild(td0); return; }
       var sel = selTeam(), r = penRows().filter(inScope);
+      var show = {};
+      ["mj", "mc", "dq", "unsorted"].forEach(function (k) { show[k] = r.some(function (q) { return (q[k] || 0) > 0; }); });
+      $("dchr-pmj").hidden = !show.mj; $("dchr-pmc").hidden = !show.mc; $("dchr-pdq").hidden = !show.dq; $("dchr-pun").hidden = !show.unsorted;
       if (!r.length) { var td = el("td", "dchr-muted", "No penalty data yet."); td.colSpan = 12; tb.appendChild(el("tr")).appendChild(td); }
       r.forEach(function (x, idx) {
         var tr = el("tr");
@@ -377,7 +425,13 @@
         if (S.scope === "state" && area().has(x.id)) t.appendChild(el("span", "dchr-tag", "area"));
         c((D.conf && D.conf[x.id]) || "");
         if (hasDiv()) c(divOf(x.id) ? "D" + divOf(x.id) : "", "n");
-        c(x.gp, "n"); c(x.ppg.toFixed(1), "n"); c(x.pimpg.toFixed(1), "n"); c(x.maj, "n");
+        c(x.gp, "n"); c(x.ppg.toFixed(1), "n"); c(x.pimpg.toFixed(1), "n");
+        [["mj", show.mj], ["mc", show.mc], ["dq", show.dq], ["unsorted", show.unsorted]].forEach(function (k) {
+          if (!k[1]) return;
+          var v = x[k[0]] || 0, td = c(v || "", "n");
+          if (k[0] === "dq" && v) { td.style.color = "#B42318"; td.style.fontWeight = 700; }
+          if (k[0] === "unsorted") td.style.color = "#888";
+        });
         var tk = c(x.take, "n"); tk.style.fontWeight = 700; if (x.take >= 125) tk.style.color = "#B42318";
         c(x.draw, "n");
         tr.addEventListener("click", function () { S.team = x.id; drawAll(); });
@@ -402,6 +456,7 @@
         tr.appendChild(el("td", "n " + (g[3] > g[4] ? "down" : g[3] < g[4] ? "up" : "flat"), g[3].toFixed(1) + "\u2013" + g[4].toFixed(1)));
         nb.appendChild(tr);
       });
+      drawBig(sel, x);
       var ul = $("dchr-pcalls"); ul.innerHTML = "";
       var top = x ? x.top : [];
       if (!top.length) { ul.appendChild(el("li", "dchr-muted", "No call details yet.")); }

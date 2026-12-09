@@ -20,4 +20,6 @@ day, g = parse_day(DAY, "B")
 assert str(day) == "2026-11-28", day
 assert g[0]["a"] == "9644991" and g[0]["h"] == "x9533637" and g[0]["ag"] == 5 and g[0]["hg"] == 4 and g[0]["ot"] and g[0]["final"], g[0]
 assert g[1]["a_name"] == "Madison West" and g[1]["ag"] is None and not g[1]["final"], g[1]
+assert g[0]["rink"] == "Somerset Ice Arena" and g[0]["time"] is None, g[0]
+assert g[1]["rink"] == "Woodman's" and g[1]["time"] == "7:00 PM", g[1]
 print("parse_day ok:", g[0]["a_name"], g[0]["ag"], "-", g[0]["hg"], g[0]["h_name"])

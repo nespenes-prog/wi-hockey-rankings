@@ -13,7 +13,7 @@ from scrape import get, DATA
 
 GAMES_FILE = DATA / "games.json"
 BOX_FILE = DATA / "boxscores.json"
-PARSER_VERSION = 4  # bump when the reader improves; older games get re-read once, last in line
+PARSER_VERSION = 5  # bump when the reader improves; older games get re-read once, last in line
 TOTALS_RE = re.compile(r"(\d+)\s+minutes?\s+on\s+(\d+)\s+infractions?", re.I)
 TYPE_RE = re.compile(r"[-–]\s*(Double Minor|Minor|Major|Gross Misconduct|Game Misconduct|Misconduct|Match)\b", re.I)
 
@@ -32,6 +32,18 @@ def which_team(label, a_name, h_name):
     ra, rh = difflib.SequenceMatcher(None, lab, na).ratio(), difflib.SequenceMatcher(None, lab, nh).ratio()
     if max(ra, rh) >= 0.6 and abs(ra - rh) > 0.1:
         return "a" if ra > rh else "h"
+    return None
+
+def period_name(text):
+    """'1st Period' -> '1st', 'Overtime' -> 'OT'; None if the text isn't a period heading."""
+    t = (text or "").strip().lower()
+    m = re.match(r"(1st|2nd|3rd|\d+th)\b.*period|period\s*(\d)", t)
+    if m:
+        return m.group(1) or {"1": "1st", "2": "2nd", "3": "3rd"}.get(m.group(2), m.group(2) + "th")
+    if re.match(r"(\d*\s*)?(ot|overtime)\b", t):
+        return "OT"
+    if re.match(r"(so|shootout)\b", t):
+        return "SO"
     return None
 
 def parse_box(html, a_name, h_name):
@@ -61,23 +73,33 @@ def parse_box(html, a_name, h_name):
         out[s + "_major"] = 0
         out[s + "_players"] = {}   # jersey number -> [penalties, minutes]; names are not stored
         out[s + "_kinds"] = {"Major": 0, "Misconduct": 0, "DQ": 0}  # DQ = game misconduct, match or gross misconduct
+        out[s + "_big"] = []  # each major/misconduct/DQ: [period, clock, jersey, call, kind], for finding video
 
     # Penalty summary lines. The site lists them as
     #   <li class="scoring_info"><ul><li class="team_name">Team</li><li class="play_details">#17 Name Tripping - Minor (2:00)</li></ul></li>
     # (table rows are handled too, in case the layout changes).
-    lines = []
-    for li in soup.select("li.scoring_info"):
-        t, d = li.select_one(".team_name"), li.select_one(".play_details")
+    lines = []  # (team label, details cell, period, clock)
+    per = ""
+    for li in soup.select("li.interval_row, li.scoring_info"):
+        if "interval_row" in (li.get("class") or []):
+            per = period_name(li.get_text(" ", strip=True)) or per
+            continue
+        t, d, c = li.select_one(".team_name"), li.select_one(".play_details"), li.select_one(".game_clock")
         if t and d:
-            lines.append((t.get_text(" ", strip=True), d))
+            lines.append((t.get_text(" ", strip=True), d, per, c.get_text(strip=True) if c else ""))
     if not lines:
+        per = ""
         for tr in soup.find_all("tr"):
+            th = tr.find("th")
+            if th and period_name(th.get_text(" ", strip=True)):
+                per = period_name(th.get_text(" ", strip=True)); continue
             cells = tr.find_all("td")
             d = next((c for c in cells if TYPE_RE.search(c.get_text(" ", strip=True)) and "(" in c.get_text()), None)
             if d:
                 t = next((c.get_text(" ", strip=True) for c in cells if c is not d and which_team(c.get_text(" ", strip=True), a_name, h_name)), "")
-                lines.append((t, d))
-    for label, desc_cell in lines:
+                clk = next((c.get_text(strip=True) for c in cells if re.fullmatch(r"\d{1,2}:\d{2}", c.get_text(strip=True))), "")
+                lines.append((t, d, per, clk))
+    for label, desc_cell, per, clk in lines:
         if not (TYPE_RE.search(desc_cell.get_text(" ", strip=True)) and "(" in desc_cell.get_text()):
             continue  # a goal, not a penalty
         team = which_team(label, a_name, h_name)
@@ -102,6 +124,7 @@ def parse_box(html, a_name, h_name):
         if kind in ("Major", "Game Misconduct", "Misconduct", "Gross Misconduct", "Match"):
             out[team + "_major"] += 1
             out[team + "_kinds"]["Major" if kind == "Major" else "Misconduct" if kind == "Misconduct" else "DQ"] += 1
+            out[team + "_big"].append([per, clk, num.group(1) if num else "", call, kind])
 
     # A zero-zero game with no player stats table is "not entered", not "clean"
     if out["a_pen"] == 0 and out["h_pen"] == 0 and "PIM" not in soup.get_text():
@@ -119,7 +142,7 @@ def main():
         b = box.get(gid)
         if b and b["status"] == "ok":
             v = b.get("v", 1)
-            if v < 3 or (v < PARSER_VERSION and (b.get("a_major", 0) + b.get("h_major", 0)) > 0):
+            if v < 3 or (v < PARSER_VERSION and (b.get("a_major", 0) + b.get("h_major", 0)) > 0):  # only games with a major need the new details
                 redo.append(g)
             continue
         gday = dt.date.fromisoformat(g["date"])
