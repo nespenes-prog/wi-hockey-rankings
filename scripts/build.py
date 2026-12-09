@@ -126,10 +126,14 @@ def main():
             ph = None if tbd else round(kh / (ka + kh), 3)
             upcoming.append([x["date"], a, h, ph, None if tbd else xg(a, h), None if tbd else xg(h, a)])
             names.setdefault(a, x["a_name"]); names.setdefault(h, x["h_name"])
+        # Games already played (date before today) with no score posted yet, last 14 days
+        pending = sorted(([x["date"], x["a"] or "?", x["h"] or "?"] for x in games
+                          if x["g"] == g and x["ag"] is None and x["a"] and x["h"]
+                          and 0 < (today - dt.date.fromisoformat(x["date"])).days <= 14), reverse=True)
         unknown = sorted({names.get(t, t) for x in played for t in (x["a"], x["h"]) if not t.startswith("x") and ranked_ok is not None and t not in ranked_ok})
         if unknown:
             out["warnings"].append(f"{g}: teams not in standings (not ranked): " + ", ".join(unknown))
-        out["genders"][g] = dict(weeks=weeks, results=results, upcoming=upcoming, area=sorted(area))
+        out["genders"][g] = dict(weeks=weeks, results=results, upcoming=upcoming, pending=pending, area=sorted(area))
     out["names"] = {t: n for t, n in names.items() if t}
     out["conf"] = {tid: t.get("conf", "") for tid, t in teams.items()}
     out["div"] = {tid: (2 if tid in C.DIVISION2_TEAM_IDS else 1) for tid, t in teams.items() if t.get("g") == "B"}

@@ -298,7 +298,14 @@
       $("dchr-teamline").textContent = x ? "#" + x.rk + " statewide \u00B7 " + x.w + "-" + x.l + "-" + x.t + " \u00B7 rating " + x.k : "";
       var tb = $("dchr-results"); tb.innerHTML = "";
       var res = G().results.filter(function (g) { return g[1] === id || g[2] === id; });
-      if (!res.length) { var td = el("td", "dchr-muted", "No results yet."); tb.appendChild(el("tr")).appendChild(td); }
+      (G().pending || []).filter(function (g) { return g[1] === id || g[2] === id; }).forEach(function (g) {
+        var home = g[2] === id, tr = el("tr");
+        tr.appendChild(el("td", null, fmtDate(g[0])));
+        tr.appendChild(el("td", null, (home ? "vs " : "@ ") + name(home ? g[1] : g[2])));
+        var w = el("td", "flat", "Awaiting result"); w.colSpan = 2; tr.appendChild(w);
+        tb.appendChild(tr);
+      });
+      if (!res.length && !tb.children.length) { var td = el("td", "dchr-muted", "No results yet."); tb.appendChild(el("tr")).appendChild(td); }
       res.forEach(function (g) {
         var home = g[2] === id, mine = home ? g[4] : g[3], theirs = home ? g[3] : g[4], opp = home ? g[1] : g[2];
         var r = mine > theirs ? "W" : mine < theirs ? "L" : "T";
