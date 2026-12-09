@@ -13,7 +13,7 @@ from scrape import get, DATA
 
 GAMES_FILE = DATA / "games.json"
 BOX_FILE = DATA / "boxscores.json"
-PARSER_VERSION = 3  # bump when the reader improves; older games get re-read once, last in line
+PARSER_VERSION = 4  # bump when the reader improves; older games get re-read once, last in line
 TOTALS_RE = re.compile(r"(\d+)\s+minutes?\s+on\s+(\d+)\s+infractions?", re.I)
 TYPE_RE = re.compile(r"[-–]\s*(Double Minor|Minor|Major|Gross Misconduct|Game Misconduct|Misconduct|Match)\b", re.I)
 
@@ -60,6 +60,7 @@ def parse_box(html, a_name, h_name):
         out[s + "_types"] = {}
         out[s + "_major"] = 0
         out[s + "_players"] = {}   # jersey number -> [penalties, minutes]; names are not stored
+        out[s + "_kinds"] = {"Major": 0, "Misconduct": 0, "DQ": 0}  # DQ = game misconduct, match or gross misconduct
 
     # Penalty summary lines. The site lists them as
     #   <li class="scoring_info"><ul><li class="team_name">Team</li><li class="play_details">#17 Name Tripping - Minor (2:00)</li></ul></li>
@@ -100,6 +101,7 @@ def parse_box(html, a_name, h_name):
             out[team + "_types"][call] = out[team + "_types"].get(call, 0) + 1
         if kind in ("Major", "Game Misconduct", "Misconduct", "Gross Misconduct", "Match"):
             out[team + "_major"] += 1
+            out[team + "_kinds"]["Major" if kind == "Major" else "Misconduct" if kind == "Misconduct" else "DQ"] += 1
 
     # A zero-zero game with no player stats table is "not entered", not "clean"
     if out["a_pen"] == 0 and out["h_pen"] == 0 and "PIM" not in soup.get_text():
@@ -116,7 +118,8 @@ def main():
             continue
         b = box.get(gid)
         if b and b["status"] == "ok":
-            if b.get("v", 1) < PARSER_VERSION:
+            v = b.get("v", 1)
+            if v < 3 or (v < PARSER_VERSION and (b.get("a_major", 0) + b.get("h_major", 0)) > 0):
                 redo.append(g)
             continue
         gday = dt.date.fromisoformat(g["date"])

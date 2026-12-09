@@ -59,7 +59,8 @@ LIST_PAGE = """<table><tr><td>Regis/Altoona/McDonell</td><td>8 minutes on 4 infr
 </ul><table><tr><th>PIM</th></tr></table>"""
 r = parse_box(LIST_PAGE, "Regis/Altoona/McDonell", "Viroqua")
 assert r["a_types"] == {"Tripping": 1, "Elbowing": 1, "Too Many Men On The Ice": 1}, r["a_types"]
-assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 3, r
+assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 4, r
+assert r["h_kinds"] == {"Major": 1, "Misconduct": 0, "DQ": 1} and r["a_kinds"] == {"Major": 0, "Misconduct": 0, "DQ": 0}, r["h_kinds"]
 assert r["h_players"] == {"20": [2, 15]} and r["a_players"] == {"17": [1, 2], "18": [1, 2]}, (r["a_players"], r["h_players"])
 assert "Gronemus" not in str(r) and "Daniel" not in str(r)
 print("list layout ok")
