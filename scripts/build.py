@@ -3,6 +3,7 @@ import datetime as dt, json, math
 from collections import defaultdict
 from pathlib import Path
 import config as C
+from summaries import summarize
 
 DATA = Path(__file__).resolve().parent.parent / "docs" / "data"
 
@@ -111,7 +112,18 @@ def main():
                 if r["id"] in area: arank += 1; r["ark"] = arank
                 r["chg"] = (prev[r["id"]] - r["rk"]) if r["id"] in prev else None
             prev = {r["id"]: r["rk"] for r in rows}
-            weeks.append(dict(through=c.isoformat(), live=(c == latest and c.weekday() != 6), rows=rows))
+            ranked_ids = {r["id"] for r in rows}
+            before = [x for x in played if dt.date.fromisoformat(x["date"]) <= cuts[cuts.index(c) - 1]] if cuts.index(c) else []
+            wk = dict(through=c.isoformat(), live=(c == latest and c.weekday() != 6), rows=rows)
+            if before:
+                wk["sum"] = summarize(before, gs, ranked_ids, names)
+                wk["sum"]["since"] = cuts[cuts.index(c) - 1].isoformat()
+            if c == latest:  # the most recent game day on its own ("last night")
+                prior = [x for x in played if dt.date.fromisoformat(x["date"]) < latest]
+                if prior:
+                    wk["night"] = summarize(prior, gs, ranked_ids, names)
+                    wk["night"]["date"] = latest.isoformat()
+            weeks.append(wk)
         K, _ = krach(played)
         avg, att, dfn = score_model(played)
         def xg(t, o):  # expected goals for t against o; unplayed teams count as average

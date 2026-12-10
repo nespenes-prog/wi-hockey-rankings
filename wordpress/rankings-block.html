@@ -13,6 +13,17 @@
     #dchr select { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid #E5E5E5; border-radius: 6px; }
     #dchr .dchr-note { border-left: 4px solid #C2450F; background: #FFF6EF; padding: 8px 12px; font-size: 13px; border-radius: 4px; margin-bottom: 16px; }
     #dchr .dchr-card { border: 1px solid #E5E5E5; border-radius: 10px; padding: 18px; background: #fff; min-width: 0; }
+    #dchr .dchr-mv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+    #dchr .dchr-mv-head h3 { margin: 0; }
+    #dchr .dchr-mv-tabs button { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid #1F4E79; background: #fff; color: #1F4E79; border-radius: 999px; cursor: pointer; margin-right: 4px; }
+    #dchr .dchr-mv-tabs button[aria-pressed="true"] { background: #1F4E79; color: #fff; font-weight: 600; }
+    #dchr .dchr-mv-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 10px; }
+    #dchr .dchr-mv-item { padding: 8px 0; border-bottom: 1px solid #F0F0F0; cursor: pointer; }
+    #dchr .dchr-mv-item:hover { background: #F7F9FC; }
+    #dchr .dchr-mv-t { font-weight: 600; font-size: 15px; }
+    #dchr .dchr-mv-g { font-size: 13px; color: #444; margin-top: 2px; }
+    #dchr .dchr-mv-w { font-size: 13px; color: #666; margin-top: 2px; line-height: 1.45; }
+    #dchr .dchr-why { background: #F7F9FC; border-left: 4px solid #1F4E79; border-radius: 4px; padding: 8px 12px; font-size: 13px; line-height: 1.5; margin-top: 10px; }
     #dchr .dchr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-top: 18px; }
     #dchr .dchr-scroll { overflow-x: auto; }
     #dchr table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -96,12 +107,22 @@
     </div>
     <div class="dchr-card">
       <div><span class="dchr-big" id="dchr-team">&#x2014;</span> <span class="dchr-muted" id="dchr-teamline"></span></div>
+      <div class="dchr-why" id="dchr-why" hidden></div>
       <div class="dchr-sub">Results</div>
       <div class="dchr-scroll"><table><tbody id="dchr-results"></tbody></table></div>
       <div class="dchr-sub">Next up</div>
       <div class="dchr-scroll"><table>
         <thead><tr><th>Date</th><th>Opponent</th><th class="n" data-tip="Chance of winning, from the two teams&#x2019; Ratings: team rating &#xF7; (team rating + opponent rating).">Win chance<span class="dchr-q">?</span></th><th class="n" data-tip="Projected score: the average number of goals each team would be expected to score, based on how many goals each team has scored and allowed so far, adjusted for opponents. Shown with decimals because it&#x2019;s an average, not a final score. Early in the season, these swing a lot.">Proj. score<span class="dchr-q">?</span></th></tr></thead>
         <tbody id="dchr-next"></tbody></table></div>
+    </div>
+  </div>
+  <div class="dchr-card" id="dchr-movers" style="margin-top:16px">
+    <div class="dchr-mv-head"><h3 id="dchr-mv-title">Movers</h3><span class="dchr-mv-tabs" id="dchr-mv-tabs"></span></div>
+    <div class="dchr-muted" id="dchr-mv-sub"></div>
+    <div class="dchr-mv-cols">
+      <div><div class="dchr-sub" style="margin-top:0">Biggest risers</div><div id="dchr-mv-up"></div></div>
+      <div><div class="dchr-sub" style="margin-top:0">Biggest fallers</div><div id="dchr-mv-down"></div></div>
+      <div><div class="dchr-sub" style="margin-top:0" data-tip="Games the lower-rated team won, using ratings from before these games. Lowest chance first.">Upsets<span class="dchr-q">?</span></div><div id="dchr-mv-upsets"></div></div>
     </div>
   </div>
   </div>
@@ -163,7 +184,7 @@
 
     var root = document.getElementById("dchr");
     var $ = function (id) { return document.getElementById(id); };
-    var S = { view: "rank", g: "B", scope: "area", div: "", week: null, team: null }, D = null, P = null;
+    var S = { view: "rank", g: "B", scope: "area", div: "", week: null, team: null, mv: "night" }, D = null, P = null;
     var PEN_URL = DATA_URL.replace("rankings.json", "penalties.json");
 
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -303,10 +324,78 @@
       });
     }
 
+    function mvSum() {
+      var w = weekObj(); if (!w) return null;
+      if (S.mv === "night" && w.night) return { s: w.night, label: "Last game day \u00B7 " + fmtDate(w.night.date) };
+      if (w.sum) return { s: w.sum, label: (w.live ? "This week so far \u00B7 since " : "Week ending " + fmtDate(w.through) + " \u00B7 vs ") + fmtDate(w.sum.since) };
+      if (w.night) return { s: w.night, label: "Last game day \u00B7 " + fmtDate(w.night.date) };
+      return null;
+    }
+    function moverPool(id) {
+      if (isConf() || (S.div && hasDiv())) return inScope({ id: id });
+      if (S.scope === "area") return area().has(id);
+      return true;
+    }
+    function drawMovers() {
+      var w = weekObj(), m = mvSum(), box = $("dchr-movers");
+      box.hidden = !m; if (!m) return;
+      var tabs = $("dchr-mv-tabs"); tabs.innerHTML = "";
+      if (w.night && w.sum) {
+        [["night", "Last game day"], ["week", w.live ? "This week so far" : "This week"]].forEach(function (t) {
+          var b = el("button", null, t[1]); b.type = "button";
+          var on = (S.mv === "night") === (t[0] === "night"); b.setAttribute("aria-pressed", String(on));
+          b.addEventListener("click", function () { S.mv = t[0]; drawMovers(); drawTeam(); }); tabs.appendChild(b);
+        });
+      }
+      var s = m.s, ids = Object.keys(s.teams).filter(moverPool);
+      var scopeTxt = S.scope === "state" ? "statewide" : S.scope === "area" ? "area teams" : S.scope + " teams";
+      $("dchr-mv-title").textContent = "Movers";
+      $("dchr-mv-sub").textContent = m.label + " \u00B7 " + s.games + " game" + (s.games === 1 ? "" : "s") + " statewide \u00B7 showing " + scopeTxt + ". Click a team for details.";
+      function item(id) {
+        var t = s.teams[id], d = el("div", "dchr-mv-item");
+        var arrow = t.chg > 0 ? "\u25B2" + t.chg : "\u25BC" + (-t.chg);
+        var head = el("div", "dchr-mv-t"); var a = el("span", t.chg > 0 ? "up" : "down", arrow + " "); head.appendChild(a);
+        head.appendChild(document.createTextNode(name(id) + "  (#" + t.was + " \u2192 #" + t.rk + ")")); d.appendChild(head);
+        if (t.games) d.appendChild(el("div", "dchr-mv-g", t.rec + ": " + t.games));
+        if (t.why) d.appendChild(el("div", "dchr-mv-w", t.why));
+        d.addEventListener("click", function () { S.team = id; drawAll(); jumpToTeam(); });
+        return d;
+      }
+      var n = S.scope === "state" ? 5 : 4;
+      var ups = ids.filter(function (id) { return s.teams[id].chg > 0; }).sort(function (p, q) { return s.teams[q].chg - s.teams[p].chg; }).slice(0, n);
+      var downs = ids.filter(function (id) { return s.teams[id].chg < 0; }).sort(function (p, q) { return s.teams[p].chg - s.teams[q].chg; }).slice(0, n);
+      [["dchr-mv-up", ups, "No one moved up."], ["dchr-mv-down", downs, "No one moved down."]].forEach(function (c) {
+        var b = $(c[0]); b.innerHTML = ""; c[1].forEach(function (id) { b.appendChild(item(id)); });
+        if (!c[1].length) b.appendChild(el("div", "dchr-muted", c[2]));
+      });
+      var ub = $("dchr-mv-upsets"); ub.innerHTML = "";
+      var us = (s.upsets || []).filter(function (u) { return moverPool(u[2]) || moverPool(u[3]); }).slice(0, n);
+      us.forEach(function (u) {
+        // [chance, date, winner, loser, score, winner rank before, loser rank before]
+        var d = el("div", "dchr-mv-item");
+        d.appendChild(el("div", "dchr-mv-t", (u[5] ? "#" + u[5] + " " : "") + name(u[2]) + " over " + (u[6] ? "#" + u[6] + " " : "") + name(u[3])));
+        d.appendChild(el("div", "dchr-mv-g", u[4] + " \u00B7 " + fmtDate(u[1]) + " \u00B7 about a " + Math.round(u[0] * 100) + "% chance going in"));
+        d.addEventListener("click", function () { S.team = u[2]; drawAll(); jumpToTeam(); });
+        ub.appendChild(d);
+      });
+      if (!us.length) ub.appendChild(el("div", "dchr-muted", "No upsets involving these teams."));
+    }
+    function jumpToTeam() { var t = $("dchr-team"); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    function drawWhy(id) {
+      var m = mvSum(), box = $("dchr-why");
+      var t = m && m.s.teams[id];
+      if (!t || (!t.chg && !t.games)) { box.hidden = true; return; }
+      box.hidden = false; box.innerHTML = "";
+      var head = el("b", null, m.label.split(" \u00B7 ")[0] + ": ");
+      box.appendChild(head);
+      var mv = t.chg > 0 ? "up " + t.chg + " to #" + t.rk : t.chg < 0 ? "down " + (-t.chg) + " to #" + t.rk : "held at #" + t.rk;
+      box.appendChild(document.createTextNode(mv + (t.games ? ". " + t.rec + ": " + t.games + "." : ".") + (t.why ? " " + t.why : "")));
+    }
     function drawTeam() {
       var id = selTeam(), x = rows().find(function (r) { return r.id === id; });
       $("dchr-team").textContent = id ? name(id) : "\u2014";
       $("dchr-teamline").textContent = x ? "#" + x.rk + " statewide \u00B7 " + x.w + "-" + x.l + "-" + x.t + " \u00B7 rating " + x.k : "";
+      drawWhy(id);
       var tb = $("dchr-results"); tb.innerHTML = "";
       var res = G().results.filter(function (g) { return g[1] === id || g[2] === id; });
       (G().pending || []).filter(function (g) { return g[1] === id || g[2] === id; }).forEach(function (g) {
@@ -502,7 +591,7 @@
       root.querySelectorAll("[data-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === S.view)); });
       $("dchr-rankview").hidden = S.view !== "rank"; $("dchr-penview").hidden = S.view !== "pen";
       drawWeeks(); drawLede();
-      if (S.view === "pen") { drawPen(); } else { drawTable(); drawChart(); drawTeam(); }
+      if (S.view === "pen") { drawPen(); } else { drawMovers(); drawTable(); drawChart(); drawTeam(); }
     }
 
     root.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { S.view = b.getAttribute("data-view"); S.week = null; drawAll(); }); });
