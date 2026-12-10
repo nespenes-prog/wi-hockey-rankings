@@ -6,8 +6,9 @@ name: Penalty catch-up
 on:
   schedule:
     # Daytime only: nothing touches the site between 5:30 PM and 5:30 AM Central,
-    # when games are on and everyone is checking scores.
-    - cron: "15 12 * 11,12,1,2,3 *"   # 6:15 AM Central
+    # when games are on and everyone is checking scores. No early-morning run: many
+    # box scores aren't entered yet then, and a game found missing isn't rechecked
+    # until the next day. The 10:15 AM daily run reads the first 20 box scores.
     - cron: "15 18 * 11,12,1,2,3 *"   # 12:15 PM Central
     - cron: "15 21 * 11,12,1,2,3 *"   # 3:15 PM Central (done by about 3:45)
   workflow_dispatch:
