@@ -38,6 +38,22 @@ def team_id(a):
 def clean_name(s):
     return re.sub(r"\s*\(\d+-\d+-\d+\)\s*$", "", " ".join(s.split()))
 
+def clean_rink(text):
+    """Trim the address the site stores down to the rink name, e.g.
+    '700 North Ave, Hartland, WI 53029, US - Mullett Ice Center - Main Rink' -> 'Mullett Ice Center - Main Rink',
+    'Ozaukee Ice Center, Pioneer Road, Mequon, WI, USA' -> 'Ozaukee Ice Center'."""
+    t = re.sub(r"^[\s-]+|[\s-]+$", "", (text or "").strip())
+    if re.match(r"^\d", t) and " - " in t:
+        t = t.split(" - ", 1)[1]
+    else:
+        t = t.split(",")[0]
+    parts = []
+    for part in re.split(r"\s+-\s+", t):
+        part = part.strip(" -")
+        if part and part not in parts:
+            parts.append(part)
+    return " - ".join(parts) or None
+
 def parse_day(html, gender):
     """Return (actual_date, games). The site shows the nearest game day when a date has
     no games, so the real date is read from the page title."""
@@ -67,7 +83,7 @@ def parse_day(html, gender):
             h=team_id(ha), h_name=clean_name(tds[2].get_text(" ")),
             ag=int(vs) if vs.isdigit() else None, hg=int(hs) if hs.isdigit() else None,
             ot=bool(re.search(r"OT", status, re.I)), final=bool(re.search(r"final", status, re.I)),
-            time=(tm.group(1) + " " + tm.group(2).upper() + "M") if tm else None, rink=rink or None,
+            time=(tm.group(1) + " " + tm.group(2).upper() + "M") if tm else None, rink=clean_rink(rink),
         ))
     return day, games
 

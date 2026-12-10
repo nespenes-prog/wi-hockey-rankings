@@ -11,7 +11,7 @@
 "hg": 6,
 "id": "45890379",
 "ot": false,
-"rink": "Somerset Ice Arena, Main Street, Somerset, WI, USA -  -",
+"rink": "Somerset Ice Arena",
 "time": null
 },
 "45890382": {
@@ -26,7 +26,7 @@
 "hg": 2,
 "id": "45890382",
 "ot": false,
-"rink": "Somerset Ice Arena, Main Street, Somerset, WI, USA",
+"rink": "Somerset Ice Arena",
 "time": null
 },
 "45890383": {
@@ -288,7 +288,7 @@
 "hg": 5,
 "id": "45891621",
 "ot": false,
-"rink": "Hudson Sports & Civic Center, Hanley Road, Hudson, WI, USA",
+"rink": "Hudson Sports & Civic Center",
 "time": null
 },
 "45891625": {
@@ -303,7 +303,7 @@
 "hg": 13,
 "id": "45891625",
 "ot": false,
-"rink": "Hudson Sports & Civic Center, Hanley Road, Hudson, WI, USA",
+"rink": "Hudson Sports & Civic Center",
 "time": null
 },
 "45891634": {
@@ -1225,7 +1225,7 @@
 "hg": 9,
 "id": "45899109",
 "ot": false,
-"rink": "Naga-Waukee Ice Arena, Golf Road, Delafield, WI, USA",
+"rink": "Naga-Waukee Ice Arena",
 "time": null
 },
 "45899110": {
@@ -1606,7 +1606,7 @@
 "hg": 5,
 "id": "45904069",
 "ot": false,
-"rink": "Chippewa Falls, WI, USA - Chippewa Falls Ice Arena",
+"rink": "Chippewa Falls",
 "time": null
 },
 "45904075": {
@@ -1842,7 +1842,7 @@
 "hg": 1,
 "id": "45904183",
 "ot": false,
-"rink": "The Ponds of Brookfield Ice Arena, North Calhoun Road, Brookfield, WI, USA",
+"rink": "The Ponds of Brookfield Ice Arena",
 "time": null
 },
 "45904211": {
@@ -1857,7 +1857,7 @@
 "hg": 18,
 "id": "45904211",
 "ot": false,
-"rink": "Verona Ice Arena, East Verona Avenue, Verona, WI, USA",
+"rink": "Verona Ice Arena",
 "time": null
 },
 "45904212": {
@@ -2145,7 +2145,7 @@
 "hg": 7,
 "id": "45904991",
 "ot": false,
-"rink": "United Civic Center Ice Arena, Maple Street, Baldwin, WI, USA",
+"rink": "United Civic Center Ice Arena",
 "time": null
 },
 "45904994": {
@@ -2175,7 +2175,7 @@
 "hg": 3,
 "id": "45904995",
 "ot": false,
-"rink": "Sun Prairie Ice Arena - Cardinal Rink - Cardinal Rink",
+"rink": "Sun Prairie Ice Arena - Cardinal Rink",
 "time": null
 },
 "45905003": {
@@ -2450,7 +2450,7 @@
 "hg": 1,
 "id": "45905076",
 "ot": false,
-"rink": "700 North Avenue, Hartland, WI 53029-1143, US - Howard G. Mullett Ice Center - Main Rink",
+"rink": "Howard G. Mullett Ice Center - Main Rink",
 "time": null
 },
 "45905077": {
@@ -2480,7 +2480,7 @@
 "hg": 0,
 "id": "45905078",
 "ot": false,
-"rink": "Chippewa Area Ice Arena, 1st Avenue, Chippewa Falls, WI, USA",
+"rink": "Chippewa Area Ice Arena",
 "time": null
 },
 "45905079": {
@@ -2495,7 +2495,7 @@
 "hg": 0,
 "id": "45905079",
 "ot": false,
-"rink": "Chippewa Area Ice Arena, 1st Avenue, Chippewa Falls, WI, USA",
+"rink": "Chippewa Area Ice Arena",
 "time": null
 },
 "45905080": {
@@ -2939,7 +2939,7 @@
 "hg": 2,
 "id": "45905299",
 "ot": false,
-"rink": "Ozaukee Ice Center, Pioneer Road, Mequon, WI, USA",
+"rink": "Ozaukee Ice Center",
 "time": null
 },
 "45905306": {
@@ -2954,7 +2954,7 @@
 "hg": 8,
 "id": "45905306",
 "ot": false,
-"rink": "Ozaukee Ice Center, Pioneer Road, Mequon, WI, USA",
+"rink": "Ozaukee Ice Center",
 "time": null
 },
 "45905307": {
@@ -2982,7 +2982,7 @@
 "hg": 2,
 "id": "45905308",
 "ot": false,
-"rink": "The Ponds of Brookfield Ice Arena, North Calhoun Road, Brookfield, WI, USA",
+"rink": "The Ponds of Brookfield Ice Arena",
 "time": null
 },
 "45905313": {
@@ -3246,7 +3246,7 @@
 "hg": 2,
 "id": "45906957",
 "ot": false,
-"rink": "United Civic Center Ice Arena, Maple Street, Baldwin, WI, USA",
+"rink": "United Civic Center Ice Arena",
 "time": null
 },
 "45906958": {
@@ -3261,7 +3261,7 @@
 "hg": 1,
 "id": "45906958",
 "ot": false,
-"rink": "United Civic Center Ice Arena, Maple Street, Baldwin, WI, USA",
+"rink": "United Civic Center Ice Arena",
 "time": null
 },
 "45906992": {
@@ -3510,7 +3510,7 @@
 "hg": 3,
 "id": "45910086",
 "ot": false,
-"rink": "Beaver Dam Family Center Ice Arena, Gould Street, Beaver Dam, WI, USA",
+"rink": "Beaver Dam Family Center Ice Arena",
 "time": null
 },
 "45910087": {
@@ -3525,7 +3525,7 @@
 "hg": 5,
 "id": "45910087",
 "ot": false,
-"rink": "South Wood County Recreation Center, 16th Street South, Wisconsin Rapids, WI, USA",
+"rink": "South Wood County Recreation Center",
 "time": null
 },
 "45910088": {
@@ -3540,7 +3540,7 @@
 "hg": 1,
 "id": "45910088",
 "ot": false,
-"rink": "Manitowoc County Ice Center, Expo Drive, Manitowoc, WI, USA",
+"rink": "Manitowoc County Ice Center",
 "time": null
 },
 "45910090": {
@@ -3555,7 +3555,7 @@
 "hg": 2,
 "id": "45910090",
 "ot": false,
-"rink": "Telfer Pavilion & Edwards Ice Arena, Cranston Road, Beloit, WI, USA",
+"rink": "Telfer Pavilion & Edwards Ice Arena",
 "time": null
 },
 "45910091": {
@@ -3570,7 +3570,7 @@
 "hg": 0,
 "id": "45910091",
 "ot": false,
-"rink": "Beaver Dam Family Center Ice Arena, Gould Street, Beaver Dam, WI, USA",
+"rink": "Beaver Dam Family Center Ice Arena",
 "time": null
 },
 "45910093": {
@@ -3808,7 +3808,7 @@
 "hg": 5,
 "id": "45913176",
 "ot": false,
-"rink": "Langlade County Fairgrounds, Antigo, WI, USA",
+"rink": "Langlade County Fairgrounds",
 "time": null
 },
 "45913179": {
@@ -3823,7 +3823,7 @@
 "hg": 2,
 "id": "45913179",
 "ot": true,
-"rink": "Langlade County Fairgrounds, Antigo, WI, USA",
+"rink": "Langlade County Fairgrounds",
 "time": null
 },
 "45913183": {
@@ -4737,7 +4737,7 @@
 "hg": 7,
 "id": "45922856",
 "ot": false,
-"rink": "Altoona Sports Center, Spooner Avenue, Altoona, WI, USA",
+"rink": "Altoona Sports Center",
 "time": null
 },
 "45922857": {
@@ -4752,7 +4752,7 @@
 "hg": 3,
 "id": "45922857",
 "ot": false,
-"rink": "Simek Recreation Center, West Broadway Avenue, Medford, WI, USA",
+"rink": "Simek Recreation Center",
 "time": null
 },
 "45922858": {
@@ -4767,7 +4767,7 @@
 "hg": 3,
 "id": "45922858",
 "ot": false,
-"rink": "Waupaca Expo Center, Grand Seasons Drive, Waupaca, WI, USA",
+"rink": "Waupaca Expo Center",
 "time": null
 },
 "45923118": {
@@ -4782,7 +4782,7 @@
 "hg": 4,
 "id": "45923118",
 "ot": true,
-"rink": "Pierce Park - Pierce Park - Pierce Park",
+"rink": "Pierce Park",
 "time": null
 },
 "45923121": {
@@ -4797,7 +4797,7 @@
 "hg": 6,
 "id": "45923121",
 "ot": false,
-"rink": "Pierce Park - Pierce Park - Pierce Park",
+"rink": "Pierce Park",
 "time": null
 },
 "45923124": {
@@ -5488,7 +5488,7 @@
 "hg": 7,
 "id": "45925069",
 "ot": false,
-"rink": "Wildcat Center, 861 Cemetery Road, River Falls, WI, USA",
+"rink": "Wildcat Center",
 "time": null
 },
 "45925073": {
@@ -5936,7 +5936,7 @@
 "hg": 1,
 "id": "45933836",
 "ot": false,
-"rink": "Ozaukee Ice Center  - Ozaukee Ice Center - South Rink",
+"rink": "Ozaukee Ice Center - South Rink",
 "time": null
 },
 "45933839": {
@@ -5966,7 +5966,7 @@
 "hg": 3,
 "id": "45933842",
 "ot": true,
-"rink": "Sauk Prairie Ice Arena, Tower Street, Prairie du Sac, WI, USA",
+"rink": "Sauk Prairie Ice Arena",
 "time": null
 },
 "45933845": {
@@ -6202,7 +6202,7 @@
 "hg": 3,
 "id": "45938289",
 "ot": true,
-"rink": "20th Ave Oshkosh YMCA Childcare, West 20th Avenue, Oshkosh, WI, USA",
+"rink": "20th Ave Oshkosh YMCA Childcare",
 "time": null
 },
 "45938293": {
@@ -6217,7 +6217,7 @@
 "hg": 9,
 "id": "45938293",
 "ot": false,
-"rink": "Waupun Ice Arena, East Spring Street, Waupun, WI, USA -  -",
+"rink": "Waupun Ice Arena",
 "time": null
 },
 "45938296": {
@@ -6652,7 +6652,7 @@
 "hg": 2,
 "id": "45939618",
 "ot": false,
-"rink": "Blue Line Family Ice Center, Fond du Lac Avenue, Fond du Lac, WI, USA",
+"rink": "Blue Line Family Ice Center",
 "time": null
 },
 "45939620": {
@@ -6680,7 +6680,7 @@
 "hg": 6,
 "id": "45939623",
 "ot": false,
-"rink": "Naga-Waukee Ice Arena, Golf Road, Delafield, WI, USA",
+"rink": "Naga-Waukee Ice Arena",
 "time": null
 },
 "45939624": {
@@ -6957,7 +6957,7 @@
 "hg": 8,
 "id": "45940340",
 "ot": false,
-"rink": "Hobbs Municipal Ice Center, Menomonie Street, Eau Claire, WI, USA",
+"rink": "Hobbs Municipal Ice Center",
 "time": null
 },
 "45940341": {
@@ -7154,7 +7154,7 @@
 "hg": 4,
 "id": "45944555",
 "ot": false,
-"rink": "Ozaukee Ice Center, Pioneer Road, Mequon, WI, USA",
+"rink": "Ozaukee Ice Center",
 "time": null
 },
 "45944556": {
@@ -7589,7 +7589,7 @@
 "hg": 4,
 "id": "45948439",
 "ot": false,
-"rink": "K.B. Willett Ice Arena, Minnesota Avenue, Stevens Point, WI, USA",
+"rink": "K.B. Willett Ice Arena",
 "time": null
 },
 "45948441": {
@@ -7604,7 +7604,7 @@
 "hg": 5,
 "id": "45948441",
 "ot": false,
-"rink": "1000 Minnesota Avenue, Stevens Point, WI 54481, US - K.B. Willett Ice Arena - Main Rink",
+"rink": "K.B. Willett Ice Arena - Main Rink",
 "time": null
 },
 "45948443": {
@@ -7725,7 +7725,7 @@
 "hg": 1,
 "id": "45951217",
 "ot": false,
-"rink": "700 North Avenue, Hartland, WI 53029-1143, US - Howard G. Mullett Ice Center - Main Rink",
+"rink": "Howard G. Mullett Ice Center - Main Rink",
 "time": null
 },
 "45951224": {
@@ -7740,7 +7740,7 @@
 "hg": 5,
 "id": "45951224",
 "ot": false,
-"rink": "Mosinee Hockey Club, 11th Street, Mosinee, WI, USA",
+"rink": "Mosinee Hockey Club",
 "time": null
 },
 "45951241": {
@@ -7755,7 +7755,7 @@
 "hg": 2,
 "id": "45951241",
 "ot": false,
-"rink": "Mosinee Hockey Club, 11th Street, Mosinee, WI, USA",
+"rink": "Mosinee Hockey Club",
 "time": null
 },
 "45951245": {
@@ -7770,7 +7770,7 @@
 "hg": 1,
 "id": "45951245",
 "ot": false,
-"rink": "Hobbs Municipal Ice Center, Menomonie Street, Eau Claire, WI, USA",
+"rink": "Hobbs Municipal Ice Center",
 "time": null
 },
 "45951253": {
@@ -7967,7 +7967,7 @@
 "hg": 4,
 "id": "45955518",
 "ot": false,
-"rink": "Sheboygan Lakers Ice Center, South Wildwood Avenue, Sheboygan, WI, USA",
+"rink": "Sheboygan Lakers Ice Center",
 "time": null
 },
 "45955521": {
@@ -7982,7 +7982,7 @@
 "hg": 1,
 "id": "45955521",
 "ot": false,
-"rink": "Sheboygan Lakers Ice Center, South Wildwood Avenue, Sheboygan, WI, USA",
+"rink": "Sheboygan Lakers Ice Center",
 "time": null
 },
 "45955526": {
@@ -8075,7 +8075,7 @@
 "hg": 3,
 "id": "45957750",
 "ot": false,
-"rink": "Ozaukee Ice Center, Pioneer Road, Mequon, WI, USA",
+"rink": "Ozaukee Ice Center",
 "time": null
 },
 "45957760": {
@@ -8259,7 +8259,7 @@
 "hg": 1,
 "id": "45960320",
 "ot": false,
-"rink": "Greenheck Turner Community Center - Greenheck Turner Community Center (GTCC) - Weston, WI",
+"rink": "Greenheck Turner Community Center - Greenheck Turner Community Center (GTCC) - Weston",
 "time": null
 },
 "45960325": {
@@ -8534,7 +8534,7 @@
 "hg": 7,
 "id": "45961978",
 "ot": false,
-"rink": "5000 West Champion Drive, Appleton, WI 54913, US - Community First Champion Center - Main Rink",
+"rink": "Community First Champion Center - Main Rink",
 "time": null
 },
 "45961980": {
@@ -8549,7 +8549,7 @@
 "hg": 0,
 "id": "45961980",
 "ot": false,
-"rink": "Mandt Park, Mandt Pkwy, Stoughton, WI, USA",
+"rink": "Mandt Park",
 "time": null
 },
 "45961981": {
@@ -8720,7 +8720,7 @@
 "hg": 2,
 "id": "45963839",
 "ot": true,
-"rink": "Historic Eagle River Sports Arena, Wisconsin 70, Eagle River, Wisconsin, USA",
+"rink": "Historic Eagle River Sports Arena",
 "time": null
 },
 "45963850": {
@@ -8735,7 +8735,7 @@
 "hg": 1,
 "id": "45963850",
 "ot": false,
-"rink": "Simek Recreation Center, West Broadway Avenue, Medford, WI, USA",
+"rink": "Simek Recreation Center",
 "time": null
 },
 "45963857": {
@@ -8932,7 +8932,7 @@
 "hg": 9,
 "id": "45966301",
 "ot": false,
-"rink": "388 Melrose St, Black River Falls, WI, USA",
+"rink": "388 Melrose St",
 "time": null
 },
 "45966427": {
@@ -9885,7 +9885,7 @@
 "hg": 6,
 "id": "45985358",
 "ot": false,
-"rink": "Hobbs Ice Arena, Menomonie Street, Eau Claire, WI, USA",
+"rink": "Hobbs Ice Arena",
 "time": null
 },
 "45985361": {
@@ -9900,7 +9900,7 @@
 "hg": 4,
 "id": "45985361",
 "ot": false,
-"rink": "Hobbs Ice Arena, Menomonie Street, Eau Claire, WI, USA",
+"rink": "Hobbs Ice Arena",
 "time": null
 },
 "45987276": {
@@ -9915,7 +9915,7 @@
 "hg": 7,
 "id": "45987276",
 "ot": false,
-"rink": "Howard G. Mullett Ice Center, North Avenue, Hartland, WI, USA",
+"rink": "Howard G. Mullett Ice Center",
 "time": null
 },
 "45987279": {
@@ -9930,7 +9930,7 @@
 "hg": 2,
 "id": "45987279",
 "ot": false,
-"rink": "Howard G. Mullett Ice Center, North Avenue, Hartland, WI, USA",
+"rink": "Howard G. Mullett Ice Center",
 "time": null
 },
 "45987281": {
@@ -9945,7 +9945,7 @@
 "hg": 7,
 "id": "45987281",
 "ot": false,
-"rink": "Howard G. Mullett Ice Center, North Avenue, Hartland, WI, USA",
+"rink": "Howard G. Mullett Ice Center",
 "time": null
 },
 "45987282": {
@@ -9960,7 +9960,7 @@
 "hg": 3,
 "id": "45987282",
 "ot": false,
-"rink": "Ozaukee Ice Center, Pioneer Road, Mequon, WI, USA",
+"rink": "Ozaukee Ice Center",
 "time": null
 },
 "45987287": {
@@ -10248,7 +10248,7 @@
 "hg": 3,
 "id": "45990619",
 "ot": false,
-"rink": "Uihlein Ice Arena, West Fairy Chasm Road, River Hills, WI, USA",
+"rink": "Uihlein Ice Arena",
 "time": null
 },
 "45990620": {
@@ -10276,7 +10276,7 @@
 "hg": 5,
 "id": "45993129",
 "ot": false,
-"rink": "United Civic Center Ice Arena, Maple Street, Baldwin, WI, USA",
+"rink": "United Civic Center Ice Arena",
 "time": null
 },
 "45993138": {
@@ -10384,7 +10384,7 @@
 "hg": 5,
 "id": "45993875",
 "ot": false,
-"rink": "Hayward Sport Center, Sutliff Road, Hayward, WI, USA",
+"rink": "Hayward Sport Center",
 "time": null
 },
 "45993879": {
@@ -10399,7 +10399,7 @@
 "hg": 2,
 "id": "45993879",
 "ot": false,
-"rink": "Ice Hawks Arena, Badger Avenue, Stevens Point, WI, USA",
+"rink": "Ice Hawks Arena",
 "time": null
 },
 "45993881": {
@@ -10596,7 +10596,7 @@
 "hg": 5,
 "id": "45996858",
 "ot": false,
-"rink": "Sauk Prairie Ice Arena, Tower Street, Prairie du Sac, WI, USA",
+"rink": "Sauk Prairie Ice Arena",
 "time": null
 },
 "45996865": {
@@ -10611,7 +10611,7 @@
 "hg": 3,
 "id": "45996865",
 "ot": false,
-"rink": "Telfer Pavilion & Edwards Ice Arena, Cranston Road, Beloit, WI, USA",
+"rink": "Telfer Pavilion & Edwards Ice Arena",
 "time": null
 },
 "45996869": {
@@ -10860,7 +10860,7 @@
 "hg": 5,
 "id": "45999049",
 "ot": true,
-"rink": "New Richmond Sports Center, 450 Sports Center Road, New Richmond, WI, USA",
+"rink": "New Richmond Sports Center",
 "time": null
 },
 "45999052": {
@@ -10940,7 +10940,7 @@
 "hg": 8,
 "id": "46002010",
 "ot": false,
-"rink": "Amery Youth Hockey Association, Riverplace Drive, Amery, WI, USA",
+"rink": "Amery Youth Hockey Association",
 "time": null
 },
 "46002021": {
@@ -10968,7 +10968,7 @@
 "hg": 6,
 "id": "46002032",
 "ot": false,
-"rink": "Cinder City Park, Altoona, WI, USA",
+"rink": "Cinder City Park",
 "time": null
 },
 "46002038": {
@@ -11074,7 +11074,7 @@
 "hg": 4,
 "id": "46003923",
 "ot": false,
-"rink": "5000 West Champion Drive, Appleton, WI 54913, US - Community First Champion Center - Seasonal Rink",
+"rink": "Community First Champion Center - Seasonal Rink",
 "time": null
 },
 "46003927": {
@@ -11089,7 +11089,7 @@
 "hg": 4,
 "id": "46003927",
 "ot": false,
-"rink": "5000 West Champion Drive, Appleton, WI 54913, US - Community First Champion Center - Main Rink",
+"rink": "Community First Champion Center - Main Rink",
 "time": null
 },
 "46003932": {
@@ -11377,7 +11377,7 @@
 "hg": 6,
 "id": "46008135",
 "ot": false,
-"rink": "5000 West Champion Drive, Appleton, WI 54913, US - Community First Champion Center - Main Rink",
+"rink": "Community First Champion Center - Main Rink",
 "time": null
 },
 "46008170": {
@@ -11574,7 +11574,7 @@
 "hg": 8,
 "id": "46020242",
 "ot": false,
-"rink": "Naga-Waukee Ice Arena, Golf Road, Delafield, WI, USA",
+"rink": "Naga-Waukee Ice Arena",
 "time": null
 },
 "46020243": {
@@ -11786,7 +11786,7 @@
 "hg": 2,
 "id": "46020525",
 "ot": false,
-"rink": "700 North Avenue, Hartland, WI 53029-1143, US - Howard G. Mullett Ice Center - Main Rink",
+"rink": "Howard G. Mullett Ice Center - Main Rink",
 "time": null
 },
 "46020533": {
@@ -12143,7 +12143,7 @@
 "hg": 0,
 "id": "46023004",
 "ot": false,
-"rink": "United Civic Center Ice Arena, Maple Street, Baldwin, WI, USA",
+"rink": "United Civic Center Ice Arena",
 "time": null
 },
 "46023084": {
@@ -12158,7 +12158,7 @@
 "hg": 4,
 "id": "46023084",
 "ot": false,
-"rink": "Hayward Sport Center, Sutliff Road, Hayward, WI, USA",
+"rink": "Hayward Sport Center",
 "time": null
 },
 "46023103": {
@@ -12303,7 +12303,7 @@
 "hg": 2,
 "id": "46025432",
 "ot": false,
-"rink": "Hayward Sport Center, Sutliff Road, Hayward, WI, USA",
+"rink": "Hayward Sport Center",
 "time": null
 },
 "46025435": {
@@ -12318,7 +12318,7 @@
 "hg": 4,
 "id": "46025435",
 "ot": false,
-"rink": "Hudson Sports & Civic Center, Hanley Road, Hudson, WI, USA",
+"rink": "Hudson Sports & Civic Center",
 "time": null
 },
 "46025626": {
@@ -12478,7 +12478,7 @@
 "hg": 2,
 "id": "46027861",
 "ot": false,
-"rink": "Charles M. Schulz-Highland Arena -  -",
+"rink": "Charles M. Schulz-Highland Arena",
 "time": null
 },
 "46030440": {
@@ -13002,7 +13002,7 @@
 "hg": 3,
 "id": "46036740",
 "ot": false,
-"rink": "Howard G. Mullett Ice Center, North Avenue, Hartland, WI, USA",
+"rink": "Howard G. Mullett Ice Center",
 "time": null
 },
 "46036742": {
@@ -13188,7 +13188,7 @@
 "hg": 0,
 "id": "46036929",
 "ot": false,
-"rink": "Ozaukee Ice Center, Pioneer Road, Mequon, WI, USA",
+"rink": "Ozaukee Ice Center",
 "time": null
 },
 "46036930": {
@@ -13203,7 +13203,7 @@
 "hg": 6,
 "id": "46036930",
 "ot": false,
-"rink": "Oregon Ice Arena, North Perry Parkway, Oregon, WI, USA",
+"rink": "Oregon Ice Arena",
 "time": null
 },
 "46036931": {
@@ -13335,7 +13335,7 @@
 "hg": 3,
 "id": "46039273",
 "ot": true,
-"rink": "Naga-Waukee Ice Arena, Golf Road, Delafield, WI, USA",
+"rink": "Naga-Waukee Ice Arena",
 "time": null
 },
 "46039277": {
@@ -13350,7 +13350,7 @@
 "hg": 0,
 "id": "46039277",
 "ot": false,
-"rink": "Naga-Waukee Ice Arena, Golf Road, Delafield, WI, USA",
+"rink": "Naga-Waukee Ice Arena",
 "time": null
 },
 "46039288": {
@@ -13549,7 +13549,7 @@
 "hg": 3,
 "id": "46040178",
 "ot": false,
-"rink": "Tomah Ice Center, Butts Avenue, Tomah, WI, USA",
+"rink": "Tomah Ice Center",
 "time": null
 },
 "46040182": {
@@ -13707,7 +13707,7 @@
 "hg": 1,
 "id": "46041186",
 "ot": false,
-"rink": "Somerset Thanksgiving Tournament, Somerset Ice Arena",
+"rink": "Somerset Thanksgiving Tournament",
 "time": null
 },
 "46041219": {
@@ -14027,7 +14027,7 @@
 "hg": 0,
 "id": "46042071",
 "ot": false,
-"rink": "700 North Avenue, Hartland, WI 53029-1143, US - Howard G. Mullett Ice Center - Main Rink",
+"rink": "Howard G. Mullett Ice Center - Main Rink",
 "time": null
 },
 "46042244": {
@@ -14057,7 +14057,7 @@
 "hg": 1,
 "id": "46042246",
 "ot": false,
-"rink": "700 North Avenue, Hartland, WI 53029-1143, US - Howard G. Mullett Ice Center - Main Rink",
+"rink": "Howard G. Mullett Ice Center - Main Rink",
 "time": null
 },
 "46042250": {
@@ -14358,7 +14358,7 @@
 "hg": 17,
 "id": "46042681",
 "ot": false,
-"rink": "Kenosha Ice Arena, 60th Avenue, Kenosha, WI, USA",
+"rink": "Kenosha Ice Arena",
 "time": null
 },
 "46042689": {
@@ -14373,7 +14373,7 @@
 "hg": 10,
 "id": "46042689",
 "ot": false,
-"rink": "Mandt Park, Mandt Pkwy, Stoughton, WI, USA",
+"rink": "Mandt Park",
 "time": null
 },
 "46042698": {
@@ -14713,7 +14713,7 @@
 "hg": 1,
 "id": "46046720",
 "ot": false,
-"rink": "700 North Avenue, Hartland, WI 53029-1143, US -  - Howard G. Mullett Ice Center - Main Rink",
+"rink": "Howard G. Mullett Ice Center - Main Rink",
 "time": null
 },
 "46047543": {
@@ -14728,7 +14728,7 @@
 "hg": 12,
 "id": "46047543",
 "ot": false,
-"rink": "Amery Youth Hockey Association, Riverplace Dr, Amery, WI, USA",
+"rink": "Amery Youth Hockey Association",
 "time": null
 },
 "46047739": {
@@ -14743,7 +14743,7 @@
 "hg": 0,
 "id": "46047739",
 "ot": false,
-"rink": "Telfer Pavilion & Edwards Ice Arena, Cranston Road, Beloit, WI, USA",
+"rink": "Telfer Pavilion & Edwards Ice Arena",
 "time": null
 },
 "46047740": {
@@ -14888,7 +14888,7 @@
 "hg": 7,
 "id": "46048294",
 "ot": false,
-"rink": "Uihlein Ice Arena, West Fairy Chasm Road, River Hills, WI, USA",
+"rink": "Uihlein Ice Arena",
 "time": null
 },
 "46048295": {
@@ -14903,7 +14903,7 @@
 "hg": 2,
 "id": "46048295",
 "ot": false,
-"rink": "Mosinee City Recreation Center, 11th Street, Mosinee, WI, USA",
+"rink": "Mosinee City Recreation Center",
 "time": null
 },
 "46048297": {
@@ -14918,7 +14918,7 @@
 "hg": 2,
 "id": "46048297",
 "ot": false,
-"rink": "Uihlein Ice Arena, West Fairy Chasm Road, River Hills, WI, USA",
+"rink": "Uihlein Ice Arena",
 "time": null
 },
 "46048298": {
@@ -15284,7 +15284,7 @@
 "hg": 7,
 "id": "46051127",
 "ot": false,
-"rink": "301 Walnut Street, Spooner, WI 54801, US -  -  -  -  -  -  -  -  - 301 Walnut St - Spooner Civic Center",
+"rink": "301 Walnut St - Spooner Civic Center",
 "time": null
 },
 "46051134": {
@@ -15299,7 +15299,7 @@
 "hg": 5,
 "id": "46051134",
 "ot": false,
-"rink": "Spooner civic center  - 301 Walnut St - Spooner Civic Center",
+"rink": "Spooner civic center - 301 Walnut St - Spooner Civic Center",
 "time": null
 },
 "46051140": {
@@ -15626,7 +15626,7 @@
 "hg": 3,
 "id": "46052421",
 "ot": false,
-"rink": "Hobbs Municipal Ice Center, Menomonie Street, Eau Claire, WI, USA",
+"rink": "Hobbs Municipal Ice Center",
 "time": null
 },
 "46052423": {
@@ -15745,7 +15745,7 @@
 "hg": 0,
 "id": "46052448",
 "ot": false,
-"rink": "The Ponds of Brookfield Ice Arena, North Calhoun Road, Brookfield, WI, USA",
+"rink": "The Ponds of Brookfield Ice Arena",
 "time": null
 },
 "46052451": {
@@ -16007,7 +16007,7 @@
 "hg": 4,
 "id": "46056005",
 "ot": false,
-"rink": "Ozaukee Ice Center, Pioneer Road, Mequon, WI, USA",
+"rink": "Ozaukee Ice Center",
 "time": null
 },
 "46056006": {
@@ -16178,7 +16178,7 @@
 "hg": 3,
 "id": "46056097",
 "ot": false,
-"rink": "LEGACY20 Arena at DeForest Yards, Monticello Drive, DeForest, WI, USA",
+"rink": "LEGACY20 Arena at DeForest Yards",
 "time": null
 },
 "46056103": {
@@ -16245,7 +16245,7 @@
 "hg": 3,
 "id": "46056169",
 "ot": false,
-"rink": "Langlade County Fairgrounds, Antigo, WI, USA",
+"rink": "Langlade County Fairgrounds",
 "time": null
 },
 "46056170": {
@@ -16260,7 +16260,7 @@
 "hg": 2,
 "id": "46056170",
 "ot": false,
-"rink": "Tomah Ice Center, Butts Avenue, Tomah, WI, USA",
+"rink": "Tomah Ice Center",
 "time": null
 },
 "46056175": {
@@ -16275,7 +16275,7 @@
 "hg": 5,
 "id": "46056175",
 "ot": false,
-"rink": "Smith Multi-Purpose Center - Merrill, WI",
+"rink": "Smith Multi-Purpose Center - Merrill",
 "time": null
 },
 "46056177": {
@@ -16621,7 +16621,7 @@
 "hg": 5,
 "id": "46062888",
 "ot": false,
-"rink": "Woodman's Sports & Convention Center, Milton Avenue, Janesville, WI, USA",
+"rink": "Woodman's Sports & Convention Center",
 "time": null
 },
 "46063471": {
@@ -16636,7 +16636,7 @@
 "hg": 2,
 "id": "46063471",
 "ot": false,
-"rink": "Tomah Ice Center, Butts Avenue, Tomah, WI, USA",
+"rink": "Tomah Ice Center",
 "time": null
 },
 "46063478": {
@@ -17032,7 +17032,7 @@
 "hg": 7,
 "id": "46067899",
 "ot": false,
-"rink": "Marshfield Area Ice Arena, East 17th Street, Marshfield, WI, USA",
+"rink": "Marshfield Area Ice Arena",
 "time": null
 },
 "46067912": {
@@ -17281,7 +17281,7 @@
 "hg": 13,
 "id": "46074513",
 "ot": false,
-"rink": "Cornerstone Community Center, Fernando Drive, Ashwaubenon, WI, USA",
+"rink": "Cornerstone Community Center",
 "time": null
 },
 "46074521": {
@@ -17348,7 +17348,7 @@
 "hg": 3,
 "id": "46075114",
 "ot": false,
-"rink": "Amery Youth Hockey Association, Riverplace Dr, Amery, WI, USA",
+"rink": "Amery Youth Hockey Association",
 "time": null
 },
 "46075121": {
@@ -17363,7 +17363,7 @@
 "hg": 3,
 "id": "46075121",
 "ot": true,
-"rink": "Lodge Center Arena, 1st Ave, Siren, WI",
+"rink": "Lodge Center Arena",
 "time": null
 },
 "46075142": {
@@ -17508,7 +17508,7 @@
 "hg": 3,
 "id": "46077709",
 "ot": true,
-"rink": "Uihlein Ice Arena, West Fairy Chasm Road, River Hills, WI, USA",
+"rink": "Uihlein Ice Arena",
 "time": null
 },
 "46077791": {
@@ -17575,7 +17575,7 @@
 "hg": 3,
 "id": "46077848",
 "ot": true,
-"rink": "Hobbs Municipal Ice Center, Menomonie Street, Eau Claire, WI, USA",
+"rink": "Hobbs Municipal Ice Center",
 "time": null
 },
 "46078075": {
@@ -17631,7 +17631,7 @@
 "hg": 4,
 "id": "46078683",
 "ot": false,
-"rink": "Uihlein Ice Arena, West Fairy Chasm Road, River Hills, WI, USA",
+"rink": "Uihlein Ice Arena",
 "time": null
 },
 "46080285": {
@@ -17867,7 +17867,7 @@
 "hg": 8,
 "id": "46087078",
 "ot": false,
-"rink": "Historic Eagle River Sports Arena, Wisconsin 70, Eagle River, WI, USA",
+"rink": "Historic Eagle River Sports Arena",
 "time": null
 },
 "46089927": {
@@ -18040,7 +18040,7 @@
 "hg": 9,
 "id": "46095105",
 "ot": false,
-"rink": "SARA Park, W Somo Ave, Tomahawk, WI, USA",
+"rink": "SARA Park",
 "time": null
 },
 "46096139": {
@@ -18068,7 +18068,7 @@
 "hg": 3,
 "id": "46097277",
 "ot": true,
-"rink": "Appleton Family Ice Center, East Witzke Boulevard, Appleton, WI, USA",
+"rink": "Appleton Family Ice Center",
 "time": null
 },
 "46098346": {
@@ -18083,7 +18083,7 @@
 "hg": 3,
 "id": "46098346",
 "ot": false,
-"rink": "Amery Youth Hockey Association, Riverplace Dr, Amery, WI, USA",
+"rink": "Amery Youth Hockey Association",
 "time": null
 },
 "46101722": {

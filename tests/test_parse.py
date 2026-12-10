@@ -22,4 +22,10 @@ assert g[0]["a"] == "9644991" and g[0]["h"] == "x9533637" and g[0]["ag"] == 5 an
 assert g[1]["a_name"] == "Madison West" and g[1]["ag"] is None and not g[1]["final"], g[1]
 assert g[0]["rink"] == "Somerset Ice Arena" and g[0]["time"] is None, g[0]
 assert g[1]["rink"] == "Woodman's" and g[1]["time"] == "7:00 PM", g[1]
+from scrape import clean_rink
+assert clean_rink("700 North Avenue, Hartland, WI 53029-1143, US - Howard G. Mullett Ice Center - Main Rink") == "Howard G. Mullett Ice Center - Main Rink"
+assert clean_rink("Somerset Ice Arena, Main Street, Somerset, WI, USA -  -") == "Somerset Ice Arena"
+assert clean_rink("-  -  -  - 301 Walnut St - Spooner Civic Center") == "Spooner Civic Center"
+assert clean_rink("Pierce Park - Pierce Park - Pierce Park") == "Pierce Park"
+assert clean_rink("Omni Center") == "Omni Center" and clean_rink("") is None
 print("parse_day ok:", g[0]["a_name"], g[0]["ag"], "-", g[0]["hg"], g[0]["h_name"])
