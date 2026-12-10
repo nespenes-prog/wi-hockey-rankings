@@ -1,0 +1,47 @@
+name: Re-read past dates (one-off)
+
+# Manual only. Re-reads the schedule pages for a date range (about 2 pages per day,
+# 2-5 s apart) to fill in details like rinks for older games. Does not count as the
+# daily run and does not read box scores.
+on:
+  workflow_dispatch:
+    inputs:
+      date_from:
+        description: "First date (YYYY-MM-DD)"
+        required: true
+      date_to:
+        description: "Last date (YYYY-MM-DD)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency: rankings
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - name: Re-read schedule pages
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: python scripts/scrape.py --from "${{ inputs.date_from }}" --to "${{ inputs.date_to }}"
+      - name: Rebuild penalty lists (picks up the rinks)
+        continue-on-error: true
+        run: python scripts/build_penalties.py
+      - name: Save results
+        run: |
+          git config user.name "rankings-bot"
+          git config user.email "rankings-bot@users.noreply.github.com"
+          git add docs/data/games.json docs/data/penalties.json
+          git commit -m "Re-read ${{ inputs.date_from }} to ${{ inputs.date_to }}" || echo "No changes"
+          git pull --rebase origin main
+          git push origin HEAD:main

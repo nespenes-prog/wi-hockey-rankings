@@ -92,6 +92,8 @@ def main():
         sys.exit("Add your email as a repository secret named CONTACT_EMAIL first (see README).")
     ap = argparse.ArgumentParser()
     ap.add_argument("--full", action="store_true", help="reload the whole season")
+    ap.add_argument("--from", dest="date_from", help="one-off: re-read only these dates (YYYY-MM-DD), e.g. to fill in rinks")
+    ap.add_argument("--to", dest="date_to")
     args = ap.parse_args()
     DATA.mkdir(parents=True, exist_ok=True)
     games = json.loads(GAMES_FILE.read_text()) if GAMES_FILE.exists() else {}
@@ -102,12 +104,20 @@ def main():
     start = first if full else max(first, today - dt.timedelta(days=C.DAYS_BACK))
     ahead = C.DAYS_AHEAD if today.weekday() == C.SCHEDULE_DAY else 0
     end = last if full else min(last, today + dt.timedelta(days=ahead))
+    one_off = bool(args.date_from)
+    if one_off:
+        start = max(first, dt.date.fromisoformat(args.date_from))
+        end = min(last, today, dt.date.fromisoformat(args.date_to or args.date_from))
 
     teams, warnings = {}, []
     for g, (li, ss, page) in C.LEAGUES.items():
         try:
+            if one_off:
+                raise LookupError("skipped")  # standings aren't needed for a date re-read
             for tid, (name, conf) in parse_standings(get(f"/standings/show/{page}?subseason={ss}")).items():
                 teams[tid] = dict(name=name, conf=conf, g=g)
+        except LookupError:
+            pass
         except Exception as e:
             warnings.append(f"standings {g}: {e}")
         seen_days = set()
