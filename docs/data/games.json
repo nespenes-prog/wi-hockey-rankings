@@ -62,13 +62,13 @@
 "45890391": {
 "a": "9645037",
 "a_name": "Somerset",
-"ag": null,
+"ag": 6,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645035",
 "h_name": "Northwest Icemen",
-"hg": null,
+"hg": 3,
 "id": "45890391",
 "ot": false,
 "rink": "J&A Northwest Ice Arena",
@@ -85,7 +85,9 @@
 "h_name": "Somerset",
 "hg": null,
 "id": "45890396",
-"ot": false
+"ot": false,
+"rink": "Somerset Ice Arena",
+"time": "7:00 PM"
 },
 "45890400": {
 "a": "x9533794",
@@ -330,13 +332,13 @@
 "45891643": {
 "a": "9644993",
 "a_name": "Menomonie",
-"ag": null,
+"ag": 0,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644992",
 "h_name": "Hudson",
-"hg": null,
+"hg": 9,
 "id": "45891643",
 "ot": false,
 "rink": "Hudson Sports & Civic Center",
@@ -957,16 +959,16 @@
 "45895910": {
 "a": "9645044",
 "a_name": "Black River Falls",
-"ag": null,
+"ag": 3,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645042",
 "h_name": "Avalanche",
-"hg": null,
+"hg": 4,
 "id": "45895910",
 "ot": false,
-"rink": "Onalaska Omni Center",
+"rink": "Omni Center",
 "time": "7:00 PM"
 },
 "45895913": {
@@ -1547,13 +1549,13 @@
 "45902286": {
 "a": "9644963",
 "a_name": "Stoughton",
-"ag": null,
+"ag": 4,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644960",
 "h_name": "Reedsburg/Wis. Dells",
-"hg": null,
+"hg": 5,
 "id": "45902286",
 "ot": false,
 "rink": "RACA (Reedsburg Area Community Arena) - Reedsburg Area Community Center",
@@ -1674,13 +1676,13 @@
 "45904077": {
 "a": "9645034",
 "a_name": "Hayward",
-"ag": null,
+"ag": 3,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645033",
 "h_name": "Baldwin-Woodville",
-"hg": null,
+"hg": 4,
 "id": "45904077",
 "ot": false,
 "rink": "United Civic Center Ice Arena",
@@ -1916,13 +1918,13 @@
 "45904213": {
 "a": "9644952",
 "a_name": "Baraboo/Portage",
-"ag": null,
+"ag": 1,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644954",
 "h_name": "Madison Edgewood",
-"hg": null,
+"hg": 13,
 "id": "45904213",
 "ot": false,
 "rink": "Verona Ice Arena",
@@ -2238,16 +2240,16 @@
 "45905007": {
 "a": "9645403",
 "a_name": "Viroqua",
-"ag": null,
+"ag": 1,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "G",
 "h": "9645402",
 "h_name": "Cap City Cougars",
-"hg": null,
+"hg": 9,
 "id": "45905007",
 "ot": false,
-"rink": "Sun Prairie Ice Arena",
+"rink": "Sun Prairie Ice Arena - Cardinal Rink",
 "time": "6:00 PM"
 },
 "45905013": {
@@ -2577,13 +2579,13 @@
 "45905082": {
 "a": "9645405",
 "a_name": "CFM Sabers",
-"ag": null,
+"ag": 2,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "G",
 "h": "9645440",
 "h_name": "Superior Spartans",
-"hg": null,
+"hg": 5,
 "id": "45905082",
 "ot": false,
 "rink": "Superior Ice Arena",
@@ -3055,13 +3057,13 @@
 "45905314": {
 "a": "9645002",
 "a_name": "Homestead",
-"ag": null,
+"ag": 2,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644998",
 "h_name": "Arrowhead",
-"hg": null,
+"hg": 5,
 "id": "45905314",
 "ot": false,
 "rink": "Howard G. Mullett Ice Center",
@@ -3554,7 +3556,9 @@
 "h_name": "Manitowoc",
 "hg": null,
 "id": "45910085",
-"ot": false
+"ot": false,
+"rink": "Manitowoc County Ice Center",
+"time": "7:00 PM"
 },
 "45910086": {
 "a": "9645029",
@@ -3657,7 +3661,9 @@
 "h_name": "McFarland",
 "hg": null,
 "id": "45910094",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "7:00 PM"
 },
 "45910095": {
 "a": "9644962",
@@ -4356,13 +4362,13 @@
 "45916358": {
 "a": "9644994",
 "a_name": "New Richmond",
-"ag": null,
+"ag": 0,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644990",
 "h_name": "Eau Claire Memorial",
-"hg": null,
+"hg": 2,
 "id": "45916358",
 "ot": false,
 "rink": "Hobbs Municipal Ice Center",
@@ -5065,13 +5071,13 @@
 "45923819": {
 "a": "9645036",
 "a_name": "Regis/Altoona/McDonell",
-"ag": null,
+"ag": 6,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645032",
 "h_name": "Ashland",
-"hg": null,
+"hg": 1,
 "id": "45923819",
 "ot": false,
 "rink": "Bay Area Civic Center",
@@ -5088,7 +5094,9 @@
 "h_name": "Escanaba, MI",
 "hg": null,
 "id": "45924615",
-"ot": false
+"ot": false,
+"rink": "Escanaba Hawks Hockey",
+"time": "5:30 PM"
 },
 "45924619": {
 "a": "9645032",
@@ -5580,16 +5588,16 @@
 "45925073": {
 "a": "9644991",
 "a_name": "Eau Claire North",
-"ag": null,
+"ag": 3,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644995",
 "h_name": "Rice Lake",
-"hg": null,
+"hg": 0,
 "id": "45925073",
 "ot": false,
-"rink": "Rice Lake Hockey Arena - Main",
+"rink": "Rice Lake Hockey Rink - Rice Lake Hockey Arena - Main",
 "time": "7:00 PM"
 },
 "45925077": {
@@ -6345,13 +6353,13 @@
 "45938300": {
 "a": "9644975",
 "a_name": "Oshkosh",
-"ag": null,
+"ag": 1,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645051",
 "h_name": "Marshfield",
-"hg": null,
+"hg": 6,
 "id": "45938300",
 "ot": false,
 "rink": "Marshfield Area Ice Arena",
@@ -6548,13 +6556,13 @@
 "45939599": {
 "a": "9645003",
 "a_name": "Muskego",
-"ag": null,
+"ag": 0,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645006",
 "h_name": "Marquette",
-"hg": null,
+"hg": 4,
 "id": "45939599",
 "ot": false,
 "rink": "Eble Park Ice Arena",
@@ -7586,13 +7594,13 @@
 "45947616": {
 "a": "9644987",
 "a_name": "Chippewa Falls",
-"ag": null,
+"ag": 1,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644996",
 "h_name": "River Falls",
-"hg": null,
+"hg": 2,
 "id": "45947616",
 "ot": false,
 "rink": "Wildcat Center",
@@ -7609,7 +7617,9 @@
 "h_name": "River Falls",
 "hg": null,
 "id": "45947617",
-"ot": false
+"ot": false,
+"rink": "Wildcat Center",
+"time": "7:00 PM"
 },
 "45947618": {
 "a": "9645031",
@@ -7735,13 +7745,13 @@
 "45948445": {
 "a": "9645013",
 "a_name": "Bay Area Storm",
-"ag": null,
+"ag": 0,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645053",
 "h_name": "Stevens Point",
-"hg": null,
+"hg": 6,
 "id": "45948445",
 "ot": false,
 "rink": "K.B. Willett Ice Arena",
@@ -8237,7 +8247,9 @@
 "h_name": "Monona Grove",
 "hg": null,
 "id": "45957763",
-"ot": false
+"ot": false,
+"rink": "Hartmeyer Ice Arena",
+"time": "7:30 PM"
 },
 "45957766": {
 "a": "9644955",
@@ -8417,13 +8429,13 @@
 "45960340": {
 "a": "9645055",
 "a_name": "Wausau West",
-"ag": null,
+"ag": 9,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645050",
 "h_name": "D.C. Everest",
-"hg": null,
+"hg": 2,
 "id": "45960340",
 "ot": false,
 "rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
@@ -8728,13 +8740,13 @@
 "45961989": {
 "a": "9644982",
 "a_name": "Madison West",
-"ag": null,
+"ag": 0,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644957",
 "h_name": "Monona Grove",
-"hg": null,
+"hg": 3,
 "id": "45961989",
 "ot": false,
 "rink": "Hartmeyer Ice Arena",
@@ -9155,7 +9167,9 @@
 "h_name": "Bay Area",
 "hg": null,
 "id": "45967232",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "7:00 PM"
 },
 "45967242": {
 "a": "9645400",
@@ -9823,7 +9837,9 @@
 "h_name": "Notre Dame",
 "hg": null,
 "id": "45985206",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "7:00 PM"
 },
 "45985212": {
 "a": "9645014",
@@ -10312,13 +10328,13 @@
 "45990574": {
 "a": "9644964",
 "a_name": "Waunakee",
-"ag": null,
+"ag": 8,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644962",
 "h_name": "South Central",
-"hg": null,
+"hg": 1,
 "id": "45990574",
 "ot": false,
 "rink": "LEGACY20 Arena at DeForest Yards",
@@ -10785,13 +10801,13 @@
 "45996869": {
 "a": "9645001",
 "a_name": "Cedarburg",
-"ag": null,
+"ag": 4,
 "date": "2026-12-08",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644981",
 "h_name": "Madison Memorial",
-"hg": null,
+"hg": 9,
 "id": "45996869",
 "ot": false,
 "rink": "Madison Ice Arena",
@@ -10808,7 +10824,9 @@
 "h_name": "Madison Memorial",
 "hg": null,
 "id": "45996872",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:30 PM"
 },
 "45996876": {
 "a": "9644981",
@@ -11174,13 +11192,13 @@
 "46002048": {
 "a": "9645038",
 "a_name": "Spooner",
-"ag": null,
+"ag": 0,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645031",
 "h_name": "Amery",
-"hg": null,
+"hg": 1,
 "id": "46002048",
 "ot": false,
 "rink": "Amery Youth Hockey Association",
@@ -11582,7 +11600,9 @@
 "h_name": "Fond du Lac Springs",
 "hg": null,
 "id": "46008172",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center - Rink A",
+"time": "7:30 PM"
 },
 "46008174": {
 "a": "9644971",
@@ -11986,7 +12006,7 @@
 },
 "46020566": {
 "a": "9645398",
-"a_name": "Icebergs",
+"a_name": "Stoughton",
 "ag": null,
 "date": "2026-12-11",
 "final": false,
@@ -11995,7 +12015,9 @@
 "h_name": "Northland Pines",
 "hg": null,
 "id": "46020566",
-"ot": false
+"ot": false,
+"rink": "Historic Eagle River Sports Arena",
+"time": "6:00 PM"
 },
 "46020568": {
 "a": "9645398",
@@ -12369,7 +12391,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "46023107",
-"ot": false
+"ot": false,
+"rink": "Milt Lunda Memorial Arena",
+"time": "7:00 PM"
 },
 "46023115": {
 "a": null,
@@ -12691,7 +12715,9 @@
 "h_name": "Eau Claire Memorial",
 "hg": null,
 "id": "46030443",
-"ot": false
+"ot": false,
+"rink": "Hobbs Ice Arena",
+"time": "7:00 PM"
 },
 "46030446": {
 "a": "9644974",
@@ -12890,7 +12916,9 @@
 "h_name": "Medford",
 "hg": null,
 "id": "46034969",
-"ot": false
+"ot": false,
+"rink": "Simek Recreation Center",
+"time": "7:00 PM"
 },
 "46034972": {
 "a": "9645396",
@@ -13048,7 +13076,9 @@
 "h_name": "Waupun",
 "hg": null,
 "id": "46035473",
-"ot": false
+"ot": false,
+"rink": "Waupun Ice Arena",
+"time": "7:00 PM"
 },
 "46035476": {
 "a": "9644961",
@@ -13212,7 +13242,7 @@
 },
 "46036743": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2026-12-11",
 "final": false,
@@ -13221,7 +13251,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "46036743",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center",
+"time": "6:00 PM"
 },
 "46036744": {
 "a": "9645425",
@@ -14014,7 +14046,9 @@
 "h_name": "North Shore",
 "hg": null,
 "id": "46041345",
-"ot": false
+"ot": false,
+"rink": "Bloomington Ice Garden",
+"time": "7:00 PM"
 },
 "46041353": {
 "a": "9645407",
@@ -14579,13 +14613,13 @@
 "46042698": {
 "a": "9644963",
 "a_name": "Stoughton",
-"ag": null,
+"ag": 10,
 "date": "2026-12-08",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644956",
 "h_name": "Monroe",
-"hg": null,
+"hg": 1,
 "id": "46042698",
 "ot": false,
 "rink": "Stateline Ice & Community Expo",
@@ -15240,15 +15274,15 @@
 "46048530": {
 "a": "9645028",
 "a_name": "Tomahawk",
-"ag": null,
+"ag": 4,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645056",
 "h_name": "Wisconsin Rapids",
-"hg": null,
+"hg": 5,
 "id": "46048530",
-"ot": false,
+"ot": true,
 "rink": "South Wood County Recreation Center",
 "time": "7:00 PM"
 },
@@ -15698,7 +15732,9 @@
 "h_name": "Metro Lynx",
 "hg": null,
 "id": "46051846",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:00 PM"
 },
 "46051848": {
 "a": "9645434",
@@ -16107,15 +16143,15 @@
 "46054540": {
 "a": "9644984",
 "a_name": "Sun Prairie",
-"ag": null,
+"ag": 2,
 "date": "2026-12-10",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644979",
 "h_name": "Janesville",
-"hg": null,
+"hg": 3,
 "id": "46054540",
-"ot": false,
+"ot": true,
 "rink": "Woodman's Sports & Convention Center - 2510 Milton Ave.",
 "time": "7:00 PM"
 },
@@ -16145,7 +16181,9 @@
 "h_name": "Wis Valley Union",
 "hg": null,
 "id": "46054561",
-"ot": false
+"ot": false,
+"rink": "Ice Hawks Arena",
+"time": "7:00 PM"
 },
 "46054574": {
 "a": "9644984",
@@ -16607,7 +16645,9 @@
 "h_name": "Calumet MI",
 "hg": null,
 "id": "46060865",
-"ot": false
+"ot": false,
+"rink": "Calumet Colosseum",
+"time": "6:00 PM"
 },
 "46060866": {
 "a": "9644999",
@@ -17128,13 +17168,13 @@
 "46063695": {
 "a": "9645008",
 "a_name": "Waukesha",
-"ag": null,
+"ag": 1,
 "date": "2026-12-08",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645065",
 "h_name": "University School",
-"hg": null,
+"hg": 7,
 "id": "46063695",
 "ot": false,
 "rink": "Uihlein Ice Arena",
@@ -17365,7 +17405,9 @@
 "h_name": "Houghton, MI",
 "hg": null,
 "id": "46071944",
-"ot": false
+"ot": false,
+"rink": "John Macinnes Student Ice Arena",
+"time": "7:00 PM"
 },
 "46071952": {
 "a": "9645008",
@@ -18360,6 +18402,21 @@
 "id": "46098346",
 "ot": false,
 "rink": "Amery Youth Hockey Association",
+"time": null
+},
+"46101503": {
+"a": "9645408",
+"a_name": "St. Croix Valley",
+"ag": 8,
+"date": "2026-12-10",
+"final": true,
+"g": "G",
+"h": "x9534942",
+"h_name": "Hastings",
+"hg": 3,
+"id": "46101503",
+"ot": false,
+"rink": "Hastings Civic Center",
 "time": null
 },
 "46101722": {
