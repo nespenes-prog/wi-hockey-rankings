@@ -137,7 +137,7 @@ def main():
     today = dt.date.today()
     todo, redo = [], []
     for gid, g in games.items():
-        if g["ag"] is None or g["hg"] is None or not g["a"] or not g["h"]:
+        if g["ag"] is None or g["hg"] is None or not g.get("final") or not g["a"] or not g["h"]:
             continue
         b = box.get(gid)
         if b and b["status"] == "ok":

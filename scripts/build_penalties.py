@@ -29,6 +29,9 @@ def fit(games):
 
 def main():
     games = json.loads((DATA / "games.json").read_text())
+    for x in games.values():  # a score only counts once the site marks the game final
+        if not x.get("final"):
+            x["ag"] = x["hg"] = None
     box = json.loads((DATA / "boxscores.json").read_text()) if (DATA / "boxscores.json").exists() else {}
     teams = json.loads((DATA / "teams.json").read_text()) if (DATA / "teams.json").exists() else {}
     out = dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), genders={})

@@ -73,6 +73,9 @@ def record(games, t):
 
 def main():
     games = list(json.loads((DATA / "games.json").read_text()).values())
+    for x in games:  # a score only counts once the site marks the game final (not mid-game or half-entered)
+        if not x.get("final"):
+            x["ag"] = x["hg"] = None
     teams = json.loads((DATA / "teams.json").read_text()) if (DATA / "teams.json").exists() else {}
     today = dt.date.today()
     names = {}
