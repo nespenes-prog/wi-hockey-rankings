@@ -659,10 +659,14 @@
         var size = rd[2], ms = [];
         for (var j = 0; j < 16; j += 2 * size) {
           var m = el("div", "dchr-br-m");
-          [ORDER16.slice(j, j + size), ORDER16.slice(j + size, j + 2 * size)].forEach(function (half) {
-            var teams = half.map(function (sd) { return bySeed[sd]; }).filter(Boolean);
-            // a team sits in this spot before any games only if it's the only team in that part of the bracket (a bye)
-            m.appendChild(line(size === 2 && teams.length === 1 ? teams[0] : null));
+          var halves = [ORDER16.slice(j, j + size), ORDER16.slice(j + size, j + 2 * size)].map(function (half) {
+            return half.map(function (sd) { return bySeed[sd]; }).filter(Boolean);
+          });
+          if (!halves[0].length || !halves[1].length) {   // no game here: a team with a bye moves straight through
+            m.className = "dchr-br-m ghost"; m.appendChild(line(null)); m.appendChild(line(null));
+          } else halves.forEach(function (teams) {
+            // a team is already in this spot only if it's the only team in its part of the bracket (it had byes until now)
+            m.appendChild(line(teams.length === 1 ? teams[0] : null));
           });
           ms.push(m);
         }
@@ -703,7 +707,8 @@
         });
         var host = PO.hosts && PO.hosts[key] && PO.hosts[key][k];
         if (back) {
-          card.appendChild(el("div", "dchr-muted", "Projected bracket" + (host ? " \u00B7 sectional at " + host.replace(/^.* at /, "") + " (" + host.replace(/ at .*$/, "") + " hosts)" : "") +
+          var hostTxt = !host ? "" : / at /.test(host) ? " \u00B7 sectional at " + host.replace(/^.* at /, "") + " (" + host.replace(/ at .*$/, "") + " hosts)" : " \u00B7 sectional host not named yet";
+          card.appendChild(el("div", "dchr-muted", "Projected bracket" + hostTxt +
             ". Teams are placed by projected seed; the real seeds come from the WIAA seeding meeting."));
           card.appendChild(bracket(rows, areaSet));
           grid.appendChild(card);
