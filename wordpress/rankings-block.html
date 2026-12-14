@@ -13,6 +13,30 @@
     #dchr select { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid #E5E5E5; border-radius: 6px; }
     #dchr .dchr-note { border-left: 4px solid #C2450F; background: #FFF6EF; padding: 8px 12px; font-size: 13px; border-radius: 4px; margin-bottom: 16px; }
     #dchr .dchr-card { border: 1px solid #E5E5E5; border-radius: 10px; padding: 18px; background: #fff; min-width: 0; }
+    #dchr .dchr-po-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    #dchr .dchr-po-grid .dchr-card.home { border-color: #1F4E79; box-shadow: 0 0 0 1px #1F4E79 inset; }
+    #dchr .dchr-po-bar { display: inline-block; height: 8px; border-radius: 4px; background: #1F4E79; vertical-align: middle; margin-right: 6px; }
+    #dchr .dchr-po-pct { display: inline-block; min-width: 34px; text-align: right; }
+    #dchr .dchr-po-seed { font-weight: 700; color: #1F4E79; }
+    #dchr .dchr-po-rng { color: #888; font-size: 12px; margin-left: 4px; }
+    #dchr tr.dchr-po-area td.tm { font-weight: 700; }
+    #dchr .dchr-po-card { cursor: pointer; transition: transform .18s ease-in; transform-origin: center; }
+    #dchr .dchr-po-card.flip-out { transform: scaleX(0.02); }
+    #dchr .dchr-po-card .dchr-po-hint { float: right; font-size: 12px; color: #2B7BB9; font-weight: 600; }
+    #dchr .dchr-br { display: flex; gap: 10px; min-height: 560px; margin-top: 10px; overflow-x: auto; }
+    #dchr .dchr-br-col { display: flex; flex-direction: column; flex: 1 1 0; min-width: 170px; }
+    #dchr .dchr-br-h { font-size: 12px; color: #666; font-weight: 600; text-align: center; height: 34px; line-height: 1.3; }
+    #dchr .dchr-br-h small { display: block; font-weight: 400; color: #888; }
+    #dchr .dchr-br-body { flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
+    #dchr .dchr-br-m { border: 1px solid #D5DEE8; border-radius: 6px; background: #fff; margin: 4px 0; font-size: 13px; }
+    #dchr .dchr-br-m.ghost { visibility: hidden; }
+    #dchr .dchr-br-t { display: flex; justify-content: space-between; gap: 6px; padding: 4px 8px; white-space: nowrap; }
+    #dchr .dchr-br-t + .dchr-br-t { border-top: 1px solid #EEF2F6; }
+    #dchr .dchr-br-t .s { color: #1F4E79; font-weight: 700; margin-right: 4px; }
+    #dchr .dchr-br-t .p { color: #666; font-variant-numeric: tabular-nums; }
+    #dchr .dchr-br-t.area .nm { font-weight: 700; }
+    #dchr .dchr-br-t.bye { color: #aaa; font-style: italic; }
+    #dchr .dchr-br-champ { border: 2px solid #1F4E79; background: #F4F8FC; }
     #dchr .dchr-mv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
     #dchr .dchr-mv-head h3 { margin: 0; }
     #dchr .dchr-mv-tabs button { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid #1F4E79; background: #fff; color: #1F4E79; border-radius: 999px; cursor: pointer; margin-right: 4px; }
@@ -65,6 +89,7 @@
   <div class="dchr-seg dchr-views" role="group" aria-label="View">
     <button type="button" data-view="rank" aria-pressed="true">Power Rankings</button>
     <button type="button" data-view="pen" aria-pressed="false">Most Penalized</button>
+    <button type="button" data-view="po" aria-pressed="false">Playoff picture</button>
   </div>
 
   <div class="dchr-controls">
@@ -127,6 +152,20 @@
   </div>
   </div>
 
+  <div id="dchr-poview" hidden>
+    <div class="dchr-controls" style="margin-top:0">
+      <div class="dchr-seg" role="group" aria-label="Division" id="dchr-podiv">
+        <button type="button" data-pod="B1" aria-pressed="true">Division 1</button>
+        <button type="button" data-pod="B2" aria-pressed="false">Division 2</button>
+      </div>
+    </div>
+    <div class="dchr-card" id="dchr-pomsg" hidden></div>
+    <div class="dchr-po-grid" id="dchr-pogrid"></div>
+    <details style="margin-top:16px"><summary style="cursor:pointer;color:#2B7BB9;font-weight:600">How the playoff picture works</summary>
+      <p class="dchr-muted" style="font-size:14px;line-height:1.5">Teams are placed in the four WIAA sectionals for each division. Seeds are <b>projected</b> from our ratings: the real seeds are set by the coaches at the WIAA seeding meeting, and they weigh things like record and head-to-head too. Each sectional is played out as a single-elimination bracket (top seeds get byes past the regional semifinal when the sectional has fewer than 16 teams), then the four sectional winners meet at state. We play the whole tournament 10,000 times. Each time, every team&#x2019;s strength is drawn around its rating, with a wider spread for teams that have played fewer games, so early-season odds stay modest. The seed range in gray is where a team lands in the middle 80% of those runs. Odds use games through the latest update and get sharper as the season goes on.</p>
+    </details>
+  </div>
+
   <div id="dchr-penview" hidden>
   <div class="dchr-card">
     <div class="dchr-scroll">
@@ -184,8 +223,9 @@
 
     var root = document.getElementById("dchr");
     var $ = function (id) { return document.getElementById(id); };
-    var S = { view: "rank", g: "B", scope: "area", div: "", week: null, team: null, mv: "night" }, D = null, P = null;
+    var S = { view: "rank", g: "B", scope: "area", div: "", week: null, team: null, mv: "night", pod: "B1", flip: {} }, D = null, P = null;
     var PEN_URL = DATA_URL.replace("rankings.json", "penalties.json");
+    var PO_URL = DATA_URL.replace("rankings.json", "playoffs.json");
 
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     function name(id) { return (D.names && D.names[id]) || (id ? String(id).replace(/^x/, "") : "TBD"); }
@@ -580,6 +620,124 @@
       });
     }
 
+    var PO = null;
+    function pct(v) { return v >= 0.995 ? ">99%" : v > 0 && v < 0.005 ? "<1%" : Math.round(v * 100) + "%"; }
+    function poCell(v, max) {
+      var td = el("td", "n"); if (!v) { td.className = "n flat"; td.textContent = "\u2013"; return td; }
+      var b = el("span", "dchr-po-bar"); b.style.width = Math.max(2, Math.round(60 * v / max)) + "px"; td.appendChild(b);
+      td.appendChild(el("span", "dchr-po-pct", pct(v))); return td;
+    }
+    var ORDER16 = [1, 16, 8, 9, 5, 12, 4, 13, 6, 11, 3, 14, 7, 10, 2, 15];
+    function bracket(rows, areaSet) {
+      // Bracket only: projected seeds in their first game (or bye spot); later rounds are left open.
+      var bySeed = {}; rows.forEach(function (r) { bySeed[r.seed] = r; });
+      var d = (PO && PO.dates) || {};
+      function line(r, blank) {
+        var t = el("div", "dchr-br-t" + (r && areaSet.has(r.id) ? " area" : "") + (r ? "" : " bye"));
+        var left = el("span");
+        if (r) { left.appendChild(el("span", "s", "#" + r.seed)); left.appendChild(el("span", "nm", name(r.id))); }
+        else left.innerHTML = "&#xA0;";
+        t.appendChild(left);
+        return t;
+      }
+      var wrap = el("div", "dchr-br");
+      function col(title, sub, matches) {
+        var c = el("div", "dchr-br-col"), h = el("div", "dchr-br-h", title); h.appendChild(el("small", null, sub)); c.appendChild(h);
+        var b = el("div", "dchr-br-body"); matches.forEach(function (m) { b.appendChild(m); }); c.appendChild(b); wrap.appendChild(c);
+      }
+      // Regional semifinals: real games only; byes leave an invisible spacer so the rounds line up
+      var anyR1 = false, r1 = [];
+      for (var i = 0; i < 16; i += 2) {
+        var a = bySeed[ORDER16[i]], b = bySeed[ORDER16[i + 1]], m = el("div", "dchr-br-m");
+        if (a && b) { anyR1 = true; m.appendChild(line(a)); m.appendChild(line(b)); }
+        else { m.className = "dchr-br-m ghost"; m.appendChild(line(null)); m.appendChild(line(null)); }
+        r1.push(m);
+      }
+      if (anyR1) col("Regional semifinal", (d.regional_semis ? fmtDate(d.regional_semis) : "") + " \u00B7 at higher seed", r1);
+      [["Regional final", (d.regional_finals || "") + " \u00B7 at higher seed", 2], ["Sectional semifinal", d.sectional_semis ? fmtDate(d.sectional_semis) : "", 4],
+       ["Sectional final", d.sectional_finals || "", 8]].forEach(function (rd) {
+        var size = rd[2], ms = [];
+        for (var j = 0; j < 16; j += 2 * size) {
+          var m = el("div", "dchr-br-m");
+          [ORDER16.slice(j, j + size), ORDER16.slice(j + size, j + 2 * size)].forEach(function (half) {
+            var teams = half.map(function (sd) { return bySeed[sd]; }).filter(Boolean);
+            // a team sits in this spot before any games only if it's the only team in that part of the bracket (a bye)
+            m.appendChild(line(size === 2 && teams.length === 1 ? teams[0] : null));
+          });
+          ms.push(m);
+        }
+        col(rd[0], rd[1], ms);
+      });
+      var cm = el("div", "dchr-br-m dchr-br-champ"); cm.appendChild(line(null));
+      col("Sectional champion", "to state \u00B7 " + (d.state || ""), [cm]);
+      return wrap;
+    }
+    function drawPlayoffs() {
+      var key = S.g === "G" ? "G" : S.pod, grid = $("dchr-pogrid"), msg = $("dchr-pomsg");
+      $("dchr-podiv").style.display = S.g === "G" ? "none" : "";
+      root.querySelectorAll("[data-pod]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-pod") === S.pod)); });
+      grid.innerHTML = ""; msg.hidden = true;
+      var div = PO && PO.divisions && PO.divisions[key];
+      $("dchr-lede").textContent = "";
+      if (!PO) { msg.hidden = false; msg.textContent = "Loading the playoff picture\u2026"; return; }
+      if (!div) { msg.hidden = false; msg.textContent = "Waiting on the WIAA girls sectional assignments \u2013 this fills in once they\u2019re added."; return; }
+      var areaSet = new Set(G().area || []);
+      function nArea(k) { return div[k].filter(function (r) { return areaSet.has(r.id); }).length; }
+      var secs = Object.keys(div).sort(function (p, q) { return nArea(q) - nArea(p) || (+p) - (+q); });   // sectionals with the most area teams first
+      var maxC = 0; secs.forEach(function (k) { div[k].forEach(function (r) { maxC = Math.max(maxC, r.reg); }); });
+      var label = key === "G" ? "Girls" : key === "B1" ? "Boys Division 1" : "Boys Division 2";
+      var fav = [].concat.apply([], secs.map(function (k) { return div[k]; })).sort(function (p, q) { return q.champ - p.champ; }).slice(0, 3);
+      $("dchr-lede").textContent = label + " \u00B7 state title favorites right now: " + fav.map(function (r) { return name(r.id) + " " + pct(r.champ); }).join(", ") + ".";
+      secs.forEach(function (k) {
+        var rows = div[k], home = rows.some(function (r) { return areaSet.has(r.id); });
+        var card = el("div", "dchr-card dchr-po-card" + (home ? " home" : ""));
+        var fkey = key + "-" + k, back = !!S.flip[fkey];
+        var h3 = el("h3", null, "Sectional " + k + (home ? " \u00B7 " + nArea(k) + " area team" + (nArea(k) === 1 ? "" : "s") : ""));
+        h3.appendChild(el("span", "dchr-po-hint", back ? "\u21BB Back to the odds" : "\u21BB Click for the bracket"));
+        card.appendChild(h3);
+        card.title = back ? "Click to go back to the odds" : "Click to see the projected bracket";
+        card.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest("th")) return;   // header tips
+          card.classList.add("flip-out");
+          setTimeout(function () { S.flip[fkey] = !back; drawPlayoffs(); }, 180);
+        });
+        var host = PO.hosts && PO.hosts[key] && PO.hosts[key][k];
+        if (back) {
+          card.appendChild(el("div", "dchr-muted", "Projected bracket" + (host ? " \u00B7 sectional at " + host.replace(/^.* at /, "") + " (" + host.replace(/ at .*$/, "") + " hosts)" : "") +
+            ". Teams are placed by projected seed; the real seeds come from the WIAA seeding meeting."));
+          card.appendChild(bracket(rows, areaSet));
+          grid.appendChild(card);
+          return;
+        }
+        var byes = rows.filter(function (r) { return r.n < 16 && 17 - r.seed > r.n; }).length;
+        card.appendChild(el("div", "dchr-muted", rows.length + " teams" + (byes && byes < rows.length ? " \u00B7 top " + byes + " seeds skip the regional semifinal" : "")));
+        var t = el("table"), th = el("tr");
+        [["Seed", null, "Projected seed from our ratings. Gray = likely range (middle 80% of simulations)."], ["Team", null, null], ["Record", "n", null],
+         ["Win regional", "n", "Chance to win its regional and reach the sectional semifinal."], ["Win sectional", "n", "Chance to win the sectional and go to state."],
+         ["Win state", "n", "Chance to win the state title."]].forEach(function (c) {
+          var h = el("th", c[1], c[0]); if (c[2]) { h.setAttribute("data-tip", c[2]); h.appendChild(el("span", "dchr-q", "?")); } th.appendChild(h);
+        });
+        t.appendChild(el("thead")).appendChild(th);
+        var tb = el("tbody"); t.appendChild(tb);
+        rows.forEach(function (r) {
+          var tr = el("tr", areaSet.has(r.id) ? "dchr-po-area" : null);
+          var sd = el("td"); sd.appendChild(el("span", "dchr-po-seed", "#" + r.seed));
+          if (r.lo !== r.hi) sd.appendChild(el("span", "dchr-po-rng", r.lo + "\u2013" + r.hi)); tr.appendChild(sd);
+          var tm = el("td", "tm", name(r.id)); tm.style.cursor = "pointer"; tm.title = "Open in Power Rankings";
+          tm.addEventListener("click", function (e) { e.stopPropagation(); S.view = "rank"; S.scope = "state"; S.team = r.id; S.week = null; drawAll(); });
+          tr.appendChild(tm);
+          tr.appendChild(el("td", "n", r.w + "-" + r.l + (r.t ? "-" + r.t : "")));
+          tr.appendChild(poCell(r.reg, 1)); tr.appendChild(poCell(r.sec, 1)); tr.appendChild(poCell(r.champ, 1));
+          tb.appendChild(tr);
+        });
+        var wrap = el("div", "dchr-scroll"); wrap.appendChild(t); card.appendChild(wrap);
+        grid.appendChild(card);
+      });
+      grid.querySelectorAll("th[data-tip]").forEach(function (th) {
+        th.addEventListener("mouseenter", function () { showTip(th); }); th.addEventListener("mouseleave", hideTip);
+        th.addEventListener("click", function () { if (pop) hideTip(); else showTip(th); });
+      });
+    }
     function drawAll() {
       root.querySelectorAll("[data-g]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-g") === S.g)); });
       root.querySelectorAll("[data-scope]").forEach(function (b) {
@@ -589,12 +747,19 @@
       });
       var ds = $("dchr-div"); ds.hidden = !hasDiv(); ds.value = S.div;
       root.querySelectorAll("[data-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === S.view)); });
-      $("dchr-rankview").hidden = S.view !== "rank"; $("dchr-penview").hidden = S.view !== "pen";
+      $("dchr-rankview").hidden = S.view !== "rank"; $("dchr-penview").hidden = S.view !== "pen"; $("dchr-poview").hidden = S.view !== "po";
+      var po = S.view === "po";
+      root.querySelectorAll("[data-scope]").forEach(function (b) { if (po) b.hidden = true; });
+      var scopeGroup = root.querySelector("[aria-label='Which teams']"); if (scopeGroup) scopeGroup.style.display = po ? "none" : "";
+      if (po) { ds.hidden = true; }
+      $("dchr-week").hidden = po; $("dchr-note").hidden = po || $("dchr-note").hidden;
+      if (po) { drawPlayoffs(); return; }
       drawWeeks(); drawLede();
       if (S.view === "pen") { drawPen(); } else { drawMovers(); drawTable(); drawChart(); drawTeam(); }
     }
 
     root.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { S.view = b.getAttribute("data-view"); S.week = null; drawAll(); }); });
+    root.querySelectorAll("[data-pod]").forEach(function (b) { b.addEventListener("click", function () { S.pod = b.getAttribute("data-pod"); drawAll(); }); });
     root.querySelectorAll("[data-g]").forEach(function (b) { b.addEventListener("click", function () { S.g = b.getAttribute("data-g"); S.team = null; S.week = null; if (isConf()) S.scope = "area"; if (S.g !== "B") S.div = ""; drawAll(); }); });
     root.querySelectorAll("[data-scope]").forEach(function (b) { b.addEventListener("click", function () { S.scope = b.getAttribute("data-scope"); S.team = null; drawAll(); }); });
     var pop = null;
@@ -619,6 +784,7 @@
     $("dchr-week").addEventListener("change", function (e) { S.week = e.target.value; drawAll(); });
     var lastW = 0; window.addEventListener("resize", function () { if (D && Math.abs(window.innerWidth - lastW) > 40) { lastW = window.innerWidth; drawChart(); } });
 
+    fetch(PO_URL + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) { PO = p; if (D && S.view === "po") drawAll(); }).catch(function () {});
     fetch(PEN_URL + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) { P = p; if (D) drawAll(); }).catch(function () {});
     fetch(DATA_URL + "?t=" + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       D = d; lastW = window.innerWidth;
