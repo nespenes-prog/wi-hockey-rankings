@@ -66,4 +66,6 @@ assert r["a_big"] == []
 assert r["h_kinds"] == {"Major": 1, "Misconduct": 0, "DQ": 1} and r["a_kinds"] == {"Major": 0, "Misconduct": 0, "DQ": 0}, r["h_kinds"]
 assert r["h_players"] == {"20": [2, 15]} and r["a_players"] == {"17": [1, 2], "18": [1, 2]}, (r["a_players"], r["h_players"])
 assert "Gronemus" not in str(r) and "Daniel" not in str(r)
-print("list layout ok")
+assert r["a_goals"] == [["", "4:41", "12", ["19"], ["PP"]]] and r["h_goals"] == [], (r["a_goals"], r["h_goals"])
+assert "Isak" not in str(r) and "Wagner" not in str(r)   # jersey numbers only, never names
+print("list layout ok (goals too)")

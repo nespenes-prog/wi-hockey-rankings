@@ -108,3 +108,7 @@ PEN_PRIOR_GAMES = 3       # every team starts as if it had played 3 average game
 # Games against Minnesota teams often have their box score on Minnesota Hockey Hub
 # (same SportsEngine system, same game number). Checked only when this site has none.
 MN_SITE = "https://stats.mnhockeyhub.com"
+
+# Goals and assists (jersey numbers only) are read from box scores. Older games were read before
+# this existed; switch on once new games check out to re-read them in the background, last in line.
+GOALS_BACKFILL = False

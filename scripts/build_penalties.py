@@ -40,6 +40,7 @@ def main():
         rows = []  # (date, team, opp, pen, pim, major, types, kinds or None if not split yet)
         big = defaultdict(list)  # team -> majors/misconducts/DQs with when and where, for finding video
         players = defaultdict(dict)  # team -> jersey -> [penalties, minutes]
+        scoring = defaultdict(lambda: dict(gd=0, pp=0, sh=0, en=0, ppa=0, p={}))
         played = 0
         for gid, x in games.items():
             if x["g"] != g or x["ag"] is None or not x["a"] or not x["h"]:
@@ -58,6 +59,16 @@ def main():
             for side, t in (("a", x["a"]), ("h", x["h"])):
                 for num, (n, m) in b.get(side + "_players", {}).items():
                     pl = players[t].setdefault(num, [0, 0]); pl[0] += n; pl[1] += m
+            if b.get("gok"):   # goals that add up to the final score: scorers by jersey number, special teams
+                for side, t, o in (("a", x["a"], x["h"]), ("h", x["h"], x["a"])):
+                    sc = scoring[t]; sc["gd"] += 1
+                    for per, clk, num, assists, tags in b.get(side + "_goals", []):
+                        p_ = sc["p"].setdefault(num, [0, 0]); p_[0] += 1
+                        for an in assists:
+                            q_ = sc["p"].setdefault(an, [0, 0]); q_[1] += 1
+                        for tg in tags:
+                            sc[tg.lower()] += 1
+                            if tg == "PP": scoring[o]["ppa"] += 1
         if not rows:
             out["genders"][g] = dict(weeks=[], coverage=[0, played]); continue
         first, latest = min(r[0] for r in rows), max(r[0] for r in rows)
@@ -128,6 +139,10 @@ def main():
             r["games"] = sorted(played_list.get(r["id"], []), key=lambda e: e[0], reverse=True)
             pl = sorted(players.get(r["id"], {}).items(), key=lambda kv: (-kv[1][1], -kv[1][0], int(kv[0])))[:5]
             r["leaders"] = [[num, n, m] for num, (n, m) in pl]
+            sc = scoring.get(r["id"])
+            if sc and sc["gd"]:
+                top = sorted(sc["p"].items(), key=lambda kv: (-(kv[1][0] + kv[1][1]), -kv[1][0], int(kv[0]) if kv[0].isdigit() else 999))[:6]
+                r["scoring"] = dict(gd=sc["gd"], pp=sc["pp"], sh=sc["sh"], en=sc["en"], ppa=sc["ppa"], top=[[num, g_, a_] for num, (g_, a_) in top])
             r["next"] = upcoming.get(r["id"], [])
             r["big"] = sorted(big.get(r["id"], []), key=lambda e: (e[0], e[10], e[3], e[4]), reverse=True)
         with_data = len({gid for gid, b in box.items() if b.get("status") == "ok" and games.get(gid, {}).get("g") == g})

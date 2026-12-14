@@ -73,7 +73,8 @@ def parse_box(html, a_name, h_name):
         out[s + "_major"] = 0
         out[s + "_players"] = {}   # jersey number -> [penalties, minutes]; names are not stored
         out[s + "_kinds"] = {"Major": 0, "Misconduct": 0, "DQ": 0}  # DQ = game misconduct, match or gross misconduct
-        out[s + "_big"] = []  # each major/misconduct/DQ: [period, clock, jersey, call, kind], for finding video
+        out[s + "_big"] = []
+        out[s + "_goals"] = []  # each goal: [period, clock, scorer #, [assist #s], tags like PP/SH/EN]  # each major/misconduct/DQ: [period, clock, jersey, call, kind], for finding video
 
     # Penalty summary lines. The site lists them as
     #   <li class="scoring_info"><ul><li class="team_name">Team</li><li class="play_details">#17 Name Tripping - Minor (2:00)</li></ul></li>
@@ -101,7 +102,15 @@ def parse_box(html, a_name, h_name):
                 lines.append((t, d, per, clk))
     for label, desc_cell, per, clk in lines:
         if not (TYPE_RE.search(desc_cell.get_text(" ", strip=True)) and "(" in desc_cell.get_text()):
-            continue  # a goal, not a penalty
+            # a goal, not a penalty: keep jersey numbers only (scorer first, then assists), never names
+            team = which_team(label, a_name, h_name)
+            full = desc_cell.get_text(" ", strip=True)
+            nums = re.findall(r"#\s*(\d+)", full)
+            if team and nums and not re.search(r"\(\d{1,2}:\d{2}\)", full):
+                tags = [t for t, pat in (("PP", r"\b(PPG?|power ?play)\b"), ("SH", r"\b(SHG?|short[- ]?handed)\b"), ("EN", r"\b(ENG?|empty[- ]?net)\b"))
+                        if re.search(pat, full, re.I)]
+                out[team + "_goals"].append([per, clk, nums[0], nums[1:3], tags])
+            continue
         team = which_team(label, a_name, h_name)
         if not team:
             continue
@@ -142,7 +151,8 @@ def main():
         b = box.get(gid)
         if b and b["status"] == "ok":
             v = b.get("v", 1)
-            if v < 3 or (v < PARSER_VERSION and (b.get("a_major", 0) + b.get("h_major", 0)) > 0):  # only games with a major need the new details
+            if v < 3 or (v < PARSER_VERSION and (b.get("a_major", 0) + b.get("h_major", 0)) > 0) \
+                    or (C.GOALS_BACKFILL and "gok" not in b):  # re-read older games once for goals, when switched on
                 redo.append(g)
             continue
         gday = dt.date.fromisoformat(g["date"])
@@ -156,7 +166,7 @@ def main():
     todo.sort(key=lambda g: g["date"], reverse=True)
     todo += sorted(redo, key=lambda g: g["date"], reverse=True)  # re-reads go after new games
     batch = todo[:C.BOX_MAX_PER_RUN]
-    ok = miss = err = done = mn_found = 0
+    ok = miss = err = done = mn_found = goals_ok = 0
     stopped = None
     try:
         for g in batch:
@@ -192,6 +202,10 @@ def main():
                     break
                 continue
             r["checked"] = today.isoformat()
+            if r["status"] == "ok":
+                # Goals only count when they add up to the final score (guards against misreading the page)
+                r["gok"] = len(r.get("a_goals", [])) == g["ag"] and len(r.get("h_goals", [])) == g["hg"]
+                goals_ok += r["gok"]
             box[g["id"]] = r
             done += 1
             ok += r["status"] == "ok"; miss += r["status"] == "missing"
@@ -199,7 +213,7 @@ def main():
         # Save whatever was read, even if the run stopped early
         BOX_FILE.write_text(json.dumps(box, sort_keys=True, separators=(",", ":")))
     have = sum(1 for b in box.values() if b["status"] == "ok")
-    print(f"Box scores: read {done} this run ({ok} with penalties, {mn_found} of them from Minnesota Hockey Hub, {miss} not entered yet, {err} errors); "
+    print(f"Box scores: read {done} this run ({ok} with penalties, {goals_ok} with goals matching the score, {mn_found} of them from Minnesota Hockey Hub, {miss} not entered yet, {err} errors); "
           f"{len(todo) - done} still waiting; {have} games with penalty data in total")
     if stopped:
         sys.exit(stopped)
