@@ -12334,21 +12334,6 @@
 "rink": "Rochester Recreation Center",
 "time": "3:00 PM"
 },
-"45999053": {
-"a": "9644994",
-"a_name": "New Richmond",
-"ag": 1,
-"date": "2026-12-12",
-"final": true,
-"g": "B",
-"h": "x9533631",
-"h_name": "Rochester Lourdes",
-"hg": 1,
-"id": "45999053",
-"ot": true,
-"rink": "Rochester Recreation Center",
-"time": null
-},
 "45999060": {
 "a": "9644994",
 "a_name": "New Richmond",
@@ -12435,7 +12420,8 @@
 "h_name": "Amery",
 "hg": 3,
 "id": "46002021",
-"ot": false
+"ot": false,
+"rink": "Amery Youth Hockey Association"
 },
 "46002032": {
 "a": "9645031",
@@ -13815,21 +13801,6 @@
 "rink": "Milt Lunda",
 "time": null
 },
-"46023107": {
-"a": "x9534833",
-"a_name": "Rochester Mayo",
-"ag": null,
-"date": "2026-12-11",
-"final": false,
-"g": "G",
-"h": "9645431",
-"h_name": "Black River Falls",
-"hg": null,
-"id": "46023107",
-"ot": false,
-"rink": "Milt Lunda Memorial Arena",
-"time": "7:00 PM"
-},
 "46023108": {
 "a": "x9534833",
 "a_name": "Rochester Mayo",
@@ -13843,7 +13814,7 @@
 "id": "46023108",
 "ot": false,
 "rink": "Milt Lunda Memorial Arena",
-"time": null
+"time": "7:00 PM"
 },
 "46023115": {
 "a": null,
@@ -14144,19 +14115,6 @@
 "ot": false,
 "rink": "Superior Ice Arena",
 "time": "7:00 PM"
-},
-"46026019": {
-"a": "x9533594",
-"a_name": "Fairmont",
-"ag": null,
-"date": "2026-12-29",
-"final": false,
-"g": "B",
-"h": "9645037",
-"h_name": "Somerset",
-"hg": null,
-"id": "46026019",
-"ot": false
 },
 "46027861": {
 "a": "9645033",
@@ -15682,21 +15640,6 @@
 "h_name": "North Shore",
 "hg": 1,
 "id": "46041344",
-"ot": false,
-"rink": "Bloomington Ice Garden",
-"time": null
-},
-"46041345": {
-"a": "9645419",
-"a_name": "Fox Cities Stars",
-"ag": null,
-"date": "2026-12-11",
-"final": false,
-"g": "G",
-"h": "x9534903",
-"h_name": "North Shore",
-"hg": null,
-"id": "46041345",
 "ot": false,
 "rink": "Bloomington Ice Garden",
 "time": "7:00 PM"
@@ -17330,21 +17273,6 @@
 "rink": "Tri-County Ice Arena",
 "time": "5:00 PM"
 },
-"46049228": {
-"a": "9645419",
-"a_name": "Fox Cities Stars",
-"ag": null,
-"date": "2026-12-12",
-"final": false,
-"g": "G",
-"h": "x9535055",
-"h_name": "Hutchinson",
-"hg": null,
-"id": "46049228",
-"ot": false,
-"rink": "Hutchinson Burich Arena",
-"time": "1:00 PM"
-},
 "46049229": {
 "a": "9645419",
 "a_name": "Fox Cities Stars",
@@ -17358,7 +17286,7 @@
 "id": "46049229",
 "ot": false,
 "rink": "Hutchinson Burich Arena",
-"time": null
+"time": "1:00 PM"
 },
 "46051127": {
 "a": "9645027",
@@ -20457,19 +20385,6 @@
 "rink": "Hayward Sports Center",
 "time": null
 },
-"46095061": {
-"a": "x9533638",
-"a_name": "North Shore",
-"ag": null,
-"date": "2026-12-08",
-"final": false,
-"g": "B",
-"h": "9645034",
-"h_name": "Hayward",
-"hg": null,
-"id": "46095061",
-"ot": false
-},
 "46095105": {
 "a": "9645023",
 "a_name": "Lakeland",
@@ -20515,21 +20430,6 @@
 "rink": "Appleton Family Ice Center",
 "time": null
 },
-"46098346": {
-"a": "9645028",
-"a_name": "Tomahawk",
-"ag": 5,
-"date": "2026-11-28",
-"final": true,
-"g": "B",
-"h": "9645031",
-"h_name": "Amery",
-"hg": 3,
-"id": "46098346",
-"ot": false,
-"rink": "Amery Youth Hockey Association",
-"time": null
-},
 "46100594": {
 "a": "9645412",
 "a_name": "Bay Area",
@@ -20571,34 +20471,6 @@
 "h_name": "Hastings",
 "hg": 3,
 "id": "46101503",
-"ot": false,
-"rink": "Hastings Civic Center",
-"time": null
-},
-"46101722": {
-"a": "9645408",
-"a_name": "St. Croix Valley",
-"ag": null,
-"date": "2026-12-10",
-"final": false,
-"g": "G",
-"h": "x9534942",
-"h_name": "Hastings",
-"hg": null,
-"id": "46101722",
-"ot": false
-},
-"46103741": {
-"a": "9645408",
-"a_name": "St. Croix Valley",
-"ag": null,
-"date": "2026-12-10",
-"final": false,
-"g": "G",
-"h": "x9534942",
-"h_name": "Hastings",
-"hg": null,
-"id": "46103741",
 "ot": false,
 "rink": "Hastings Civic Center",
 "time": "6:30 PM"

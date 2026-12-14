@@ -29,3 +29,11 @@ assert clean_rink("-  -  -  - 301 Walnut St - Spooner Civic Center") == "Spooner
 assert clean_rink("Pierce Park - Pierce Park - Pierce Park") == "Pierce Park"
 assert clean_rink("Omni Center") == "Omni Center" and clean_rink("") is None
 print("parse_day ok:", g[0]["a_name"], g[0]["ag"], "-", g[0]["hg"], g[0]["h_name"])
+
+# Same game listed twice on the site: keep the final copy, carry over the start time
+from scrape import dedupe
+gs = {"200": dict(g="B", date="2026-12-12", a="1", h="2", ag=1, hg=1, final=True, time=None, rink=None),
+      "100": dict(g="B", date="2026-12-12", a="1", h="2", ag=None, hg=None, final=False, time="3:00 PM", rink="Rink"),
+      "300": dict(g="B", date="2026-12-13", a="1", h="2", ag=2, hg=0, final=True, time=None, rink=None)}
+assert dedupe(gs) == 1 and set(gs) == {"200", "300"} and gs["200"]["time"] == "3:00 PM" and gs["200"]["rink"] == "Rink", gs
+print("dedupe ok")

@@ -103,6 +103,28 @@ def parse_standings(html):
                 out[tid] = (name, title.split(" - ")[0].strip())
     return out
 
+def dedupe(games):
+    """The site sometimes lists one game twice (often games against Minnesota teams).
+    Same league, date, away and home team = one game. Keep the final copy (else the one
+    with a start time, else the lowest id) and carry over a start time or rink from the others."""
+    groups = {}
+    for gid, x in games.items():
+        if x.get("a") and x.get("h"):
+            groups.setdefault((x["g"], x["date"], x["a"], x["h"]), []).append(gid)
+    dropped = 0
+    for ids in groups.values():
+        if len(ids) < 2:
+            continue
+        ids.sort(key=lambda i: (not (games[i].get("final") and games[i].get("ag") is not None), not games[i].get("time"), int(i)))
+        keep = games[ids[0]]
+        for i in ids[1:]:
+            for k in ("time", "rink"):
+                if not keep.get(k) and games[i].get(k):
+                    keep[k] = games[i][k]
+            del games[i]; dropped += 1
+    return dropped
+
+
 def main():
     if C.CONTACT_EMAIL == "not-set":
         sys.exit("Add your email as a repository secret named CONTACT_EMAIL first (see README).")
@@ -154,6 +176,9 @@ def main():
                     games[row["id"]] = row
             d += dt.timedelta(days=1)
 
+    d = dedupe(games)
+    if d:
+        print(f"Dropped {d} duplicate listing(s) of the same game")
     GAMES_FILE.write_text(json.dumps(games, indent=0, sort_keys=True))
     if teams:
         TEAMS_FILE.write_text(json.dumps(teams, indent=0, sort_keys=True))
