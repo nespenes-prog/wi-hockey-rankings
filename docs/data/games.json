@@ -130,7 +130,9 @@
 "h_name": "Somerset",
 "hg": null,
 "id": "45890405",
-"ot": false
+"ot": false,
+"rink": "Somerset Ice Arena",
+"time": "7:00 PM"
 },
 "45890406": {
 "a": "9644994",
@@ -143,7 +145,9 @@
 "h_name": "Somerset",
 "hg": null,
 "id": "45890406",
-"ot": false
+"ot": false,
+"rink": "Somerset Ice Arena",
+"time": "7:00 PM"
 },
 "45890407": {
 "a": "9645037",
@@ -156,7 +160,9 @@
 "h_name": "Hayward",
 "hg": null,
 "id": "45890407",
-"ot": false
+"ot": false,
+"rink": "Hayward Sport Center",
+"time": "7:00 PM"
 },
 "45890410": {
 "a": "9645037",
@@ -169,7 +175,9 @@
 "h_name": "Spooner",
 "hg": null,
 "id": "45890410",
-"ot": false
+"ot": false,
+"rink": "Spooner Civic Center",
+"time": "7:00 PM"
 },
 "45890411": {
 "a": "9645037",
@@ -182,7 +190,9 @@
 "h_name": "Mora/Milaca",
 "hg": null,
 "id": "45890411",
-"ot": false
+"ot": false,
+"rink": "Mora Civic Center",
+"time": "7:00 PM"
 },
 "45890413": {
 "a": "9645036",
@@ -195,7 +205,9 @@
 "h_name": "Somerset",
 "hg": null,
 "id": "45890413",
-"ot": false
+"ot": false,
+"rink": "Somerset Ice Arena",
+"time": "7:00 PM"
 },
 "45890414": {
 "a": "9644987",
@@ -208,7 +220,9 @@
 "h_name": "Somerset",
 "hg": null,
 "id": "45890414",
-"ot": false
+"ot": false,
+"rink": "Somerset Ice Arena",
+"time": "7:00 PM"
 },
 "45890415": {
 "a": "9645037",
@@ -221,7 +235,9 @@
 "h_name": "Tartan",
 "hg": null,
 "id": "45890415",
-"ot": false
+"ot": false,
+"rink": "Tartan Arena",
+"time": "2:30 PM"
 },
 "45890418": {
 "a": "9645037",
@@ -234,7 +250,9 @@
 "h_name": "Menomonie",
 "hg": null,
 "id": "45890418",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "7:00 PM"
 },
 "45890419": {
 "a": "9645037",
@@ -247,7 +265,9 @@
 "h_name": "Amery",
 "hg": null,
 "id": "45890419",
-"ot": false
+"ot": false,
+"rink": "Amery Ice Arena",
+"time": "7:00 PM"
 },
 "45890420": {
 "a": "9645028",
@@ -260,7 +280,9 @@
 "h_name": "Somerset",
 "hg": null,
 "id": "45890420",
-"ot": false
+"ot": false,
+"rink": "Somerset Ice Arena",
+"time": "7:00 PM"
 },
 "45890421": {
 "a": null,
@@ -273,7 +295,9 @@
 "h_name": "Somerset",
 "hg": null,
 "id": "45890421",
-"ot": false
+"ot": false,
+"rink": "TBD",
+"time": "7:00 PM"
 },
 "45890422": {
 "a": null,
@@ -286,7 +310,9 @@
 "h_name": "Somerset",
 "hg": null,
 "id": "45890422",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": null
 },
 "45891621": {
 "a": "9644974",
@@ -419,7 +445,9 @@
 "h_name": "Holy Angels",
 "hg": null,
 "id": "45891654",
-"ot": false
+"ot": false,
+"rink": "Richfield Ice Arena",
+"time": "2:00 PM"
 },
 "45891657": {
 "a": "9644992",
@@ -432,7 +460,9 @@
 "h_name": "Eau Claire Memorial",
 "hg": null,
 "id": "45891657",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center",
+"time": "7:00 PM"
 },
 "45891659": {
 "a": "9644996",
@@ -445,7 +475,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "45891659",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "7:00 PM"
 },
 "45891666": {
 "a": "9644992",
@@ -458,7 +490,9 @@
 "h_name": "New Richmond",
 "hg": null,
 "id": "45891666",
-"ot": false
+"ot": false,
+"rink": "United Heroes League - Scheels Rink",
+"time": "7:00 PM"
 },
 "45891670": {
 "a": "9644992",
@@ -471,7 +505,9 @@
 "h_name": "Rice Lake",
 "hg": null,
 "id": "45891670",
-"ot": false
+"ot": false,
+"rink": "Rice Lake Hockey Arena",
+"time": "7:00 PM"
 },
 "45891675": {
 "a": "9644991",
@@ -484,7 +520,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "45891675",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "7:00 PM"
 },
 "45891681": {
 "a": "9644992",
@@ -497,7 +535,9 @@
 "h_name": "Chisago Lakes",
 "hg": null,
 "id": "45891681",
-"ot": false
+"ot": false,
+"rink": "Chisago Lakes Ice Arena",
+"time": "12:00 PM"
 },
 "45891685": {
 "a": "9644992",
@@ -510,7 +550,9 @@
 "h_name": "Menomonie",
 "hg": null,
 "id": "45891685",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "7:00 PM"
 },
 "45891688": {
 "a": "9645053",
@@ -523,7 +565,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "45891688",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "7:00 PM"
 },
 "45891690": {
 "a": "9644992",
@@ -536,7 +580,9 @@
 "h_name": "Chippewa Falls",
 "hg": null,
 "id": "45891690",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena",
+"time": "7:00 PM"
 },
 "45891694": {
 "a": "9644990",
@@ -549,7 +595,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "45891694",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "7:00 PM"
 },
 "45891696": {
 "a": "9645015",
@@ -562,7 +610,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "45891696",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "4:00 PM"
 },
 "45891698": {
 "a": "9644992",
@@ -575,7 +625,9 @@
 "h_name": "River Falls",
 "hg": null,
 "id": "45891698",
-"ot": false
+"ot": false,
+"rink": "Wildcat Center",
+"time": "7:00 PM"
 },
 "45891699": {
 "a": "9644994",
@@ -588,7 +640,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "45891699",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "7:00 PM"
 },
 "45891700": {
 "a": "9644992",
@@ -601,7 +655,9 @@
 "h_name": "Breck",
 "hg": null,
 "id": "45891700",
-"ot": false
+"ot": false,
+"rink": "Breck Anderson Ice Arena",
+"time": "12:00 PM"
 },
 "45891702": {
 "a": "x9533736",
@@ -749,7 +805,9 @@
 "h_name": "Onalaska/La Crosse",
 "hg": null,
 "id": "45891858",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center",
+"time": "7:00 PM"
 },
 "45891860": {
 "a": "9645045",
@@ -762,7 +820,9 @@
 "h_name": "Baraboo/Portage",
 "hg": null,
 "id": "45891860",
-"ot": false
+"ot": false,
+"rink": "1100 Walnut St",
+"time": "7:00 PM"
 },
 "45891863": {
 "a": "9645045",
@@ -775,7 +835,9 @@
 "h_name": "Oregon",
 "hg": null,
 "id": "45891863",
-"ot": false
+"ot": false,
+"rink": "Oregon Ice Arena",
+"time": "7:00 PM"
 },
 "45891865": {
 "a": "9645045",
@@ -788,7 +850,9 @@
 "h_name": "West Salem",
 "hg": null,
 "id": "45891865",
-"ot": false
+"ot": false,
+"rink": "Panther Den Ice Arena / Gymnastics",
+"time": "7:00 PM"
 },
 "45892200": {
 "a": "9645045",
@@ -801,7 +865,9 @@
 "h_name": "D.C. Everest",
 "hg": null,
 "id": "45892200",
-"ot": false
+"ot": false,
+"rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
+"time": "2:00 PM"
 },
 "45892637": {
 "a": "9645046",
@@ -814,7 +880,9 @@
 "h_name": "Onalaska/La Crosse",
 "hg": null,
 "id": "45892637",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center",
+"time": "7:00 PM"
 },
 "45892639": {
 "a": "9645045",
@@ -827,7 +895,9 @@
 "h_name": "Avalanche",
 "hg": null,
 "id": "45892639",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center",
+"time": "7:00 PM"
 },
 "45892648": {
 "a": "9645045",
@@ -840,7 +910,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45892648",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "7:00 PM"
 },
 "45892653": {
 "a": "9645045",
@@ -853,7 +925,9 @@
 "h_name": "West Bend",
 "hg": null,
 "id": "45892653",
-"ot": false
+"ot": false,
+"rink": "Kettle Moraine Ice Center",
+"time": "4:00 PM"
 },
 "45892661": {
 "a": "9645045",
@@ -866,7 +940,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "45892661",
-"ot": false
+"ot": false,
+"rink": "Milt Lunda Memorial Arena",
+"time": "7:00 PM"
 },
 "45892662": {
 "a": "9645048",
@@ -879,7 +955,9 @@
 "h_name": "Onalaska/La Crosse",
 "hg": null,
 "id": "45892662",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center",
+"time": "7:00 PM"
 },
 "45892667": {
 "a": "x9533629",
@@ -892,7 +970,9 @@
 "h_name": "Onalaska/La Crosse",
 "hg": null,
 "id": "45892667",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center",
+"time": "7:00 PM"
 },
 "45892670": {
 "a": "9645045",
@@ -920,7 +1000,9 @@
 "h_name": "River Falls",
 "hg": null,
 "id": "45892671",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "2:30 PM"
 },
 "45892673": {
 "a": "9645045",
@@ -933,7 +1015,9 @@
 "h_name": "McFarland",
 "hg": null,
 "id": "45892673",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "7:30 PM"
 },
 "45895905": {
 "a": "9644960",
@@ -1036,7 +1120,9 @@
 "h_name": "Avalanche",
 "hg": null,
 "id": "45895916",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center",
+"time": "7:00 PM"
 },
 "45895917": {
 "a": "9645047",
@@ -1049,7 +1135,9 @@
 "h_name": "Avalanche",
 "hg": null,
 "id": "45895917",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center",
+"time": "7:00 PM"
 },
 "45895918": {
 "a": "9644959",
@@ -1062,7 +1150,9 @@
 "h_name": "Avalanche",
 "hg": null,
 "id": "45895918",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center",
+"time": "3:00 PM"
 },
 "45895919": {
 "a": "9645046",
@@ -1075,7 +1165,9 @@
 "h_name": "Avalanche",
 "hg": null,
 "id": "45895919",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center",
+"time": "7:00 PM"
 },
 "45895920": {
 "a": "9645048",
@@ -1088,7 +1180,9 @@
 "h_name": "Avalanche",
 "hg": null,
 "id": "45895920",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center",
+"time": "7:00 PM"
 },
 "45895921": {
 "a": "9645042",
@@ -1116,7 +1210,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45895922",
-"ot": false
+"ot": false,
+"rink": "Lake Delton",
+"time": null
 },
 "45895923": {
 "a": "9645042",
@@ -1129,7 +1225,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45895923",
-"ot": false
+"ot": false,
+"rink": "Lake Delton",
+"time": null
 },
 "45897320": {
 "a": "9645042",
@@ -1157,7 +1255,9 @@
 "h_name": "West Salem",
 "hg": null,
 "id": "45897324",
-"ot": false
+"ot": false,
+"rink": "The Panther Den",
+"time": "7:00 PM"
 },
 "45897326": {
 "a": "9645042",
@@ -1170,7 +1270,9 @@
 "h_name": "Hayward",
 "hg": null,
 "id": "45897326",
-"ot": false
+"ot": false,
+"rink": "St Croix Falls",
+"time": "5:00 PM"
 },
 "45897329": {
 "a": "9645042",
@@ -1183,7 +1285,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45897329",
-"ot": false
+"ot": false,
+"rink": "Viroqua",
+"time": "7:00 PM"
 },
 "45897333": {
 "a": "9645042",
@@ -1196,7 +1300,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "45897333",
-"ot": false
+"ot": false,
+"rink": "Milt Lunda Memorial Arena",
+"time": "7:00 PM"
 },
 "45897335": {
 "a": "9645042",
@@ -1209,7 +1315,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45897335",
-"ot": false
+"ot": false,
+"rink": "Crawford Center",
+"time": "1:00 PM"
 },
 "45897338": {
 "a": "9645042",
@@ -1237,7 +1345,9 @@
 "h_name": "West Bend",
 "hg": null,
 "id": "45897339",
-"ot": false
+"ot": false,
+"rink": "Kettle Moraine Ice Center",
+"time": "4:00 PM"
 },
 "45898148": {
 "a": "9644968",
@@ -1430,7 +1540,9 @@
 "h_name": "Waupun",
 "hg": null,
 "id": "45899125",
-"ot": false
+"ot": false,
+"rink": "Waupun Ice Arena",
+"time": "7:00 PM"
 },
 "45899126": {
 "a": "9645006",
@@ -1443,7 +1555,9 @@
 "h_name": "West Bend",
 "hg": null,
 "id": "45899126",
-"ot": false
+"ot": false,
+"rink": "Kettle Moraine Ice Center",
+"time": "7:00 PM"
 },
 "45899128": {
 "a": "9645014",
@@ -1456,7 +1570,9 @@
 "h_name": "West Bend",
 "hg": null,
 "id": "45899128",
-"ot": false
+"ot": false,
+"rink": "Kettle Moraine Ice Center",
+"time": "7:00 PM"
 },
 "45899129": {
 "a": "9644969",
@@ -1469,7 +1585,9 @@
 "h_name": "West Bend",
 "hg": null,
 "id": "45899129",
-"ot": false
+"ot": false,
+"rink": "Kettle Moraine Ice Center",
+"time": "4:00 PM"
 },
 "45899130": {
 "a": "9644953",
@@ -1482,7 +1600,9 @@
 "h_name": "West Bend",
 "hg": null,
 "id": "45899130",
-"ot": false
+"ot": false,
+"rink": "Kettle Moraine Ice Center",
+"time": "7:00 PM"
 },
 "45899133": {
 "a": "9645009",
@@ -1495,7 +1615,9 @@
 "h_name": "Homestead",
 "hg": null,
 "id": "45899133",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "6:45 PM"
 },
 "45899134": {
 "a": "9645010",
@@ -1508,7 +1630,9 @@
 "h_name": "West Bend",
 "hg": null,
 "id": "45899134",
-"ot": false
+"ot": false,
+"rink": "Kettle Moraine Ice Center",
+"time": "4:00 PM"
 },
 "45899136": {
 "a": "9645009",
@@ -1521,7 +1645,9 @@
 "h_name": "Neenah/Hortonville/Menasha",
 "hg": null,
 "id": "45899136",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": "7:00 PM"
 },
 "45899137": {
 "a": "9645009",
@@ -1534,7 +1660,9 @@
 "h_name": "Bay Area Storm",
 "hg": null,
 "id": "45899137",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "7:00 PM"
 },
 "45899138": {
 "a": "9645009",
@@ -1547,7 +1675,9 @@
 "h_name": "Waukesha",
 "hg": null,
 "id": "45899138",
-"ot": false
+"ot": false,
+"rink": "Naga-Waukee Ice Arena",
+"time": "6:00 PM"
 },
 "45899139": {
 "a": "9644999",
@@ -1560,7 +1690,9 @@
 "h_name": "West Bend",
 "hg": null,
 "id": "45899139",
-"ot": false
+"ot": false,
+"rink": "Kettle Moraine Ice Center",
+"time": "7:00 PM"
 },
 "45902275": {
 "a": "9644956",
@@ -1768,7 +1900,9 @@
 "h_name": "Spooner",
 "hg": null,
 "id": "45904085",
-"ot": false
+"ot": false,
+"rink": "Spooner",
+"time": "7:00 PM"
 },
 "45904087": {
 "a": "9645060",
@@ -1781,7 +1915,9 @@
 "h_name": "Hayward",
 "hg": null,
 "id": "45904087",
-"ot": false
+"ot": false,
+"rink": "Hayward",
+"time": "7:00 PM"
 },
 "45904088": {
 "a": "9645023",
@@ -1794,7 +1930,9 @@
 "h_name": "Hayward",
 "hg": null,
 "id": "45904088",
-"ot": false
+"ot": false,
+"rink": "Hayward",
+"time": "11:00 AM"
 },
 "45904089": {
 "a": "9645034",
@@ -1807,7 +1945,9 @@
 "h_name": "Regis/Altoona/McDonell",
 "hg": null,
 "id": "45904089",
-"ot": false
+"ot": false,
+"rink": "Altoona",
+"time": "7:00 PM"
 },
 "45904090": {
 "a": "9645034",
@@ -1820,7 +1960,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45904090",
-"ot": false
+"ot": false,
+"rink": "Eagle River",
+"time": null
 },
 "45904091": {
 "a": "9645034",
@@ -1833,7 +1975,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45904091",
-"ot": false
+"ot": false,
+"rink": "Eagle River",
+"time": null
 },
 "45904092": {
 "a": "9645031",
@@ -1846,7 +1990,9 @@
 "h_name": "Hayward",
 "hg": null,
 "id": "45904092",
-"ot": false
+"ot": false,
+"rink": "Hayward",
+"time": "7:00 PM"
 },
 "45904094": {
 "a": "9645021",
@@ -1859,7 +2005,9 @@
 "h_name": "Hayward",
 "hg": null,
 "id": "45904094",
-"ot": false
+"ot": false,
+"rink": "Hayward",
+"time": "7:00 PM"
 },
 "45904096": {
 "a": "9645034",
@@ -1872,7 +2020,9 @@
 "h_name": "Wisconsin Rapids",
 "hg": null,
 "id": "45904096",
-"ot": false
+"ot": false,
+"rink": "Wisconsin Rapids",
+"time": "7:00 PM"
 },
 "45904098": {
 "a": "9645034",
@@ -1885,7 +2035,9 @@
 "h_name": "Ashland",
 "hg": null,
 "id": "45904098",
-"ot": false
+"ot": false,
+"rink": "Ashland",
+"time": "7:00 AM"
 },
 "45904100": {
 "a": "9645034",
@@ -1898,7 +2050,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45904100",
-"ot": false
+"ot": false,
+"rink": null,
+"time": null
 },
 "45904101": {
 "a": null,
@@ -1911,7 +2065,9 @@
 "h_name": "Hayward",
 "hg": null,
 "id": "45904101",
-"ot": false
+"ot": false,
+"rink": "TBD",
+"time": null
 },
 "45904105": {
 "a": "9645034",
@@ -2074,7 +2230,9 @@
 "h_name": "Eau Claire Memorial",
 "hg": null,
 "id": "45904225",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "2:30 PM"
 },
 "45904226": {
 "a": "9644954",
@@ -2087,7 +2245,9 @@
 "h_name": "Chippewa Falls",
 "hg": null,
 "id": "45904226",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "2:30 PM"
 },
 "45904227": {
 "a": "9644954",
@@ -2100,7 +2260,9 @@
 "h_name": "Oregon",
 "hg": null,
 "id": "45904227",
-"ot": false
+"ot": false,
+"rink": "Oregon Ice Arena",
+"time": "7:00 PM"
 },
 "45904228": {
 "a": "9644954",
@@ -2113,7 +2275,9 @@
 "h_name": "Verona",
 "hg": null,
 "id": "45904228",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:00 PM"
 },
 "45904231": {
 "a": "9644954",
@@ -2126,7 +2290,9 @@
 "h_name": "Middleton",
 "hg": null,
 "id": "45904231",
-"ot": false
+"ot": false,
+"rink": "Bob Suter's LEGACY20 Arena Middleton",
+"time": "7:45 PM"
 },
 "45904232": {
 "a": "9644961",
@@ -2139,7 +2305,9 @@
 "h_name": "Madison Edgewood",
 "hg": null,
 "id": "45904232",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:30 PM"
 },
 "45904233": {
 "a": "9644974",
@@ -2152,7 +2320,9 @@
 "h_name": "Madison Edgewood",
 "hg": null,
 "id": "45904233",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:00 PM"
 },
 "45904234": {
 "a": "9644954",
@@ -2165,7 +2335,9 @@
 "h_name": "Monona Grove",
 "hg": null,
 "id": "45904234",
-"ot": false
+"ot": false,
+"rink": "Hartmeyer Ice Arena",
+"time": "7:30 PM"
 },
 "45904235": {
 "a": "9644954",
@@ -2178,7 +2350,9 @@
 "h_name": "Milton",
 "hg": null,
 "id": "45904235",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "45904236": {
 "a": "9645053",
@@ -2191,7 +2365,9 @@
 "h_name": "Madison Edgewood",
 "hg": null,
 "id": "45904236",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "3:00 PM"
 },
 "45904237": {
 "a": "9644962",
@@ -2204,7 +2380,9 @@
 "h_name": "Madison Edgewood",
 "hg": null,
 "id": "45904237",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:30 PM"
 },
 "45904238": {
 "a": "9644954",
@@ -2217,7 +2395,9 @@
 "h_name": "Madison West",
 "hg": null,
 "id": "45904238",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:30 PM"
 },
 "45904240": {
 "a": "9644964",
@@ -2230,7 +2410,9 @@
 "h_name": "Madison Edgewood",
 "hg": null,
 "id": "45904240",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:30 PM"
 },
 "45904241": {
 "a": "9645065",
@@ -2243,7 +2425,9 @@
 "h_name": "Madison Edgewood",
 "hg": null,
 "id": "45904241",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:30 PM"
 },
 "45904991": {
 "a": "9645402",
@@ -2391,11 +2575,13 @@
 "h_name": "Cap City Cougars",
 "hg": null,
 "id": "45905027",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "6:15 PM"
 },
 "45905028": {
 "a": "9645401",
-"a_name": "Bluebirds",
+"a_name": "Janesville",
 "ag": null,
 "date": "2026-12-30",
 "final": false,
@@ -2404,7 +2590,9 @@
 "h_name": "Cap City Cougars",
 "hg": null,
 "id": "45905028",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "6:15 PM"
 },
 "45905032": {
 "a": "9645402",
@@ -2417,7 +2605,9 @@
 "h_name": "Metro Lynx",
 "hg": null,
 "id": "45905032",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:00 PM"
 },
 "45905036": {
 "a": "9645397",
@@ -2430,7 +2620,9 @@
 "h_name": "Cap City Cougars",
 "hg": null,
 "id": "45905036",
-"ot": false
+"ot": false,
+"rink": "The Ice Pond at Waunakee",
+"time": "7:15 PM"
 },
 "45905041": {
 "a": "9645402",
@@ -2440,14 +2632,16 @@
 "final": false,
 "g": "G",
 "h": "9645398",
-"h_name": "Icebergs",
+"h_name": "Stoughton",
 "hg": null,
 "id": "45905041",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "8:15 PM"
 },
 "45905044": {
 "a": "9645401",
-"a_name": "Bluebirds",
+"a_name": "Janesville",
 "ag": null,
 "date": "2027-01-21",
 "final": false,
@@ -2456,7 +2650,9 @@
 "h_name": "Cap City Cougars",
 "hg": null,
 "id": "45905044",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": "6:00 PM"
 },
 "45905047": {
 "a": "9645434",
@@ -2469,7 +2665,9 @@
 "h_name": "Cap City Cougars",
 "hg": null,
 "id": "45905047",
-"ot": false
+"ot": false,
+"rink": "The Ice Pond at Waunakee",
+"time": "1:00 PM"
 },
 "45905053": {
 "a": "9645402",
@@ -2482,7 +2680,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45905053",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "7:00 PM"
 },
 "45905055": {
 "a": "9645396",
@@ -2495,7 +2695,9 @@
 "h_name": "Cap City Cougars",
 "hg": null,
 "id": "45905055",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": "6:00 PM"
 },
 "45905057": {
 "a": "9645402",
@@ -2508,7 +2710,9 @@
 "h_name": "Fox Cities Stars",
 "hg": null,
 "id": "45905057",
-"ot": false
+"ot": false,
+"rink": "Tri-County Ice Arena",
+"time": "8:00 PM"
 },
 "45905059": {
 "a": "9645400",
@@ -2521,7 +2725,9 @@
 "h_name": "Cap City Cougars",
 "hg": null,
 "id": "45905059",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": "5:30 PM"
 },
 "45905061": {
 "a": "9645433",
@@ -2534,7 +2740,9 @@
 "h_name": "Cap City Cougars",
 "hg": null,
 "id": "45905061",
-"ot": false
+"ot": false,
+"rink": "The Ice Pond at Waunakee",
+"time": "12:15 PM"
 },
 "45905067": {
 "a": "9645402",
@@ -2547,7 +2755,9 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "45905067",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "7:00 PM"
 },
 "45905075": {
 "a": "9645402",
@@ -2560,7 +2770,9 @@
 "h_name": "Arrowhead",
 "hg": null,
 "id": "45905075",
-"ot": false
+"ot": false,
+"rink": "Howard G. Mullett Ice Center - Main Rink",
+"time": "7:00 PM"
 },
 "45905076": {
 "a": "9645405",
@@ -2738,7 +2950,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45905087",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": null
 },
 "45905088": {
 "a": "9645405",
@@ -2751,7 +2965,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45905088",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": null
 },
 "45905089": {
 "a": "9645417",
@@ -2764,7 +2980,9 @@
 "h_name": "Cap City Cougars",
 "hg": null,
 "id": "45905089",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": "6:00 PM"
 },
 "45905090": {
 "a": "9645405",
@@ -2777,7 +2995,9 @@
 "h_name": "Wis Valley Union",
 "hg": null,
 "id": "45905090",
-"ot": false
+"ot": false,
+"rink": "Ice Hawks Arena",
+"time": "7:00 PM"
 },
 "45905091": {
 "a": "9645405",
@@ -2790,7 +3010,9 @@
 "h_name": "St. Croix Valley",
 "hg": null,
 "id": "45905091",
-"ot": false
+"ot": false,
+"rink": "Wildcat Center",
+"time": "7:00 PM"
 },
 "45905093": {
 "a": "9645405",
@@ -2803,7 +3025,9 @@
 "h_name": "Western Wisconsin",
 "hg": null,
 "id": "45905093",
-"ot": false
+"ot": false,
+"rink": "Somerset Ice Arena",
+"time": "7:00 PM"
 },
 "45905094": {
 "a": "9645437",
@@ -2816,7 +3040,9 @@
 "h_name": "CFM Sabers",
 "hg": null,
 "id": "45905094",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena",
+"time": "7:00 PM"
 },
 "45905097": {
 "a": "9645405",
@@ -2829,7 +3055,9 @@
 "h_name": "Badger Lightning",
 "hg": null,
 "id": "45905097",
-"ot": false
+"ot": false,
+"rink": "Sauk Prairie Area Recreation Center",
+"time": "7:30 PM"
 },
 "45905098": {
 "a": "9645407",
@@ -2842,7 +3070,9 @@
 "h_name": "CFM Sabers",
 "hg": null,
 "id": "45905098",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena",
+"time": "7:00 PM"
 },
 "45905100": {
 "a": "9645438",
@@ -2855,7 +3085,9 @@
 "h_name": "CFM Sabers",
 "hg": null,
 "id": "45905100",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena",
+"time": "5:00 PM"
 },
 "45905101": {
 "a": "9645405",
@@ -2868,7 +3100,9 @@
 "h_name": "ECA Stars",
 "hg": null,
 "id": "45905101",
-"ot": false
+"ot": false,
+"rink": "Hobbs Ice Arena",
+"time": "5:00 PM"
 },
 "45905102": {
 "a": "9645412",
@@ -2881,11 +3115,13 @@
 "h_name": "CFM Sabers",
 "hg": null,
 "id": "45905102",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "7:00 PM"
 },
 "45905103": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2027-02-06",
 "final": false,
@@ -2894,7 +3130,9 @@
 "h_name": "CFM Sabers",
 "hg": null,
 "id": "45905103",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena",
+"time": "12:00 PM"
 },
 "45905104": {
 "a": "9645433",
@@ -2907,7 +3145,9 @@
 "h_name": "CFM Sabers",
 "hg": null,
 "id": "45905104",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena",
+"time": "7:00 PM"
 },
 "45905224": {
 "a": "9644978",
@@ -2935,7 +3175,9 @@
 "h_name": "Reedsburg/Wis. Dells",
 "hg": null,
 "id": "45905227",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": null
 },
 "45905230": {
 "a": null,
@@ -2948,7 +3190,9 @@
 "h_name": "Reedsburg/Wis. Dells",
 "hg": null,
 "id": "45905230",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": null
 },
 "45905232": {
 "a": "9644960",
@@ -2961,7 +3205,9 @@
 "h_name": "Milton",
 "hg": null,
 "id": "45905232",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center - 2510 Milton Ave.",
+"time": "7:00 PM"
 },
 "45905233": {
 "a": "9644964",
@@ -2974,7 +3220,9 @@
 "h_name": "Reedsburg/Wis. Dells",
 "hg": null,
 "id": "45905233",
-"ot": false
+"ot": false,
+"rink": "RACA (Reedsburg Area Community Arena) - Reedsburg Area Community Center",
+"time": "7:00 PM"
 },
 "45905235": {
 "a": "9644958",
@@ -2987,7 +3235,9 @@
 "h_name": "Reedsburg/Wis. Dells",
 "hg": null,
 "id": "45905235",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena - Main Rink",
+"time": "7:00 PM"
 },
 "45905236": {
 "a": "9644960",
@@ -3000,7 +3250,9 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "45905236",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "6:00 PM"
 },
 "45905238": {
 "a": "9644952",
@@ -3013,7 +3265,9 @@
 "h_name": "Reedsburg/Wis. Dells",
 "hg": null,
 "id": "45905238",
-"ot": false
+"ot": false,
+"rink": "RACA (Reedsburg Area Community Arena) - Reedsburg Area Community Center",
+"time": "7:00 PM"
 },
 "45905243": {
 "a": "9644960",
@@ -3026,7 +3280,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45905243",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "7:00 PM"
 },
 "45905253": {
 "a": "9644960",
@@ -3039,7 +3295,9 @@
 "h_name": "Amery",
 "hg": null,
 "id": "45905253",
-"ot": false
+"ot": false,
+"rink": "Amery Youth Hockey Association - Amery Ice Arena",
+"time": "3:00 PM"
 },
 "45905255": {
 "a": "9644960",
@@ -3052,7 +3310,9 @@
 "h_name": "Onalaska/La Crosse",
 "hg": null,
 "id": "45905255",
-"ot": false
+"ot": false,
+"rink": "Onalaska Omni Center - Rink 1",
+"time": "7:00 PM"
 },
 "45905258": {
 "a": "9644962",
@@ -3065,7 +3325,9 @@
 "h_name": "Reedsburg/Wis. Dells",
 "hg": null,
 "id": "45905258",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": "7:00 PM"
 },
 "45905299": {
 "a": "9644959",
@@ -3108,7 +3370,9 @@
 "h_name": "Reedsburg/Wis. Dells",
 "hg": null,
 "id": "45905307",
-"ot": false
+"ot": false,
+"rink": "Hartmeyer Ice Arena - Rink",
+"time": "7:00 PM"
 },
 "45905308": {
 "a": "9645002",
@@ -3256,7 +3520,9 @@
 "h_name": "Homestead",
 "hg": null,
 "id": "45906298",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "6:45 PM"
 },
 "45906422": {
 "a": "9645002",
@@ -3269,7 +3535,9 @@
 "h_name": "Marquette",
 "hg": null,
 "id": "45906422",
-"ot": false
+"ot": false,
+"rink": "Eble Park Ice Arena",
+"time": "6:00 PM"
 },
 "45906487": {
 "a": "9645002",
@@ -3282,7 +3550,9 @@
 "h_name": "Whitefish Bay",
 "hg": null,
 "id": "45906487",
-"ot": false
+"ot": false,
+"rink": "MSOE Kern Center",
+"time": "8:00 PM"
 },
 "45906490": {
 "a": "9645008",
@@ -3295,7 +3565,9 @@
 "h_name": "Homestead",
 "hg": null,
 "id": "45906490",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "6:45 PM"
 },
 "45906492": {
 "a": "9645002",
@@ -3308,7 +3580,9 @@
 "h_name": "Stoughton",
 "hg": null,
 "id": "45906492",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "7:15 PM"
 },
 "45906536": {
 "a": "9645002",
@@ -3321,7 +3595,9 @@
 "h_name": "South Central",
 "hg": null,
 "id": "45906536",
-"ot": false
+"ot": false,
+"rink": "LEGACY20 Arena at DeForest Yards",
+"time": "7:00 PM"
 },
 "45906540": {
 "a": null,
@@ -3334,7 +3610,9 @@
 "h_name": "Homestead",
 "hg": null,
 "id": "45906540",
-"ot": false
+"ot": false,
+"rink": null,
+"time": null
 },
 "45906542": {
 "a": null,
@@ -3347,7 +3625,9 @@
 "h_name": "Homestead",
 "hg": null,
 "id": "45906542",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": null
 },
 "45906551": {
 "a": "9645017",
@@ -3360,7 +3640,9 @@
 "h_name": "Homestead",
 "hg": null,
 "id": "45906551",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "6:45 PM"
 },
 "45906552": {
 "a": "9644968",
@@ -3373,7 +3655,9 @@
 "h_name": "Homestead",
 "hg": null,
 "id": "45906552",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "4:30 PM"
 },
 "45906554": {
 "a": "9645002",
@@ -3386,7 +3670,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45906554",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": null
 },
 "45906957": {
 "a": "9645431",
@@ -3495,7 +3781,7 @@
 },
 "45907053": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2026-12-29",
 "final": false,
@@ -3504,7 +3790,9 @@
 "h_name": "St. Croix Valley",
 "hg": null,
 "id": "45907053",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "2:30 PM"
 },
 "45907057": {
 "a": "9645408",
@@ -3517,7 +3805,9 @@
 "h_name": "Lakeshore Lightning",
 "hg": null,
 "id": "45907057",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "4:30 PM"
 },
 "45907060": {
 "a": "9645408",
@@ -3530,7 +3820,9 @@
 "h_name": "ECA Stars",
 "hg": null,
 "id": "45907060",
-"ot": false
+"ot": false,
+"rink": "Hobbs Ice Arena",
+"time": "5:00 PM"
 },
 "45907062": {
 "a": "9645437",
@@ -3543,7 +3835,9 @@
 "h_name": "St. Croix Valley",
 "hg": null,
 "id": "45907062",
-"ot": false
+"ot": false,
+"rink": "Wildcat Center",
+"time": "7:00 PM"
 },
 "45907063": {
 "a": "x9534942",
@@ -3556,11 +3850,13 @@
 "h_name": "St. Croix Valley",
 "hg": null,
 "id": "45907063",
-"ot": false
+"ot": false,
+"rink": "Wildcat Center",
+"time": "7:00 PM"
 },
 "45907065": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2027-01-23",
 "final": false,
@@ -3569,7 +3865,9 @@
 "h_name": "St. Croix Valley",
 "hg": null,
 "id": "45907065",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "1:00 PM"
 },
 "45907068": {
 "a": "9645409",
@@ -3582,7 +3880,9 @@
 "h_name": "St. Croix Valley",
 "hg": null,
 "id": "45907068",
-"ot": false
+"ot": false,
+"rink": "Wildcat Center",
+"time": "7:00 PM"
 },
 "45907070": {
 "a": "9645408",
@@ -3595,7 +3895,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "45907070",
-"ot": false
+"ot": false,
+"rink": "Milt Lunda Memorial Arena",
+"time": "7:00 PM"
 },
 "45907073": {
 "a": "9645408",
@@ -3608,7 +3910,9 @@
 "h_name": "Superior Spartans",
 "hg": null,
 "id": "45907073",
-"ot": false
+"ot": false,
+"rink": "Superior Ice Arena",
+"time": "2:00 PM"
 },
 "45907075": {
 "a": "9645408",
@@ -3621,7 +3925,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "45907075",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "7:00 PM"
 },
 "45907076": {
 "a": "9645406",
@@ -3634,7 +3940,9 @@
 "h_name": "St. Croix Valley",
 "hg": null,
 "id": "45907076",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "7:00 PM"
 },
 "45907078": {
 "a": "9645419",
@@ -3647,7 +3955,9 @@
 "h_name": "St. Croix Valley",
 "hg": null,
 "id": "45907078",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "2:00 PM"
 },
 "45910085": {
 "a": "9645063",
@@ -3810,7 +4120,9 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "45910097",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "3:00 PM"
 },
 "45910098": {
 "a": "9644953",
@@ -3823,7 +4135,9 @@
 "h_name": "Monroe",
 "hg": null,
 "id": "45910098",
-"ot": false
+"ot": false,
+"rink": "Stateline Ice & Community Expo",
+"time": "7:00 PM"
 },
 "45910099": {
 "a": "9644953",
@@ -3836,7 +4150,9 @@
 "h_name": "Stoughton",
 "hg": null,
 "id": "45910099",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "1:30 PM"
 },
 "45910102": {
 "a": "9644953",
@@ -3849,7 +4165,9 @@
 "h_name": "Stoughton",
 "hg": null,
 "id": "45910102",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "5:00 PM"
 },
 "45910103": {
 "a": "9645010",
@@ -3862,7 +4180,9 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "45910103",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "6:00 PM"
 },
 "45910104": {
 "a": "9644968",
@@ -3875,7 +4195,9 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "45910104",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "5:00 PM"
 },
 "45910105": {
 "a": "9644975",
@@ -3888,7 +4210,9 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "45910105",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "6:00 PM"
 },
 "45910106": {
 "a": "9644961",
@@ -3901,7 +4225,9 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "45910106",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "6:00 PM"
 },
 "45910107": {
 "a": "9644953",
@@ -3914,7 +4240,9 @@
 "h_name": "Sheboygan",
 "hg": null,
 "id": "45910107",
-"ot": false
+"ot": false,
+"rink": "Sheboygan Lakers Ice Center",
+"time": "7:00 PM"
 },
 "45910108": {
 "a": "9644953",
@@ -3927,7 +4255,9 @@
 "h_name": "Milton",
 "hg": null,
 "id": "45910108",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "45910109": {
 "a": "9644959",
@@ -3940,7 +4270,9 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "45910109",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "6:00 PM"
 },
 "45912632": {
 "a": "9644969",
@@ -4133,7 +4465,9 @@
 "h_name": "Antigo",
 "hg": null,
 "id": "45913222",
-"ot": false
+"ot": false,
+"rink": "Langlade County Fairgrounds",
+"time": "7:00 PM"
 },
 "45913223": {
 "a": "9645021",
@@ -4146,7 +4480,9 @@
 "h_name": "Waupaca",
 "hg": null,
 "id": "45913223",
-"ot": false
+"ot": false,
+"rink": "Waupaca Expo Center",
+"time": "7:00 PM"
 },
 "45913224": {
 "a": "9644968",
@@ -4159,7 +4495,9 @@
 "h_name": "Antigo",
 "hg": null,
 "id": "45913224",
-"ot": false
+"ot": false,
+"rink": "Langlade County Fairgrounds",
+"time": "5:00 PM"
 },
 "45913226": {
 "a": "9645021",
@@ -4172,7 +4510,9 @@
 "h_name": "Marshfield",
 "hg": null,
 "id": "45913226",
-"ot": false
+"ot": false,
+"rink": "Marshfield Area Ice Arena",
+"time": "7:00 PM"
 },
 "45913227": {
 "a": "9645026",
@@ -4185,7 +4525,9 @@
 "h_name": "Antigo",
 "hg": null,
 "id": "45913227",
-"ot": false
+"ot": false,
+"rink": "Langlade County Fairgrounds",
+"time": "7:00 PM"
 },
 "45913228": {
 "a": "9645021",
@@ -4198,7 +4540,9 @@
 "h_name": "Waupun",
 "hg": null,
 "id": "45913228",
-"ot": false
+"ot": false,
+"rink": "Waupun Ice Arena",
+"time": "7:00 PM"
 },
 "45913229": {
 "a": null,
@@ -4211,7 +4555,9 @@
 "h_name": "Antigo",
 "hg": null,
 "id": "45913229",
-"ot": false
+"ot": false,
+"rink": "GNC Tournament",
+"time": "7:00 PM"
 },
 "45913230": {
 "a": "9645021",
@@ -4224,7 +4570,9 @@
 "h_name": "Oshkosh",
 "hg": null,
 "id": "45913230",
-"ot": false
+"ot": false,
+"rink": "Oshkosh Community YMCA- 20th Ave",
+"time": "7:00 PM"
 },
 "45913231": {
 "a": null,
@@ -4237,7 +4585,9 @@
 "h_name": "Antigo",
 "hg": null,
 "id": "45913231",
-"ot": false
+"ot": false,
+"rink": "GNC Tournament",
+"time": "7:00 PM"
 },
 "45913232": {
 "a": "9645033",
@@ -4250,7 +4600,9 @@
 "h_name": "Antigo",
 "hg": null,
 "id": "45913232",
-"ot": false
+"ot": false,
+"rink": "Langlade County Fairgrounds",
+"time": "2:00 PM"
 },
 "45913233": {
 "a": "9645050",
@@ -4263,7 +4615,9 @@
 "h_name": "Antigo",
 "hg": null,
 "id": "45913233",
-"ot": false
+"ot": false,
+"rink": "Langlade County Fairgrounds",
+"time": "7:00 PM"
 },
 "45913234": {
 "a": "9645058",
@@ -4276,7 +4630,9 @@
 "h_name": "Antigo",
 "hg": null,
 "id": "45913234",
-"ot": false
+"ot": false,
+"rink": "Langlade County Fairgrounds",
+"time": "6:00 PM"
 },
 "45915989": {
 "a": "9644960",
@@ -4289,7 +4645,9 @@
 "h_name": "Waupun",
 "hg": null,
 "id": "45915989",
-"ot": false
+"ot": false,
+"rink": "Waupun Ice Arena",
+"time": "7:00 PM"
 },
 "45916214": {
 "a": "9645063",
@@ -4332,7 +4690,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45916227",
-"ot": false
+"ot": false,
+"rink": "Crawford Center",
+"time": "3:00 PM"
 },
 "45916234": {
 "a": "9645047",
@@ -4345,7 +4705,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45916234",
-"ot": false
+"ot": false,
+"rink": "Crawford Center",
+"time": "1:00 PM"
 },
 "45916245": {
 "a": "9645063",
@@ -4373,7 +4735,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45916263",
-"ot": false
+"ot": false,
+"rink": "Crawford Center",
+"time": "7:00 PM"
 },
 "45916269": {
 "a": "9644962",
@@ -4386,7 +4750,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45916269",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center - Merrill WI",
+"time": "6:00 PM"
 },
 "45916270": {
 "a": "9645063",
@@ -4399,7 +4765,9 @@
 "h_name": "Wisconsin Rapids",
 "hg": null,
 "id": "45916270",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center",
+"time": "12:00 PM"
 },
 "45916275": {
 "a": "9645024",
@@ -4412,7 +4780,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45916275",
-"ot": false
+"ot": false,
+"rink": "Crawford Center",
+"time": "7:00 PM"
 },
 "45916331": {
 "a": "9644987",
@@ -4440,7 +4810,9 @@
 "h_name": "Chippewa Falls",
 "hg": null,
 "id": "45916337",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena",
+"time": "7:00 PM"
 },
 "45916341": {
 "a": "9644994",
@@ -4468,7 +4840,9 @@
 "h_name": "Menomonie",
 "hg": null,
 "id": "45916347",
-"ot": false
+"ot": false,
+"rink": "Fanetti Ice Arena",
+"time": "7:00 PM"
 },
 "45916351": {
 "a": "9644995",
@@ -4481,7 +4855,9 @@
 "h_name": "New Richmond",
 "hg": null,
 "id": "45916351",
-"ot": false
+"ot": false,
+"rink": "New Richmond Sports Center",
+"time": "7:00 PM"
 },
 "45916358": {
 "a": "9644994",
@@ -4524,7 +4900,9 @@
 "h_name": "New Richmond",
 "hg": null,
 "id": "45916366",
-"ot": false
+"ot": false,
+"rink": "New Richmond Sports Center",
+"time": "7:00 PM"
 },
 "45916372": {
 "a": "9644990",
@@ -4537,7 +4915,9 @@
 "h_name": "New Richmond",
 "hg": null,
 "id": "45916372",
-"ot": false
+"ot": false,
+"rink": "New Richmond Sports Center",
+"time": "7:00 PM"
 },
 "45916376": {
 "a": "9644991",
@@ -4550,7 +4930,9 @@
 "h_name": "New Richmond",
 "hg": null,
 "id": "45916376",
-"ot": false
+"ot": false,
+"rink": "New Richmond Youth Hockey Association - Main",
+"time": "7:00 PM"
 },
 "45916381": {
 "a": "9644994",
@@ -4563,7 +4945,9 @@
 "h_name": "River Falls",
 "hg": null,
 "id": "45916381",
-"ot": false
+"ot": false,
+"rink": "Wildcat Center",
+"time": "7:00 PM"
 },
 "45916385": {
 "a": "9644993",
@@ -4576,7 +4960,9 @@
 "h_name": "New Richmond",
 "hg": null,
 "id": "45916385",
-"ot": false
+"ot": false,
+"rink": "New Richmond Sports Center",
+"time": "7:00 PM"
 },
 "45916457": {
 "a": "x9533709",
@@ -4604,7 +4990,9 @@
 "h_name": "Sheboygan",
 "hg": null,
 "id": "45916465",
-"ot": false
+"ot": false,
+"rink": "Sheboygan Ice Center",
+"time": "7:00 PM"
 },
 "45916467": {
 "a": "9645063",
@@ -4617,7 +5005,9 @@
 "h_name": "Appleton United",
 "hg": null,
 "id": "45916467",
-"ot": false
+"ot": false,
+"rink": "Appleton Family Ice Center",
+"time": "7:30 PM"
 },
 "45916471": {
 "a": "9644976",
@@ -4630,7 +5020,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45916471",
-"ot": false
+"ot": false,
+"rink": "Crawford Center",
+"time": "7:00 PM"
 },
 "45916476": {
 "a": "9645058",
@@ -4643,7 +5035,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45916476",
-"ot": false
+"ot": false,
+"rink": "Crawford Center",
+"time": "7:00 PM"
 },
 "45916484": {
 "a": "9645017",
@@ -4656,7 +5050,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45916484",
-"ot": false
+"ot": false,
+"rink": "Crawford Center",
+"time": "7:00 PM"
 },
 "45916496": {
 "a": "9645027",
@@ -4669,7 +5065,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45916496",
-"ot": false
+"ot": false,
+"rink": "Crawford Center",
+"time": "7:00 PM"
 },
 "45916502": {
 "a": "9645063",
@@ -4682,7 +5080,9 @@
 "h_name": "Mosinee",
 "hg": null,
 "id": "45916502",
-"ot": false
+"ot": false,
+"rink": "Mosinee Recreation Center",
+"time": "7:00 PM"
 },
 "45916656": {
 "a": "9645409",
@@ -4695,7 +5095,9 @@
 "h_name": "Blake",
 "hg": null,
 "id": "45916656",
-"ot": false
+"ot": false,
+"rink": "Blake Arena",
+"time": "7:15 PM"
 },
 "45918519": {
 "a": "9645033",
@@ -4783,7 +5185,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45918532",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": null
 },
 "45918537": {
 "a": null,
@@ -4796,7 +5200,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45918537",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": null
 },
 "45918542": {
 "a": "9645033",
@@ -4809,7 +5215,9 @@
 "h_name": "River Falls",
 "hg": null,
 "id": "45918542",
-"ot": false
+"ot": false,
+"rink": "River Valley Hockey Association",
+"time": "5:00 PM"
 },
 "45918543": {
 "a": "9645025",
@@ -4822,7 +5230,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45918543",
-"ot": false
+"ot": false,
+"rink": "Hunt Arena",
+"time": "4:00 PM"
 },
 "45918547": {
 "a": "9645036",
@@ -4835,7 +5245,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45918547",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "7:00 PM"
 },
 "45918550": {
 "a": "x9533637",
@@ -4848,7 +5260,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45918550",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "7:00 PM"
 },
 "45918555": {
 "a": "x9533624",
@@ -4861,7 +5275,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45918555",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "3:00 PM"
 },
 "45918557": {
 "a": "9645033",
@@ -4874,7 +5290,9 @@
 "h_name": "Amery",
 "hg": null,
 "id": "45918557",
-"ot": false
+"ot": false,
+"rink": "Amery Youth Hockey Association",
+"time": "7:00 PM"
 },
 "45918562": {
 "a": "9644993",
@@ -4887,7 +5305,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45918562",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "7:00 PM"
 },
 "45918564": {
 "a": "9645051",
@@ -4900,7 +5320,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45918564",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "7:00 PM"
 },
 "45918566": {
 "a": "9645033",
@@ -4913,7 +5335,9 @@
 "h_name": "Northwest Icemen",
 "hg": null,
 "id": "45918566",
-"ot": false
+"ot": false,
+"rink": "J&A Northwest Ice Arena",
+"time": "7:00 PM"
 },
 "45918571": {
 "a": null,
@@ -4926,7 +5350,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45918571",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "7:00 PM"
 },
 "45918573": {
 "a": null,
@@ -4939,7 +5365,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45918573",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": null
 },
 "45922856": {
 "a": "9645024",
@@ -5072,7 +5500,9 @@
 "h_name": "Baraboo/Portage",
 "hg": null,
 "id": "45923131",
-"ot": false
+"ot": false,
+"rink": "Pierce Park",
+"time": "7:00 PM"
 },
 "45923132": {
 "a": "9644975",
@@ -5085,7 +5515,9 @@
 "h_name": "Baraboo/Portage",
 "hg": null,
 "id": "45923132",
-"ot": false
+"ot": false,
+"rink": "Pierce Park",
+"time": "7:00 PM"
 },
 "45923136": {
 "a": "9644952",
@@ -5098,7 +5530,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "45923136",
-"ot": false
+"ot": false,
+"rink": "Milt Lunda Memorial Arena",
+"time": "7:00 PM"
 },
 "45923137": {
 "a": "9644976",
@@ -5111,7 +5545,9 @@
 "h_name": "Baraboo/Portage",
 "hg": null,
 "id": "45923137",
-"ot": false
+"ot": false,
+"rink": "Pierce Park",
+"time": "7:00 PM"
 },
 "45923139": {
 "a": "9644956",
@@ -5124,7 +5560,9 @@
 "h_name": "Baraboo/Portage",
 "hg": null,
 "id": "45923139",
-"ot": false
+"ot": false,
+"rink": "Pierce Park",
+"time": "7:00 PM"
 },
 "45923140": {
 "a": "9644963",
@@ -5137,7 +5575,9 @@
 "h_name": "Baraboo/Portage",
 "hg": null,
 "id": "45923140",
-"ot": false
+"ot": false,
+"rink": "Pierce Park",
+"time": "7:00 PM"
 },
 "45923142": {
 "a": "9644979",
@@ -5150,7 +5590,9 @@
 "h_name": "Baraboo/Portage",
 "hg": null,
 "id": "45923142",
-"ot": false
+"ot": false,
+"rink": "Pierce Park",
+"time": "6:00 PM"
 },
 "45923143": {
 "a": "9644952",
@@ -5163,7 +5605,9 @@
 "h_name": "Marshfield",
 "hg": null,
 "id": "45923143",
-"ot": false
+"ot": false,
+"rink": "Marshfield Area Ice Arena - Rink",
+"time": "7:00 PM"
 },
 "45923144": {
 "a": "9644952",
@@ -5176,7 +5620,9 @@
 "h_name": "Oregon",
 "hg": null,
 "id": "45923144",
-"ot": false
+"ot": false,
+"rink": "Oregon Ice Arena",
+"time": "7:00 PM"
 },
 "45923153": {
 "a": "9644952",
@@ -5189,7 +5635,9 @@
 "h_name": "Sauk Prairie",
 "hg": null,
 "id": "45923153",
-"ot": false
+"ot": false,
+"rink": "Sauk Prairie Area Recreation Center",
+"time": "7:30 PM"
 },
 "45923815": {
 "a": "9645032",
@@ -5367,7 +5815,9 @@
 "h_name": "Whitefish Bay",
 "hg": null,
 "id": "45924797",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "1:30 PM"
 },
 "45924798": {
 "a": "9645024",
@@ -5410,7 +5860,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45924804",
-"ot": false
+"ot": false,
+"rink": "Rhinelander Ice Arena",
+"time": "1:00 PM"
 },
 "45924805": {
 "a": "9645032",
@@ -5423,7 +5875,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45924805",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "1:30 PM"
 },
 "45924809": {
 "a": "9645024",
@@ -5436,7 +5890,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45924809",
-"ot": false
+"ot": false,
+"rink": "Rhinelander Ice Arena",
+"time": "11:30 AM"
 },
 "45924815": {
 "a": "9645023",
@@ -5449,7 +5905,9 @@
 "h_name": "Medford",
 "hg": null,
 "id": "45924815",
-"ot": false
+"ot": false,
+"rink": "Simek Recreation Center",
+"time": "7:00 PM"
 },
 "45924816": {
 "a": "9645032",
@@ -5462,7 +5920,9 @@
 "h_name": "Amery",
 "hg": null,
 "id": "45924816",
-"ot": false
+"ot": false,
+"rink": "Amery Youth Hockey Association",
+"time": "7:00 PM"
 },
 "45924818": {
 "a": "9645024",
@@ -5475,7 +5935,9 @@
 "h_name": "Rhinelander",
 "hg": null,
 "id": "45924818",
-"ot": false
+"ot": false,
+"rink": "Rhinelander Ice Arena",
+"time": "7:00 PM"
 },
 "45924821": {
 "a": "9645032",
@@ -5488,7 +5950,9 @@
 "h_name": "SPA",
 "hg": null,
 "id": "45924821",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "45924824": {
 "a": "9645024",
@@ -5501,7 +5965,9 @@
 "h_name": "Chequamegon/Phillips/Butternut",
 "hg": null,
 "id": "45924824",
-"ot": false
+"ot": false,
+"rink": "Park Falls Recreation Arena",
+"time": "6:00 PM"
 },
 "45924827": {
 "a": "9645032",
@@ -5514,7 +5980,9 @@
 "h_name": "Becker/Big Lake",
 "hg": null,
 "id": "45924827",
-"ot": false
+"ot": false,
+"rink": "Princeton First Bank & Trust Ice Arena",
+"time": "2:00 PM"
 },
 "45924831": {
 "a": "9645024",
@@ -5527,7 +5995,9 @@
 "h_name": "Rice Lake",
 "hg": null,
 "id": "45924831",
-"ot": false
+"ot": false,
+"rink": "Rice Lake Hockey Arena",
+"time": "5:00 PM"
 },
 "45924835": {
 "a": "9645056",
@@ -5540,7 +6010,9 @@
 "h_name": "Medford",
 "hg": null,
 "id": "45924835",
-"ot": false
+"ot": false,
+"rink": "Simek Recreation Center",
+"time": "7:00 PM"
 },
 "45924837": {
 "a": "9645038",
@@ -5553,7 +6025,9 @@
 "h_name": "Ashland",
 "hg": null,
 "id": "45924837",
-"ot": false
+"ot": false,
+"rink": "Bay Area Civic Center",
+"time": "7:00 PM"
 },
 "45924839": {
 "a": "9645060",
@@ -5566,7 +6040,9 @@
 "h_name": "Medford",
 "hg": null,
 "id": "45924839",
-"ot": false
+"ot": false,
+"rink": "Simek Recreation Center",
+"time": "7:00 PM"
 },
 "45924842": {
 "a": "9645032",
@@ -5579,7 +6055,9 @@
 "h_name": "Lakeland",
 "hg": null,
 "id": "45924842",
-"ot": false
+"ot": false,
+"rink": "Hayward Sport Center",
+"time": "4:30 PM"
 },
 "45924844": {
 "a": "9645044",
@@ -5592,7 +6070,9 @@
 "h_name": "Medford",
 "hg": null,
 "id": "45924844",
-"ot": false
+"ot": false,
+"rink": "Simek Recreation Center",
+"time": "7:00 PM"
 },
 "45924845": {
 "a": "9645058",
@@ -5605,7 +6085,9 @@
 "h_name": "Medford",
 "hg": null,
 "id": "45924845",
-"ot": false
+"ot": false,
+"rink": "Simek Recreation Center",
+"time": "7:00 PM"
 },
 "45924847": {
 "a": "9645032",
@@ -5618,7 +6100,9 @@
 "h_name": "WSFLG",
 "hg": null,
 "id": "45924847",
-"ot": false
+"ot": false,
+"rink": "Hayward Sport Center",
+"time": "10:00 AM"
 },
 "45924851": {
 "a": "9644995",
@@ -5631,7 +6115,9 @@
 "h_name": "Ashland",
 "hg": null,
 "id": "45924851",
-"ot": false
+"ot": false,
+"rink": "Bay Area Civic Center",
+"time": "6:00 PM"
 },
 "45924856": {
 "a": "9645024",
@@ -5644,7 +6130,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45924856",
-"ot": false
+"ot": false,
+"rink": "GNC Tournament",
+"time": "7:00 PM"
 },
 "45924857": {
 "a": "9645024",
@@ -5657,7 +6145,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45924857",
-"ot": false
+"ot": false,
+"rink": "GNC Tournament",
+"time": "7:00 PM"
 },
 "45924859": {
 "a": "9645032",
@@ -5670,7 +6160,9 @@
 "h_name": "Baldwin-Woodville",
 "hg": null,
 "id": "45924859",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "7:00 PM"
 },
 "45924860": {
 "a": "9645024",
@@ -5683,7 +6175,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45924860",
-"ot": false
+"ot": false,
+"rink": "GNC Tournament",
+"time": "7:00 PM"
 },
 "45924863": {
 "a": "9645027",
@@ -5696,7 +6190,9 @@
 "h_name": "Ashland",
 "hg": null,
 "id": "45924863",
-"ot": false
+"ot": false,
+"rink": "Bay Area Civic Center",
+"time": "6:00 PM"
 },
 "45924876": {
 "a": null,
@@ -5709,7 +6205,9 @@
 "h_name": "Ashland",
 "hg": null,
 "id": "45924876",
-"ot": false
+"ot": false,
+"rink": null,
+"time": null
 },
 "45924881": {
 "a": null,
@@ -5722,7 +6220,9 @@
 "h_name": "Ashland",
 "hg": null,
 "id": "45924881",
-"ot": false
+"ot": false,
+"rink": null,
+"time": null
 },
 "45925069": {
 "a": "9644991",
@@ -5825,7 +6325,9 @@
 "h_name": "Mosinee",
 "hg": null,
 "id": "45925095",
-"ot": false
+"ot": false,
+"rink": "Mosinee City Recreation Center - Main Rink",
+"time": "3:00 PM"
 },
 "45925099": {
 "a": "9644991",
@@ -5838,7 +6340,9 @@
 "h_name": "Menomonie",
 "hg": null,
 "id": "45925099",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "7:00 PM"
 },
 "45925101": {
 "a": "9644987",
@@ -5851,7 +6355,9 @@
 "h_name": "Eau Claire North",
 "hg": null,
 "id": "45925101",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center - Hobbs Ice Arena",
+"time": "7:00 PM"
 },
 "45925105": {
 "a": "9644991",
@@ -5864,7 +6370,9 @@
 "h_name": "Tomah/Sparta",
 "hg": null,
 "id": "45925105",
-"ot": false
+"ot": false,
+"rink": "Tomah Ice Center",
+"time": "3:00 PM"
 },
 "45925106": {
 "a": "9644991",
@@ -5877,7 +6385,9 @@
 "h_name": "Eau Claire Memorial",
 "hg": null,
 "id": "45925106",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center - Hobbs Ice Arena",
+"time": "7:00 PM"
 },
 "45925110": {
 "a": "9644996",
@@ -5890,7 +6400,9 @@
 "h_name": "Eau Claire North",
 "hg": null,
 "id": "45925110",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center - Hobbs Ice Arena",
+"time": "7:00 PM"
 },
 "45925113": {
 "a": "9644991",
@@ -5903,7 +6415,9 @@
 "h_name": "Wausau West",
 "hg": null,
 "id": "45925113",
-"ot": false
+"ot": false,
+"rink": "Marathon County Park - MP1",
+"time": "7:00 PM"
 },
 "45925117": {
 "a": "9644995",
@@ -5916,7 +6430,9 @@
 "h_name": "Eau Claire North",
 "hg": null,
 "id": "45925117",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center - Hobbs Ice Arena",
+"time": "7:00 PM"
 },
 "45925119": {
 "a": "9645050",
@@ -5929,7 +6445,9 @@
 "h_name": "Eau Claire North",
 "hg": null,
 "id": "45925119",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center - Hobbs Ice Arena",
+"time": "7:00 PM"
 },
 "45925121": {
 "a": "9644993",
@@ -5942,7 +6460,9 @@
 "h_name": "Eau Claire North",
 "hg": null,
 "id": "45925121",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center - Hobbs Ice Arena",
+"time": "7:00 PM"
 },
 "45925123": {
 "a": "9644991",
@@ -5955,7 +6475,9 @@
 "h_name": "Chippewa Falls",
 "hg": null,
 "id": "45925123",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena - South Rink",
+"time": "7:00 PM"
 },
 "45925126": {
 "a": "9644990",
@@ -5968,7 +6490,9 @@
 "h_name": "Eau Claire North",
 "hg": null,
 "id": "45925126",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center - Hobbs Ice Arena",
+"time": "7:00 PM"
 },
 "45928768": {
 "a": "9645036",
@@ -6071,7 +6595,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45928880",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "3:00 PM"
 },
 "45928883": {
 "a": "9645044",
@@ -6084,7 +6610,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45928883",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "1:00 PM"
 },
 "45928887": {
 "a": "9644976",
@@ -6097,7 +6625,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "45928887",
-"ot": false
+"ot": false,
+"rink": "Milt Lunda Memorial Arena",
+"time": "4:00 PM"
 },
 "45928898": {
 "a": "9645044",
@@ -6110,7 +6640,9 @@
 "h_name": "Northwest Icemen",
 "hg": null,
 "id": "45928898",
-"ot": false
+"ot": false,
+"rink": "J&A Northwest Ice Arena",
+"time": "6:00 PM"
 },
 "45928901": {
 "a": "9645044",
@@ -6123,7 +6655,9 @@
 "h_name": "Winona",
 "hg": null,
 "id": "45928901",
-"ot": false
+"ot": false,
+"rink": "Bud King Ice Arena",
+"time": "7:15 PM"
 },
 "45928907": {
 "a": "9645044",
@@ -6136,7 +6670,9 @@
 "h_name": "Tomah/Sparta",
 "hg": null,
 "id": "45928907",
-"ot": false
+"ot": false,
+"rink": "Tomah Ice Center",
+"time": "7:00 PM"
 },
 "45928909": {
 "a": "9645044",
@@ -6149,7 +6685,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45928909",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "7:00 PM"
 },
 "45928914": {
 "a": "9645044",
@@ -6162,7 +6700,9 @@
 "h_name": "West Salem",
 "hg": null,
 "id": "45928914",
-"ot": false
+"ot": false,
+"rink": "Panther Den Ice Arena / Gymnastics",
+"time": "7:00 PM"
 },
 "45928916": {
 "a": "x9533629",
@@ -6175,7 +6715,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "45928916",
-"ot": false
+"ot": false,
+"rink": "Milt Lunda Memorial Arena",
+"time": "7:00 PM"
 },
 "45928919": {
 "a": "9645046",
@@ -6188,7 +6730,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "45928919",
-"ot": false
+"ot": false,
+"rink": "Milt Lunda Memorial Arena",
+"time": "7:00 PM"
 },
 "45933836": {
 "a": "9644958",
@@ -6291,7 +6835,9 @@
 "h_name": "McFarland",
 "hg": null,
 "id": "45933850",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "7:00 PM"
 },
 "45933851": {
 "a": "9644958",
@@ -6304,7 +6850,9 @@
 "h_name": "Monona Grove",
 "hg": null,
 "id": "45933851",
-"ot": false
+"ot": false,
+"rink": "Hartmeyer Ice Arena",
+"time": "7:30 PM"
 },
 "45933854": {
 "a": "9644981",
@@ -6317,7 +6865,9 @@
 "h_name": "McFarland",
 "hg": null,
 "id": "45933854",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "7:00 PM"
 },
 "45933856": {
 "a": "9644958",
@@ -6330,7 +6880,9 @@
 "h_name": "Monroe",
 "hg": null,
 "id": "45933856",
-"ot": false
+"ot": false,
+"rink": "Stateline Ice & Community Expo",
+"time": "7:00 PM"
 },
 "45933858": {
 "a": "9644969",
@@ -6343,7 +6895,9 @@
 "h_name": "McFarland",
 "hg": null,
 "id": "45933858",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "7:00 PM"
 },
 "45933860": {
 "a": "9644959",
@@ -6356,7 +6910,9 @@
 "h_name": "McFarland",
 "hg": null,
 "id": "45933860",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "45933863": {
 "a": "9644958",
@@ -6369,7 +6925,9 @@
 "h_name": "Stoughton",
 "hg": null,
 "id": "45933863",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "7:15 PM"
 },
 "45933864": {
 "a": "9644958",
@@ -6382,7 +6940,9 @@
 "h_name": "Waupun",
 "hg": null,
 "id": "45933864",
-"ot": false
+"ot": false,
+"rink": "Waupun Ice Arena",
+"time": "7:00 PM"
 },
 "45933867": {
 "a": "9644958",
@@ -6395,7 +6955,9 @@
 "h_name": "Kenosha",
 "hg": null,
 "id": "45933867",
-"ot": false
+"ot": false,
+"rink": "Kenosha Ice Arena",
+"time": "3:00 PM"
 },
 "45933914": {
 "a": null,
@@ -6423,7 +6985,9 @@
 "h_name": "McFarland",
 "hg": null,
 "id": "45933915",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "7:00 PM"
 },
 "45933916": {
 "a": null,
@@ -6436,7 +7000,9 @@
 "h_name": "McFarland",
 "hg": null,
 "id": "45933916",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "7:00 PM"
 },
 "45933923": {
 "a": "9644958",
@@ -6449,7 +7015,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45933923",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": "3:15 PM"
 },
 "45933924": {
 "a": null,
@@ -6462,7 +7030,9 @@
 "h_name": "McFarland",
 "hg": null,
 "id": "45933924",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena - Cardinal Rink",
+"time": "9:30 AM"
 },
 "45938289": {
 "a": "9644968",
@@ -6625,7 +7195,9 @@
 "h_name": "South Central",
 "hg": null,
 "id": "45938320",
-"ot": false
+"ot": false,
+"rink": "LEGACY20 Arena at DeForest Yards",
+"time": "5:30 PM"
 },
 "45938327": {
 "a": "9645017",
@@ -6638,7 +7210,9 @@
 "h_name": "Oshkosh",
 "hg": null,
 "id": "45938327",
-"ot": false
+"ot": false,
+"rink": "20th Ave Oshkosh YMCA Childcare",
+"time": "7:00 PM"
 },
 "45938331": {
 "a": "9644971",
@@ -6651,7 +7225,9 @@
 "h_name": "Oshkosh",
 "hg": null,
 "id": "45938331",
-"ot": false
+"ot": false,
+"rink": "Oshkosh Community YMCA- 20th Ave - Rink",
+"time": "5:30 PM"
 },
 "45938333": {
 "a": "9644955",
@@ -6664,7 +7240,9 @@
 "h_name": "Oshkosh",
 "hg": null,
 "id": "45938333",
-"ot": false
+"ot": false,
+"rink": "20th Ave Oshkosh YMCA Childcare",
+"time": "4:30 PM"
 },
 "45938334": {
 "a": "9645056",
@@ -6677,7 +7255,9 @@
 "h_name": "Oshkosh",
 "hg": null,
 "id": "45938334",
-"ot": false
+"ot": false,
+"rink": "20th Ave Oshkosh YMCA Childcare",
+"time": "7:00 PM"
 },
 "45938337": {
 "a": "9644975",
@@ -6690,7 +7270,9 @@
 "h_name": "Shawano/Bonduel",
 "hg": null,
 "id": "45938337",
-"ot": false
+"ot": false,
+"rink": "Crawford Center",
+"time": "7:00 PM"
 },
 "45939591": {
 "a": "9644985",
@@ -6778,7 +7360,9 @@
 "h_name": "University School",
 "hg": null,
 "id": "45939601",
-"ot": false
+"ot": false,
+"rink": "Uihlein Ice Arena",
+"time": "7:00 PM"
 },
 "45939602": {
 "a": "9645003",
@@ -6791,7 +7375,9 @@
 "h_name": "Fond du Lac Springs",
 "hg": null,
 "id": "45939602",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center",
+"time": "7:30 PM"
 },
 "45939603": {
 "a": "9644999",
@@ -6804,7 +7390,9 @@
 "h_name": "Muskego",
 "hg": null,
 "id": "45939603",
-"ot": false
+"ot": false,
+"rink": "Wilson Ice Arena",
+"time": "7:30 PM"
 },
 "45939604": {
 "a": "9645003",
@@ -6817,7 +7405,9 @@
 "h_name": "Kenosha",
 "hg": null,
 "id": "45939604",
-"ot": false
+"ot": false,
+"rink": "Pleasant Prairie RecPlex",
+"time": "7:00 PM"
 },
 "45939605": {
 "a": "9645016",
@@ -6830,7 +7420,9 @@
 "h_name": "Muskego",
 "hg": null,
 "id": "45939605",
-"ot": false
+"ot": false,
+"rink": "Wilson Ice Arena",
+"time": "7:30 PM"
 },
 "45939606": {
 "a": "9644998",
@@ -6843,7 +7435,9 @@
 "h_name": "Muskego",
 "hg": null,
 "id": "45939606",
-"ot": false
+"ot": false,
+"rink": "Wilson Ice Arena",
+"time": "6:00 PM"
 },
 "45939607": {
 "a": "9645003",
@@ -6856,7 +7450,9 @@
 "h_name": "Waukesha",
 "hg": null,
 "id": "45939607",
-"ot": false
+"ot": false,
+"rink": "Naga-Waukee Ice Arena",
+"time": "6:00 PM"
 },
 "45939608": {
 "a": "9645003",
@@ -6869,7 +7465,9 @@
 "h_name": "Cedarburg",
 "hg": null,
 "id": "45939608",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "6:45 PM"
 },
 "45939609": {
 "a": "9645013",
@@ -6882,7 +7480,9 @@
 "h_name": "Muskego",
 "hg": null,
 "id": "45939609",
-"ot": false
+"ot": false,
+"rink": "Wilson Ice Arena",
+"time": "6:00 PM"
 },
 "45939611": {
 "a": "9645010",
@@ -6895,7 +7495,9 @@
 "h_name": "Muskego",
 "hg": null,
 "id": "45939611",
-"ot": false
+"ot": false,
+"rink": "Wilson Ice Arena",
+"time": "7:30 PM"
 },
 "45939613": {
 "a": "9645014",
@@ -6908,7 +7510,9 @@
 "h_name": "Muskego",
 "hg": null,
 "id": "45939613",
-"ot": false
+"ot": false,
+"rink": "Wilson Ice Arena",
+"time": "5:00 PM"
 },
 "45939614": {
 "a": "9644969",
@@ -6921,7 +7525,9 @@
 "h_name": "Muskego",
 "hg": null,
 "id": "45939614",
-"ot": false
+"ot": false,
+"rink": "Wilson Ice Arena",
+"time": "7:30 PM"
 },
 "45939616": {
 "a": "9645003",
@@ -6934,7 +7540,9 @@
 "h_name": "Waunakee",
 "hg": null,
 "id": "45939616",
-"ot": false
+"ot": false,
+"rink": "The Ice Pond at Waunakee",
+"time": "7:15 PM"
 },
 "45939618": {
 "a": "9645005",
@@ -7037,7 +7645,9 @@
 "h_name": "KMMO",
 "hg": null,
 "id": "45939627",
-"ot": false
+"ot": false,
+"rink": "Naga-Waukee Ice Arena",
+"time": "7:00 PM"
 },
 "45939628": {
 "a": "9645005",
@@ -7050,7 +7660,9 @@
 "h_name": "Waukesha",
 "hg": null,
 "id": "45939628",
-"ot": false
+"ot": false,
+"rink": "Naga-Waukee Ice Arena",
+"time": "7:15 PM"
 },
 "45939630": {
 "a": "9645005",
@@ -7063,7 +7675,9 @@
 "h_name": "Bay Area Storm",
 "hg": null,
 "id": "45939630",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "7:00 PM"
 },
 "45939631": {
 "a": "9645010",
@@ -7076,7 +7690,9 @@
 "h_name": "KMMO",
 "hg": null,
 "id": "45939631",
-"ot": false
+"ot": false,
+"rink": "Naga-Waukee Ice Arena",
+"time": "6:00 PM"
 },
 "45939632": {
 "a": "9645005",
@@ -7089,7 +7705,9 @@
 "h_name": "Madison West",
 "hg": null,
 "id": "45939632",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:30 PM"
 },
 "45939633": {
 "a": "9644983",
@@ -7102,7 +7720,9 @@
 "h_name": "KMMO",
 "hg": null,
 "id": "45939633",
-"ot": false
+"ot": false,
+"rink": "Bob Suter's LEGACY20 Arena Middleton",
+"time": "7:45 PM"
 },
 "45939634": {
 "a": "9644999",
@@ -7115,7 +7735,9 @@
 "h_name": "KMMO",
 "hg": null,
 "id": "45939634",
-"ot": false
+"ot": false,
+"rink": "Naga-Waukee Ice Arena",
+"time": "6:00 PM"
 },
 "45939635": {
 "a": "9645005",
@@ -7128,7 +7750,9 @@
 "h_name": "Kenosha",
 "hg": null,
 "id": "45939635",
-"ot": false
+"ot": false,
+"rink": "Pleasant Prairie RecPlex",
+"time": "7:00 PM"
 },
 "45939638": {
 "a": "9645005",
@@ -7141,7 +7765,9 @@
 "h_name": "Waukesha",
 "hg": null,
 "id": "45939638",
-"ot": false
+"ot": false,
+"rink": "Naga-Waukee Ice Arena",
+"time": "6:00 PM"
 },
 "45939639": {
 "a": null,
@@ -7154,7 +7780,9 @@
 "h_name": "KMMO",
 "hg": null,
 "id": "45939639",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": null
 },
 "45939640": {
 "a": null,
@@ -7167,7 +7795,9 @@
 "h_name": "KMMO",
 "hg": null,
 "id": "45939640",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": null
 },
 "45939641": {
 "a": "9645005",
@@ -7180,7 +7810,9 @@
 "h_name": "Monona Grove",
 "hg": null,
 "id": "45939641",
-"ot": false
+"ot": false,
+"rink": "Hartmeyer Ice Arena",
+"time": "7:30 PM"
 },
 "45939643": {
 "a": "9645005",
@@ -7193,7 +7825,9 @@
 "h_name": "Arrowhead",
 "hg": null,
 "id": "45939643",
-"ot": false
+"ot": false,
+"rink": "Howard G. Mullett Ice Center",
+"time": "7:00 PM"
 },
 "45939645": {
 "a": "9645005",
@@ -7206,7 +7840,9 @@
 "h_name": "University School",
 "hg": null,
 "id": "45939645",
-"ot": false
+"ot": false,
+"rink": "Uihlein Ice Arena",
+"time": "7:00 PM"
 },
 "45939646": {
 "a": "9645005",
@@ -7219,7 +7855,9 @@
 "h_name": "Sun Prairie",
 "hg": null,
 "id": "45939646",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena - Cardinal Rink",
+"time": "7:30 PM"
 },
 "45939911": {
 "a": "x9534934",
@@ -7232,7 +7870,9 @@
 "h_name": "Superior Spartans",
 "hg": null,
 "id": "45939911",
-"ot": false
+"ot": false,
+"rink": "Superior Ice Arena",
+"time": "7:00 PM"
 },
 "45940339": {
 "a": "9644993",
@@ -7376,7 +8016,9 @@
 "h_name": "Chippewa Falls",
 "hg": null,
 "id": "45940351",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena",
+"time": "7:00 PM"
 },
 "45940352": {
 "a": "9644990",
@@ -7389,7 +8031,9 @@
 "h_name": "Menomonie",
 "hg": null,
 "id": "45940352",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "7:00 PM"
 },
 "45940355": {
 "a": "9644993",
@@ -7402,7 +8046,9 @@
 "h_name": "Marshfield",
 "hg": null,
 "id": "45940355",
-"ot": false
+"ot": false,
+"rink": "Marshfield Area Ice Arena",
+"time": "7:00 PM"
 },
 "45940359": {
 "a": "9644993",
@@ -7415,7 +8061,9 @@
 "h_name": "River Falls",
 "hg": null,
 "id": "45940359",
-"ot": false
+"ot": false,
+"rink": "University of Wisconsin-River Falls",
+"time": "7:00 PM"
 },
 "45940362": {
 "a": "9644995",
@@ -7428,7 +8076,9 @@
 "h_name": "Menomonie",
 "hg": null,
 "id": "45940362",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "7:00 PM"
 },
 "45940364": {
 "a": "9644987",
@@ -7441,7 +8091,9 @@
 "h_name": "Menomonie",
 "hg": null,
 "id": "45940364",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "7:00 PM"
 },
 "45943860": {
 "a": "9644994",
@@ -7589,11 +8241,13 @@
 "h_name": "Central Wisconsin",
 "hg": null,
 "id": "45944774",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "3:45 PM"
 },
 "45944776": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2026-12-30",
 "final": false,
@@ -7602,7 +8256,9 @@
 "h_name": "Central Wisconsin",
 "hg": null,
 "id": "45944776",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "3:45 PM"
 },
 "45944780": {
 "a": "9645433",
@@ -7615,7 +8271,9 @@
 "h_name": "Central Wisconsin",
 "hg": null,
 "id": "45944780",
-"ot": false
+"ot": false,
+"rink": "Marathon County Ice Arena",
+"time": "7:00 PM"
 },
 "45944805": {
 "a": "9645432",
@@ -7628,7 +8286,9 @@
 "h_name": "ECA Stars",
 "hg": null,
 "id": "45944805",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center",
+"time": "7:00 PM"
 },
 "45944810": {
 "a": "9645432",
@@ -7641,7 +8301,9 @@
 "h_name": "Western Wisconsin",
 "hg": null,
 "id": "45944810",
-"ot": false
+"ot": false,
+"rink": "River Valley Hockey Association",
+"time": "1:00 PM"
 },
 "45944831": {
 "a": "9645432",
@@ -7654,7 +8316,9 @@
 "h_name": "Bay Area",
 "hg": null,
 "id": "45944831",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "7:00 PM"
 },
 "45944898": {
 "a": "9645432",
@@ -7667,7 +8331,9 @@
 "h_name": "Northland Pines",
 "hg": null,
 "id": "45944898",
-"ot": false
+"ot": false,
+"rink": "Historic Eagle River Sports Arena",
+"time": "7:00 PM"
 },
 "45945132": {
 "a": "9645432",
@@ -7680,7 +8346,9 @@
 "h_name": "Hayward Co-Op",
 "hg": null,
 "id": "45945132",
-"ot": false
+"ot": false,
+"rink": "Rice Lake Hockey Arena",
+"time": "7:00 PM"
 },
 "45945290": {
 "a": "9645417",
@@ -7693,7 +8361,9 @@
 "h_name": "Central Wisconsin",
 "hg": null,
 "id": "45945290",
-"ot": false
+"ot": false,
+"rink": "Mosinee City Recreation Center",
+"time": "7:00 PM"
 },
 "45945357": {
 "a": "9645432",
@@ -7706,7 +8376,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "45945357",
-"ot": false
+"ot": false,
+"rink": "Tomah Ice Center",
+"time": "7:00 PM"
 },
 "45945363": {
 "a": "9645432",
@@ -7719,7 +8391,9 @@
 "h_name": "Medford",
 "hg": null,
 "id": "45945363",
-"ot": false
+"ot": false,
+"rink": "Simek Recreation Center",
+"time": "7:00 PM"
 },
 "45945364": {
 "a": "9645408",
@@ -7732,7 +8406,9 @@
 "h_name": "Central Wisconsin",
 "hg": null,
 "id": "45945364",
-"ot": false
+"ot": false,
+"rink": "Marathon County Ice Arena",
+"time": "2:30 PM"
 },
 "45945711": {
 "a": "x9533661",
@@ -7745,7 +8421,9 @@
 "h_name": "Superior",
 "hg": null,
 "id": "45945711",
-"ot": false
+"ot": false,
+"rink": "Wessman Arena",
+"time": "7:00 PM"
 },
 "45945907": {
 "a": "9645059",
@@ -7773,7 +8451,9 @@
 "h_name": "Superior",
 "hg": null,
 "id": "45946045",
-"ot": false
+"ot": false,
+"rink": "Wessman Arena",
+"time": "7:00 PM"
 },
 "45946102": {
 "a": "x9533670",
@@ -7786,7 +8466,9 @@
 "h_name": "Superior",
 "hg": null,
 "id": "45946102",
-"ot": false
+"ot": false,
+"rink": "Wessman Arena",
+"time": "7:00 PM"
 },
 "45946107": {
 "a": "9645059",
@@ -7799,7 +8481,9 @@
 "h_name": "Proctor",
 "hg": null,
 "id": "45946107",
-"ot": false
+"ot": false,
+"rink": "St. Luke's Sports & Event Center",
+"time": "7:00 PM"
 },
 "45947616": {
 "a": "9644987",
@@ -7872,7 +8556,9 @@
 "h_name": "River Falls",
 "hg": null,
 "id": "45947621",
-"ot": false
+"ot": false,
+"rink": "Wildcat Center",
+"time": "7:00 PM"
 },
 "45947659": {
 "a": "9644996",
@@ -7885,7 +8571,9 @@
 "h_name": "Chippewa Falls",
 "hg": null,
 "id": "45947659",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena",
+"time": "7:00 PM"
 },
 "45947684": {
 "a": "9644996",
@@ -7898,7 +8586,9 @@
 "h_name": "Eau Claire Memorial",
 "hg": null,
 "id": "45947684",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center",
+"time": "7:00 PM"
 },
 "45947686": {
 "a": "9644996",
@@ -7911,7 +8601,9 @@
 "h_name": "Rice Lake",
 "hg": null,
 "id": "45947686",
-"ot": false
+"ot": false,
+"rink": "Rice Lake Hockey Arena",
+"time": "7:00 PM"
 },
 "45948439": {
 "a": "9644999",
@@ -7999,7 +8691,9 @@
 "h_name": "Stevens Point",
 "hg": null,
 "id": "45948451",
-"ot": false
+"ot": false,
+"rink": "K.B. Willett Ice Arena",
+"time": "2:00 PM"
 },
 "45948454": {
 "a": "9644994",
@@ -8012,7 +8706,9 @@
 "h_name": "Stevens Point",
 "hg": null,
 "id": "45948454",
-"ot": false
+"ot": false,
+"rink": "K.B. Willett Ice Arena",
+"time": "7:30 PM"
 },
 "45949450": {
 "a": "9645065",
@@ -8025,7 +8721,9 @@
 "h_name": "Stevens Point",
 "hg": null,
 "id": "45949450",
-"ot": false
+"ot": false,
+"rink": "K.B. Willett Ice Arena",
+"time": "7:00 PM"
 },
 "45949451": {
 "a": "9645056",
@@ -8038,7 +8736,9 @@
 "h_name": "Stevens Point",
 "hg": null,
 "id": "45949451",
-"ot": false
+"ot": false,
+"rink": "K.B. Willett Ice Arena",
+"time": "7:00 PM"
 },
 "45951213": {
 "a": "9645406",
@@ -8186,7 +8886,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45951269",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam",
+"time": null
 },
 "45951272": {
 "a": "9645406",
@@ -8199,7 +8901,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45951272",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam",
+"time": null
 },
 "45951274": {
 "a": "9645406",
@@ -8212,7 +8916,9 @@
 "h_name": "Western Wisconsin",
 "hg": null,
 "id": "45951274",
-"ot": false
+"ot": false,
+"rink": "Somerset Ice Arena",
+"time": "7:00 PM"
 },
 "45951277": {
 "a": "9645406",
@@ -8225,7 +8931,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "45951277",
-"ot": false
+"ot": false,
+"rink": "Hudson Youth Hockey Association",
+"time": "7:00 PM"
 },
 "45951281": {
 "a": "9645431",
@@ -8238,7 +8946,9 @@
 "h_name": "ECA Stars",
 "hg": null,
 "id": "45951281",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center",
+"time": "5:00 PM"
 },
 "45951288": {
 "a": "9645406",
@@ -8251,7 +8961,9 @@
 "h_name": "Coulee Region",
 "hg": null,
 "id": "45951288",
-"ot": false
+"ot": false,
+"rink": "West Salem Ice Rink",
+"time": "7:00 PM"
 },
 "45951290": {
 "a": "9645440",
@@ -8264,11 +8976,13 @@
 "h_name": "ECA Stars",
 "hg": null,
 "id": "45951290",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center",
+"time": "7:00 PM"
 },
 "45951294": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2027-02-05",
 "final": false,
@@ -8277,7 +8991,9 @@
 "h_name": "ECA Stars",
 "hg": null,
 "id": "45951294",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center",
+"time": "7:00 PM"
 },
 "45951297": {
 "a": "9645412",
@@ -8290,7 +9006,9 @@
 "h_name": "ECA Stars",
 "hg": null,
 "id": "45951297",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center",
+"time": "1:00 PM"
 },
 "45951302": {
 "a": "9645406",
@@ -8303,7 +9021,9 @@
 "h_name": "Wis Valley Union",
 "hg": null,
 "id": "45951302",
-"ot": false
+"ot": false,
+"rink": "Ice Hawks Arena",
+"time": "7:00 PM"
 },
 "45955518": {
 "a": "9645010",
@@ -8376,7 +9096,9 @@
 "h_name": "Sheboygan",
 "hg": null,
 "id": "45955532",
-"ot": false
+"ot": false,
+"rink": "Sheboygan Lakers Ice Center",
+"time": "7:00 PM"
 },
 "45955536": {
 "a": "9645001",
@@ -8389,7 +9111,9 @@
 "h_name": "Sheboygan",
 "hg": null,
 "id": "45955536",
-"ot": false
+"ot": false,
+"rink": "Sheboygan Lakers Ice Center",
+"time": "7:00 PM"
 },
 "45955549": {
 "a": null,
@@ -8417,7 +9141,9 @@
 "h_name": "Sheboygan",
 "hg": null,
 "id": "45955552",
-"ot": false
+"ot": false,
+"rink": "D C Everest Senior High School",
+"time": "1:30 PM"
 },
 "45957750": {
 "a": "9644955",
@@ -8535,7 +9261,9 @@
 "h_name": "Stoughton",
 "hg": null,
 "id": "45957777",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "7:00 PM"
 },
 "45957779": {
 "a": "9644955",
@@ -8548,7 +9276,9 @@
 "h_name": "Madison West",
 "hg": null,
 "id": "45957779",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:00 PM"
 },
 "45957780": {
 "a": "9644959",
@@ -8561,7 +9291,9 @@
 "h_name": "Milton",
 "hg": null,
 "id": "45957780",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "45957784": {
 "a": "9644955",
@@ -8574,7 +9306,9 @@
 "h_name": "Sauk Prairie",
 "hg": null,
 "id": "45957784",
-"ot": false
+"ot": false,
+"rink": "Sauk Prairie Ice Arena",
+"time": "7:30 PM"
 },
 "45957787": {
 "a": "9644976",
@@ -8587,7 +9321,9 @@
 "h_name": "Milton",
 "hg": null,
 "id": "45957787",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "45957790": {
 "a": "9644964",
@@ -8600,7 +9336,9 @@
 "h_name": "Milton",
 "hg": null,
 "id": "45957790",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "45957793": {
 "a": "9645029",
@@ -8613,7 +9351,9 @@
 "h_name": "Milton",
 "hg": null,
 "id": "45957793",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "1:00 PM"
 },
 "45960320": {
 "a": "9645026",
@@ -8761,7 +9501,9 @@
 "h_name": "D.C. Everest",
 "hg": null,
 "id": "45960362",
-"ot": false
+"ot": false,
+"rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
+"time": "7:00 PM"
 },
 "45960365": {
 "a": null,
@@ -8774,7 +9516,9 @@
 "h_name": "D.C. Everest",
 "hg": null,
 "id": "45960365",
-"ot": false
+"ot": false,
+"rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
+"time": null
 },
 "45960367": {
 "a": "9645050",
@@ -8787,7 +9531,9 @@
 "h_name": "Wisconsin Rapids",
 "hg": null,
 "id": "45960367",
-"ot": false
+"ot": false,
+"rink": "South Wood County Recreation Center - 2711 16th Street South, Wisconsin Rapids WI 54495",
+"time": "7:00 PM"
 },
 "45960368": {
 "a": "9645028",
@@ -8800,7 +9546,9 @@
 "h_name": "D.C. Everest",
 "hg": null,
 "id": "45960368",
-"ot": false
+"ot": false,
+"rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
+"time": "7:00 PM"
 },
 "45960370": {
 "a": "9645027",
@@ -8813,7 +9561,9 @@
 "h_name": "D.C. Everest",
 "hg": null,
 "id": "45960370",
-"ot": false
+"ot": false,
+"rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
+"time": "7:00 PM"
 },
 "45960371": {
 "a": "9645050",
@@ -8826,7 +9576,9 @@
 "h_name": "Stevens Point",
 "hg": null,
 "id": "45960371",
-"ot": false
+"ot": false,
+"rink": "K.B. Willett Ice Arena - Main Rink",
+"time": "7:00 AM"
 },
 "45960374": {
 "a": "9644987",
@@ -8839,7 +9591,9 @@
 "h_name": "D.C. Everest",
 "hg": null,
 "id": "45960374",
-"ot": false
+"ot": false,
+"rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
+"time": "7:00 PM"
 },
 "45960377": {
 "a": "9645050",
@@ -8852,7 +9606,9 @@
 "h_name": "Wausau West",
 "hg": null,
 "id": "45960377",
-"ot": false
+"ot": false,
+"rink": "Marathon County Park - MP1",
+"time": "7:00 PM"
 },
 "45960378": {
 "a": "9644984",
@@ -8865,7 +9621,9 @@
 "h_name": "D.C. Everest",
 "hg": null,
 "id": "45960378",
-"ot": false
+"ot": false,
+"rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
+"time": "7:00 PM"
 },
 "45960379": {
 "a": "9645050",
@@ -8878,7 +9636,9 @@
 "h_name": "Marshfield",
 "hg": null,
 "id": "45960379",
-"ot": false
+"ot": false,
+"rink": "Marshfield Area Ice Arena - Rink",
+"time": "7:00 PM"
 },
 "45960381": {
 "a": "9645050",
@@ -8891,7 +9651,9 @@
 "h_name": "Regis/Altoona/McDonell",
 "hg": null,
 "id": "45960381",
-"ot": false
+"ot": false,
+"rink": "Altoona Sports Center - Main Rink",
+"time": "7:00 PM"
 },
 "45960382": {
 "a": "9645056",
@@ -8904,7 +9666,9 @@
 "h_name": "D.C. Everest",
 "hg": null,
 "id": "45960382",
-"ot": false
+"ot": false,
+"rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
+"time": "7:00 PM"
 },
 "45961978": {
 "a": "9644957",
@@ -9022,7 +9786,9 @@
 "h_name": "Monona Grove",
 "hg": null,
 "id": "45961996",
-"ot": false
+"ot": false,
+"rink": "Hartmeyer Ice Arena",
+"time": "3:00 PM"
 },
 "45961998": {
 "a": "9644957",
@@ -9035,7 +9801,9 @@
 "h_name": "South Central",
 "hg": null,
 "id": "45961998",
-"ot": false
+"ot": false,
+"rink": "LEGACY20 Arena at DeForest Yards",
+"time": "7:30 PM"
 },
 "45962003": {
 "a": "9644957",
@@ -9048,7 +9816,9 @@
 "h_name": "Tomahawk",
 "hg": null,
 "id": "45962003",
-"ot": false
+"ot": false,
+"rink": "SARA Park",
+"time": "7:00 PM"
 },
 "45962007": {
 "a": "9644957",
@@ -9061,7 +9831,9 @@
 "h_name": "Northland Pines",
 "hg": null,
 "id": "45962007",
-"ot": false
+"ot": false,
+"rink": "Historic Eagle River Sports Arena",
+"time": "2:00 PM"
 },
 "45962009": {
 "a": "9644957",
@@ -9074,7 +9846,9 @@
 "h_name": "Verona",
 "hg": null,
 "id": "45962009",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:00 PM"
 },
 "45962014": {
 "a": "9644957",
@@ -9087,7 +9861,9 @@
 "h_name": "Waunakee",
 "hg": null,
 "id": "45962014",
-"ot": false
+"ot": false,
+"rink": "The Ice Pond at Waunakee",
+"time": "7:15 PM"
 },
 "45962017": {
 "a": "9644957",
@@ -9100,7 +9876,9 @@
 "h_name": "Monroe",
 "hg": null,
 "id": "45962017",
-"ot": false
+"ot": false,
+"rink": "Stateline Ice & Community Expo",
+"time": "7:00 PM"
 },
 "45963839": {
 "a": "9645403",
@@ -9209,7 +9987,7 @@
 },
 "45963891": {
 "a": "9645398",
-"a_name": "Icebergs",
+"a_name": "Stoughton",
 "ag": null,
 "date": "2027-01-08",
 "final": false,
@@ -9218,7 +9996,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45963891",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "7:00 PM"
 },
 "45963894": {
 "a": "9645434",
@@ -9231,7 +10011,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45963894",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "11:00 AM"
 },
 "45963895": {
 "a": "9645437",
@@ -9244,11 +10026,13 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45963895",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "7:00 PM"
 },
 "45963897": {
 "a": "9645401",
-"a_name": "Bluebirds",
+"a_name": "Janesville",
 "ag": null,
 "date": "2027-01-16",
 "final": false,
@@ -9257,7 +10041,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45963897",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "5:00 PM"
 },
 "45963964": {
 "a": "9645403",
@@ -9270,7 +10056,9 @@
 "h_name": "Badger Lightning",
 "hg": null,
 "id": "45963964",
-"ot": false
+"ot": false,
+"rink": "Pierce Park",
+"time": "7:00 PM"
 },
 "45963966": {
 "a": "9645400",
@@ -9283,7 +10071,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45963966",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "11:00 AM"
 },
 "45963967": {
 "a": "9645397",
@@ -9296,7 +10086,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "45963967",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "11:00 AM"
 },
 "45963968": {
 "a": "9645403",
@@ -9306,10 +10098,12 @@
 "final": false,
 "g": "G",
 "h": "9645398",
-"h_name": "Icebergs",
+"h_name": "Stoughton",
 "hg": null,
 "id": "45963968",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "6:00 PM"
 },
 "45963969": {
 "a": "9645403",
@@ -9319,10 +10113,12 @@
 "final": false,
 "g": "G",
 "h": "9645401",
-"h_name": "Bluebirds",
+"h_name": "Janesville",
 "hg": null,
 "id": "45963969",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "45966301": {
 "a": "9645433",
@@ -9350,7 +10146,9 @@
 "h_name": "Monroe",
 "hg": null,
 "id": "45966427",
-"ot": false
+"ot": false,
+"rink": "Stateline Ice & Community Expo",
+"time": "7:00 PM"
 },
 "45966433": {
 "a": null,
@@ -9363,7 +10161,9 @@
 "h_name": "Baraboo/Portage",
 "hg": null,
 "id": "45966433",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": null
 },
 "45966434": {
 "a": null,
@@ -9376,7 +10176,9 @@
 "h_name": "Baraboo/Portage",
 "hg": null,
 "id": "45966434",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": null
 },
 "45966900": {
 "a": "9645435",
@@ -9464,7 +10266,9 @@
 "h_name": "Bay Area",
 "hg": null,
 "id": "45967247",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "7:00 PM"
 },
 "45967290": {
 "a": "9645425",
@@ -9477,7 +10281,9 @@
 "h_name": "Bay Area",
 "hg": null,
 "id": "45967290",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "5:30 PM"
 },
 "45967297": {
 "a": "9645419",
@@ -9490,7 +10296,9 @@
 "h_name": "Bay Area",
 "hg": null,
 "id": "45967297",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "8:00 PM"
 },
 "45967306": {
 "a": "9645397",
@@ -9503,7 +10311,9 @@
 "h_name": "Bay Area",
 "hg": null,
 "id": "45967306",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "5:30 PM"
 },
 "45967398": {
 "a": "9645026",
@@ -9615,7 +10425,9 @@
 "h_name": "Mosinee",
 "hg": null,
 "id": "45967407",
-"ot": false
+"ot": false,
+"rink": "Mosinee City Recreation Center",
+"time": "7:00 PM"
 },
 "45967408": {
 "a": "9645025",
@@ -9628,7 +10440,9 @@
 "h_name": "Amery",
 "hg": null,
 "id": "45967408",
-"ot": false
+"ot": false,
+"rink": "River Valley Hockey Association",
+"time": "8:00 PM"
 },
 "45967409": {
 "a": "9645051",
@@ -9641,7 +10455,9 @@
 "h_name": "Mosinee",
 "hg": null,
 "id": "45967409",
-"ot": false
+"ot": false,
+"rink": "Mosinee City Recreation Center",
+"time": "7:00 PM"
 },
 "45967410": {
 "a": "9645025",
@@ -9654,7 +10470,9 @@
 "h_name": "Tomahawk",
 "hg": null,
 "id": "45967410",
-"ot": false
+"ot": false,
+"rink": "SARA Park",
+"time": "7:00 PM"
 },
 "45967411": {
 "a": "9645029",
@@ -9667,7 +10485,9 @@
 "h_name": "Mosinee",
 "hg": null,
 "id": "45967411",
-"ot": false
+"ot": false,
+"rink": "Mosinee City Recreation Center",
+"time": "7:00 PM"
 },
 "45967412": {
 "a": "9645021",
@@ -9680,7 +10500,9 @@
 "h_name": "Mosinee",
 "hg": null,
 "id": "45967412",
-"ot": false
+"ot": false,
+"rink": "Mosinee City Recreation Center",
+"time": "7:00 PM"
 },
 "45967413": {
 "a": "9645025",
@@ -9693,7 +10515,9 @@
 "h_name": "University School",
 "hg": null,
 "id": "45967413",
-"ot": false
+"ot": false,
+"rink": "Historic Eagle River Sports Arena",
+"time": "7:15 PM"
 },
 "45967414": {
 "a": "9645025",
@@ -9706,7 +10530,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45967414",
-"ot": false
+"ot": false,
+"rink": "Historic Eagle River Sports Arena",
+"time": null
 },
 "45967415": {
 "a": "9645025",
@@ -9719,7 +10545,9 @@
 "h_name": "Northland Pines",
 "hg": null,
 "id": "45967415",
-"ot": false
+"ot": false,
+"rink": "Historic Eagle River Sports Arena",
+"time": "7:00 PM"
 },
 "45967416": {
 "a": "9645025",
@@ -9732,7 +10560,9 @@
 "h_name": "Tomah/Sparta",
 "hg": null,
 "id": "45967416",
-"ot": false
+"ot": false,
+"rink": "Tomah Ice Center",
+"time": "2:00 PM"
 },
 "45967417": {
 "a": "9645025",
@@ -9745,7 +10575,9 @@
 "h_name": "Medford",
 "hg": null,
 "id": "45967417",
-"ot": false
+"ot": false,
+"rink": "Simek Recreation Center",
+"time": "7:00 PM"
 },
 "45967418": {
 "a": "9645025",
@@ -9758,7 +10590,9 @@
 "h_name": "Fox Cities",
 "hg": null,
 "id": "45967418",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center - Main Rink",
+"time": "7:00 PM"
 },
 "45976791": {
 "a": "9645058",
@@ -9831,7 +10665,9 @@
 "h_name": "Spooner",
 "hg": null,
 "id": "45976801",
-"ot": false
+"ot": false,
+"rink": "Spooner Civic Center",
+"time": "7:00 PM"
 },
 "45976803": {
 "a": "9645035",
@@ -9844,7 +10680,9 @@
 "h_name": "Chequamegon/Phillips/Butternut",
 "hg": null,
 "id": "45976803",
-"ot": false
+"ot": false,
+"rink": "Park Falls Recreation Arena",
+"time": "6:00 PM"
 },
 "45976804": {
 "a": "9645058",
@@ -9857,7 +10695,9 @@
 "h_name": "Waupaca",
 "hg": null,
 "id": "45976804",
-"ot": false
+"ot": false,
+"rink": "Waupaca Expo Center",
+"time": "1:00 PM"
 },
 "45976809": {
 "a": "9645060",
@@ -9870,7 +10710,9 @@
 "h_name": "Chequamegon/Phillips/Butternut",
 "hg": null,
 "id": "45976809",
-"ot": false
+"ot": false,
+"rink": "Park Falls Recreation Arena",
+"time": "7:00 PM"
 },
 "45976813": {
 "a": "9645038",
@@ -9883,7 +10725,9 @@
 "h_name": "Chequamegon/Phillips/Butternut",
 "hg": null,
 "id": "45976813",
-"ot": false
+"ot": false,
+"rink": "Park Falls Recreation Arena",
+"time": "6:00 PM"
 },
 "45976815": {
 "a": "9645058",
@@ -9896,7 +10740,9 @@
 "h_name": "Lakeland",
 "hg": null,
 "id": "45976815",
-"ot": false
+"ot": false,
+"rink": "Lakeland Hawks Ice Arena",
+"time": "7:00 PM"
 },
 "45976818": {
 "a": "9645029",
@@ -9909,7 +10755,9 @@
 "h_name": "Chequamegon/Phillips/Butternut",
 "hg": null,
 "id": "45976818",
-"ot": false
+"ot": false,
+"rink": "Park Falls Recreation Arena",
+"time": "2:00 PM"
 },
 "45978079": {
 "a": "9645053",
@@ -9952,7 +10800,9 @@
 "h_name": "Verona",
 "hg": null,
 "id": "45978087",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "5:00 PM"
 },
 "45978090": {
 "a": "9645053",
@@ -9965,7 +10815,9 @@
 "h_name": "Marshfield",
 "hg": null,
 "id": "45978090",
-"ot": false
+"ot": false,
+"rink": "Marshfield Area Ice Arena",
+"time": "7:00 PM"
 },
 "45978093": {
 "a": "9645053",
@@ -9978,7 +10830,9 @@
 "h_name": "Wisconsin Rapids",
 "hg": null,
 "id": "45978093",
-"ot": false
+"ot": false,
+"rink": "South Wood County Recreation Center",
+"time": "7:00 PM"
 },
 "45978097": {
 "a": "9645053",
@@ -9991,7 +10845,9 @@
 "h_name": "Wausau West",
 "hg": null,
 "id": "45978097",
-"ot": false
+"ot": false,
+"rink": "Marathon County Park",
+"time": "7:00 PM"
 },
 "45978102": {
 "a": "9645051",
@@ -10004,7 +10860,9 @@
 "h_name": "Stevens Point",
 "hg": null,
 "id": "45978102",
-"ot": false
+"ot": false,
+"rink": "K.B. Willett Ice Arena",
+"time": "7:00 PM"
 },
 "45979051": {
 "a": "x9534899",
@@ -10032,7 +10890,9 @@
 "h_name": "Western Wisconsin",
 "hg": null,
 "id": "45979166",
-"ot": false
+"ot": false,
+"rink": "St. Croix Valley Recreation Center",
+"time": "12:30 PM"
 },
 "45979179": {
 "a": "9645438",
@@ -10045,7 +10905,9 @@
 "h_name": "Moose Lake Area",
 "hg": null,
 "id": "45979179",
-"ot": false
+"ot": false,
+"rink": "Riverside Ice Arena",
+"time": "7:00 PM"
 },
 "45985189": {
 "a": null,
@@ -10168,8 +11030,8 @@
 "time": "5:00 PM"
 },
 "45985223": {
-"a": null,
-"a_name": "TBD",
+"a": "9644999",
+"a_name": "Brookfield",
 "ag": null,
 "date": "2026-12-29",
 "final": false,
@@ -10178,11 +11040,13 @@
 "h_name": "Notre Dame",
 "hg": null,
 "id": "45985223",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "5:00 PM"
 },
 "45985242": {
-"a": null,
-"a_name": "TBD",
+"a": "9644971",
+"a_name": "Fond du Lac Springs",
 "ag": null,
 "date": "2026-12-30",
 "final": false,
@@ -10191,7 +11055,9 @@
 "h_name": "Notre Dame",
 "hg": null,
 "id": "45985242",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "7:30 PM"
 },
 "45985256": {
 "a": "9645015",
@@ -10200,11 +11066,13 @@
 "date": "2027-01-08",
 "final": false,
 "g": "B",
-"h": null,
-"h_name": "TBD",
+"h": "9644990",
+"h_name": "Eau Claire Memorial",
 "hg": null,
 "id": "45985256",
-"ot": false
+"ot": false,
+"rink": "Marathon County Ice Arena",
+"time": "6:00 PM"
 },
 "45985260": {
 "a": "9645015",
@@ -10217,7 +11085,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45985260",
-"ot": false
+"ot": false,
+"rink": "Marathon County Ice Arena",
+"time": null
 },
 "45985270": {
 "a": "9645015",
@@ -10230,7 +11100,9 @@
 "h_name": "Neenah/Hortonville/Menasha",
 "hg": null,
 "id": "45985270",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": "7:00 PM"
 },
 "45985275": {
 "a": "9645065",
@@ -10243,7 +11115,9 @@
 "h_name": "Notre Dame",
 "hg": null,
 "id": "45985275",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "3:00 PM"
 },
 "45985278": {
 "a": "9645015",
@@ -10256,7 +11130,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45985278",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": null
 },
 "45985281": {
 "a": "9645015",
@@ -10269,7 +11145,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45985281",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": null
 },
 "45985288": {
 "a": "9645015",
@@ -10282,7 +11160,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45985288",
-"ot": false
+"ot": false,
+"rink": "Kennedy Recreation Center",
+"time": null
 },
 "45985291": {
 "a": "9645015",
@@ -10295,7 +11175,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45985291",
-"ot": false
+"ot": false,
+"rink": "Kennedy Recreation Center",
+"time": null
 },
 "45985311": {
 "a": "9645015",
@@ -10308,7 +11190,9 @@
 "h_name": "Houghton, MI",
 "hg": null,
 "id": "45985311",
-"ot": false
+"ot": false,
+"rink": "SDC - Student Development Complex",
+"time": "7:00 PM"
 },
 "45985330": {
 "a": "9645015",
@@ -10321,7 +11205,9 @@
 "h_name": "Hancock",
 "hg": null,
 "id": "45985330",
-"ot": false
+"ot": false,
+"rink": "Houghton County",
+"time": null
 },
 "45985358": {
 "a": "9645015",
@@ -10439,7 +11325,9 @@
 "h_name": "Lakeshore Lightning",
 "hg": null,
 "id": "45987288",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "6:45 PM"
 },
 "45987289": {
 "a": "9645423",
@@ -10449,10 +11337,12 @@
 "final": false,
 "g": "G",
 "h": "9645427",
-"h_name": "Warbirds",
+"h_name": "Fond du Lac",
 "hg": null,
 "id": "45987289",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center",
+"time": "9:00 PM"
 },
 "45987293": {
 "a": "9645423",
@@ -10465,7 +11355,9 @@
 "h_name": "USM Wildcats",
 "hg": null,
 "id": "45987293",
-"ot": false
+"ot": false,
+"rink": "Uihlein Ice Arena",
+"time": "6:45 PM"
 },
 "45987294": {
 "a": "9645438",
@@ -10478,7 +11370,9 @@
 "h_name": "Lakeshore Lightning",
 "hg": null,
 "id": "45987294",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "12:00 PM"
 },
 "45987298": {
 "a": "9645423",
@@ -10491,7 +11385,9 @@
 "h_name": "Wis Valley Union",
 "hg": null,
 "id": "45987298",
-"ot": false
+"ot": false,
+"rink": "Ice Hawks Arena",
+"time": "7:00 PM"
 },
 "45987302": {
 "a": "9645419",
@@ -10504,7 +11400,9 @@
 "h_name": "Lakeshore Lightning",
 "hg": null,
 "id": "45987302",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "6:45 PM"
 },
 "45987305": {
 "a": "9645412",
@@ -10517,7 +11415,9 @@
 "h_name": "Lakeshore Lightning",
 "hg": null,
 "id": "45987305",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "1:00 PM"
 },
 "45987306": {
 "a": "9645411",
@@ -10530,7 +11430,9 @@
 "h_name": "Lakeshore Lightning",
 "hg": null,
 "id": "45987306",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "8:45 PM"
 },
 "45987308": {
 "a": "9645409",
@@ -10543,11 +11445,13 @@
 "h_name": "Lakeshore Lightning",
 "hg": null,
 "id": "45987308",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "1:00 PM"
 },
 "45987310": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2027-02-02",
 "final": false,
@@ -10556,7 +11460,9 @@
 "h_name": "Lakeshore Lightning",
 "hg": null,
 "id": "45987310",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "4:45 PM"
 },
 "45987311": {
 "a": "9645423",
@@ -10569,7 +11475,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "45987311",
-"ot": false
+"ot": false,
+"rink": "The Ponds of Brookfield Ice Arena",
+"time": "5:30 PM"
 },
 "45987316": {
 "a": "9645423",
@@ -10627,7 +11535,9 @@
 "h_name": "Waunakee",
 "hg": null,
 "id": "45990576",
-"ot": false
+"ot": false,
+"rink": "The Ice Pond at Waunakee",
+"time": "7:15 PM"
 },
 "45990580": {
 "a": "9644963",
@@ -10640,7 +11550,9 @@
 "h_name": "Waunakee",
 "hg": null,
 "id": "45990580",
-"ot": false
+"ot": false,
+"rink": "The Ice Pond at Waunakee",
+"time": "7:15 PM"
 },
 "45990600": {
 "a": "9644964",
@@ -10653,7 +11565,9 @@
 "h_name": "Oregon",
 "hg": null,
 "id": "45990600",
-"ot": false
+"ot": false,
+"rink": "Oregon Ice Arena",
+"time": "7:00 PM"
 },
 "45990601": {
 "a": "9645065",
@@ -10666,7 +11580,9 @@
 "h_name": "Waunakee",
 "hg": null,
 "id": "45990601",
-"ot": false
+"ot": false,
+"rink": "The Ice Pond at Waunakee",
+"time": "7:15 PM"
 },
 "45990602": {
 "a": "9644984",
@@ -10679,7 +11595,9 @@
 "h_name": "Waunakee",
 "hg": null,
 "id": "45990602",
-"ot": false
+"ot": false,
+"rink": "The Ice Pond at Waunakee - Main",
+"time": "6:30 PM"
 },
 "45990618": {
 "a": "9644964",
@@ -10692,7 +11610,9 @@
 "h_name": "Fond du Lac Springs",
 "hg": null,
 "id": "45990618",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center - Rink A",
+"time": "2:15 PM"
 },
 "45990619": {
 "a": "9645013",
@@ -10720,7 +11640,9 @@
 "h_name": "Waunakee",
 "hg": null,
 "id": "45990620",
-"ot": false
+"ot": false,
+"rink": "The Ice Pond at Waunakee",
+"time": "7:00 PM"
 },
 "45993129": {
 "a": "9645412",
@@ -10778,7 +11700,9 @@
 "h_name": "Western Wisconsin",
 "hg": null,
 "id": "45993174",
-"ot": false
+"ot": false,
+"rink": "Hudson Youth Hockey Association",
+"time": "7:00 PM"
 },
 "45993178": {
 "a": "9645437",
@@ -10791,7 +11715,9 @@
 "h_name": "Western Wisconsin",
 "hg": null,
 "id": "45993178",
-"ot": false
+"ot": false,
+"rink": "Somerset Ice Arena",
+"time": "7:00 PM"
 },
 "45993181": {
 "a": "9645425",
@@ -10804,7 +11730,9 @@
 "h_name": "Western Wisconsin",
 "hg": null,
 "id": "45993181",
-"ot": false
+"ot": false,
+"rink": "Uihlein Ice Arena",
+"time": "7:00 PM"
 },
 "45993184": {
 "a": "9645407",
@@ -10817,7 +11745,9 @@
 "h_name": "Western Wisconsin",
 "hg": null,
 "id": "45993184",
-"ot": false
+"ot": false,
+"rink": "Somerset Ice Arena",
+"time": "7:00 PM"
 },
 "45993187": {
 "a": "9645440",
@@ -10830,7 +11760,9 @@
 "h_name": "Western Wisconsin",
 "hg": null,
 "id": "45993187",
-"ot": false
+"ot": false,
+"rink": "Superior Ice Arena",
+"time": "8:00 PM"
 },
 "45993875": {
 "a": "9645435",
@@ -10948,7 +11880,9 @@
 "h_name": "Wis Valley Union",
 "hg": null,
 "id": "45993890",
-"ot": false
+"ot": false,
+"rink": "Ice Hawks Arena",
+"time": "7:00 PM"
 },
 "45993891": {
 "a": "9645437",
@@ -10961,7 +11895,9 @@
 "h_name": "Wis Valley Union",
 "hg": null,
 "id": "45993891",
-"ot": false
+"ot": false,
+"rink": "Ice Hawks Arena",
+"time": "7:00 PM"
 },
 "45993894": {
 "a": "9645435",
@@ -10974,7 +11910,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "45993894",
-"ot": false
+"ot": false,
+"rink": "Tomah Ice Center",
+"time": "7:00 PM"
 },
 "45993896": {
 "a": "9645417",
@@ -10987,7 +11925,9 @@
 "h_name": "Wis Valley Union",
 "hg": null,
 "id": "45993896",
-"ot": false
+"ot": false,
+"rink": "Ice Hawks Arena",
+"time": "7:00 PM"
 },
 "45993905": {
 "a": "9645432",
@@ -11000,7 +11940,9 @@
 "h_name": "Wis Valley Union",
 "hg": null,
 "id": "45993905",
-"ot": false
+"ot": false,
+"rink": "Ice Hawks Arena",
+"time": "7:00 PM"
 },
 "45993907": {
 "a": "9645435",
@@ -11013,7 +11955,9 @@
 "h_name": "Northland Pines",
 "hg": null,
 "id": "45993907",
-"ot": false
+"ot": false,
+"rink": "Historic Eagle River Sports Arena",
+"time": null
 },
 "45993910": {
 "a": "9645435",
@@ -11026,7 +11970,9 @@
 "h_name": "Metro Lynx",
 "hg": null,
 "id": "45993910",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:00 PM"
 },
 "45993914": {
 "a": "9645425",
@@ -11039,7 +11985,9 @@
 "h_name": "Wis Valley Union",
 "hg": null,
 "id": "45993914",
-"ot": false
+"ot": false,
+"rink": "Ice Hawks Arena",
+"time": "7:00 PM"
 },
 "45993920": {
 "a": "9645435",
@@ -11052,7 +12000,9 @@
 "h_name": "Badger Lightning",
 "hg": null,
 "id": "45993920",
-"ot": false
+"ot": false,
+"rink": "Sauk Prairie Ice Arena",
+"time": "7:30 PM"
 },
 "45996858": {
 "a": "9644981",
@@ -11185,7 +12135,9 @@
 "h_name": "Madison Memorial",
 "hg": null,
 "id": "45996898",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "4:00 PM"
 },
 "45996901": {
 "a": "9644961",
@@ -11198,7 +12150,9 @@
 "h_name": "Madison Memorial",
 "hg": null,
 "id": "45996901",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "6:30 PM"
 },
 "45996906": {
 "a": "9644981",
@@ -11211,7 +12165,9 @@
 "h_name": "Middleton",
 "hg": null,
 "id": "45996906",
-"ot": false
+"ot": false,
+"rink": "Bob Suter's LEGACY20 Arena Middleton",
+"time": "7:45 PM"
 },
 "45996912": {
 "a": "9644981",
@@ -11224,7 +12180,9 @@
 "h_name": "University School",
 "hg": null,
 "id": "45996912",
-"ot": false
+"ot": false,
+"rink": "University School of Milwaukee",
+"time": "2:15 PM"
 },
 "45996916": {
 "a": "9644981",
@@ -11237,7 +12195,9 @@
 "h_name": "Janesville",
 "hg": null,
 "id": "45996916",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "6:45 PM"
 },
 "45996917": {
 "a": "9644982",
@@ -11250,7 +12210,9 @@
 "h_name": "Madison Memorial",
 "hg": null,
 "id": "45996917",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:30 PM"
 },
 "45996918": {
 "a": "9644984",
@@ -11263,7 +12225,9 @@
 "h_name": "Madison Memorial",
 "hg": null,
 "id": "45996918",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena - Main Rink",
+"time": "7:30 PM"
 },
 "45996921": {
 "a": "9644981",
@@ -11276,7 +12240,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45996921",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": "5:00 PM"
 },
 "45996924": {
 "a": "9644981",
@@ -11289,7 +12255,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "45996924",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": "5:00 PM"
 },
 "45996928": {
 "a": "9644978",
@@ -11302,7 +12270,9 @@
 "h_name": "Madison Memorial",
 "hg": null,
 "id": "45996928",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:30 PM"
 },
 "45996930": {
 "a": "9644985",
@@ -11315,7 +12285,9 @@
 "h_name": "Madison Memorial",
 "hg": null,
 "id": "45996930",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:30 PM"
 },
 "45996933": {
 "a": "9644979",
@@ -11328,7 +12300,9 @@
 "h_name": "Madison Memorial",
 "hg": null,
 "id": "45996933",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:30 PM"
 },
 "45999049": {
 "a": "9644974",
@@ -11401,7 +12375,9 @@
 "h_name": "Bay Area Storm",
 "hg": null,
 "id": "45999061",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": "4:30 PM"
 },
 "45999063": {
 "a": "9644994",
@@ -11414,7 +12390,9 @@
 "h_name": "Robbinsdale Armstrong/Cooper",
 "hg": null,
 "id": "45999063",
-"ot": false
+"ot": false,
+"rink": "Rocket Red Nose Classic",
+"time": "9:30 AM"
 },
 "45999065": {
 "a": "9644994",
@@ -11427,7 +12405,9 @@
 "h_name": "Breck",
 "hg": null,
 "id": "45999065",
-"ot": false
+"ot": false,
+"rink": "Breck School Anderson Ice Arena",
+"time": "7:15 PM"
 },
 "46002010": {
 "a": "9645060",
@@ -11558,7 +12538,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46002059",
-"ot": false
+"ot": false,
+"rink": "Greenheck Field House",
+"time": null
 },
 "46002065": {
 "a": "9645031",
@@ -11571,7 +12553,9 @@
 "h_name": "Northwest Icemen",
 "hg": null,
 "id": "46002065",
-"ot": false
+"ot": false,
+"rink": "J&A Northwest Ice Arena",
+"time": "7:00 PM"
 },
 "46003923": {
 "a": "9644976",
@@ -11607,14 +12591,16 @@
 "a": "9644972",
 "a_name": "Fox Cities",
 "ag": null,
-"date": "2026-12-05",
+"date": "2027-01-21",
 "final": false,
 "g": "B",
 "h": "9644968",
 "h_name": "Appleton United",
 "hg": null,
 "id": "46003932",
-"ot": false
+"ot": false,
+"rink": "Appleton Family Ice Center - Rink",
+"time": "8:00 PM"
 },
 "46003935": {
 "a": "9644971",
@@ -11657,7 +12643,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46003940",
-"ot": false
+"ot": false,
+"rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
+"time": null
 },
 "46003945": {
 "a": "9644972",
@@ -11666,11 +12654,13 @@
 "date": "2026-12-29",
 "final": false,
 "g": "B",
-"h": "9645031",
-"h_name": "Amery",
+"h": "9645016",
+"h_name": "Sheboygan",
 "hg": null,
 "id": "46003945",
-"ot": false
+"ot": false,
+"rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
+"time": "4:30 PM"
 },
 "46003949": {
 "a": "9645016",
@@ -11683,7 +12673,9 @@
 "h_name": "Fox Cities",
 "hg": null,
 "id": "46003949",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center - Main Rink",
+"time": "6:00 PM"
 },
 "46003952": {
 "a": "9644972",
@@ -11696,7 +12688,9 @@
 "h_name": "Fond du Lac",
 "hg": null,
 "id": "46003952",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center - Both Rinks",
+"time": "7:00 PM"
 },
 "46003955": {
 "a": "9644972",
@@ -11709,7 +12703,9 @@
 "h_name": "De Pere",
 "hg": null,
 "id": "46003955",
-"ot": false
+"ot": false,
+"rink": "De Pere Ice Arena - Rink",
+"time": "7:00 PM"
 },
 "46003959": {
 "a": "9644972",
@@ -11722,7 +12718,9 @@
 "h_name": "Waukesha",
 "hg": null,
 "id": "46003959",
-"ot": false
+"ot": false,
+"rink": "Naga-Waukee Ice Arena - Golf Road, Delafield, WI",
+"time": "7:00 PM"
 },
 "46003961": {
 "a": "9644972",
@@ -11735,7 +12733,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "46003961",
-"ot": false
+"ot": false,
+"rink": "The Ponds of Brookfield Ice Arena - Brookfield, wi",
+"time": "2:10 PM"
 },
 "46003965": {
 "a": "9644974",
@@ -11748,7 +12748,9 @@
 "h_name": "Fox Cities",
 "hg": null,
 "id": "46003965",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center - Main Rink",
+"time": "7:00 PM"
 },
 "46004049": {
 "a": "9645013",
@@ -11761,7 +12763,9 @@
 "h_name": "Fox Cities",
 "hg": null,
 "id": "46004049",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center - Main Rink",
+"time": "7:00 PM"
 },
 "46004301": {
 "a": "9644972",
@@ -11774,7 +12778,9 @@
 "h_name": "Marquette",
 "hg": null,
 "id": "46004301",
-"ot": false
+"ot": false,
+"rink": "Eble Park Ice Arena - Rink",
+"time": "4:45 PM"
 },
 "46004305": {
 "a": null,
@@ -11787,7 +12793,9 @@
 "h_name": "Fox Cities",
 "hg": null,
 "id": "46004305",
-"ot": false
+"ot": false,
+"rink": "TBD",
+"time": "7:00 PM"
 },
 "46004308": {
 "a": null,
@@ -11800,7 +12808,9 @@
 "h_name": "Fox Cities",
 "hg": null,
 "id": "46004308",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center - Main Rink",
+"time": "7:00 PM"
 },
 "46004311": {
 "a": null,
@@ -11813,7 +12823,9 @@
 "h_name": "Fox Cities",
 "hg": null,
 "id": "46004311",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center - Main Rink",
+"time": null
 },
 "46004317": {
 "a": "9645028",
@@ -11826,7 +12838,9 @@
 "h_name": "Fox Cities",
 "hg": null,
 "id": "46004317",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center - Main Rink",
+"time": "7:00 PM"
 },
 "46008096": {
 "a": "9645031",
@@ -11839,7 +12853,9 @@
 "h_name": "Wausau West",
 "hg": null,
 "id": "46008096",
-"ot": false
+"ot": false,
+"rink": "Wausau Youth Hockey",
+"time": "4:30 PM"
 },
 "46008098": {
 "a": "9645048",
@@ -11852,7 +12868,9 @@
 "h_name": "Amery",
 "hg": null,
 "id": "46008098",
-"ot": false
+"ot": false,
+"rink": "Amery Youth Hockey Association",
+"time": "7:00 PM"
 },
 "46008100": {
 "a": null,
@@ -11865,7 +12883,9 @@
 "h_name": "Amery",
 "hg": null,
 "id": "46008100",
-"ot": false
+"ot": false,
+"rink": "TBD",
+"time": "7:00 PM"
 },
 "46008101": {
 "a": null,
@@ -11878,7 +12898,9 @@
 "h_name": "Amery",
 "hg": null,
 "id": "46008101",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": null
 },
 "46008135": {
 "a": "9644971",
@@ -11996,7 +13018,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46008182",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center - Rink 3",
+"time": null
 },
 "46008184": {
 "a": "9644971",
@@ -12009,7 +13033,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46008184",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center - Rink 3",
+"time": null
 },
 "46008188": {
 "a": "9644998",
@@ -12022,7 +13048,9 @@
 "h_name": "Fond du Lac Springs",
 "hg": null,
 "id": "46008188",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center - Rink A",
+"time": "2:15 PM"
 },
 "46008191": {
 "a": "9644968",
@@ -12035,7 +13063,9 @@
 "h_name": "Fond du Lac Springs",
 "hg": null,
 "id": "46008191",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center - Rink A",
+"time": "5:00 PM"
 },
 "46008192": {
 "a": "9644971",
@@ -12048,7 +13078,9 @@
 "h_name": "Marquette",
 "hg": null,
 "id": "46008192",
-"ot": false
+"ot": false,
+"rink": "Eble Park Ice Arena - Rink",
+"time": null
 },
 "46008195": {
 "a": "9644976",
@@ -12061,7 +13093,9 @@
 "h_name": "Fond du Lac Springs",
 "hg": null,
 "id": "46008195",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center - Rink A",
+"time": "7:30 PM"
 },
 "46008197": {
 "a": "9645065",
@@ -12074,7 +13108,9 @@
 "h_name": "Fond du Lac Springs",
 "hg": null,
 "id": "46008197",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center - Rink B",
+"time": "7:30 PM"
 },
 "46008199": {
 "a": "9644971",
@@ -12087,7 +13123,9 @@
 "h_name": "Verona",
 "hg": null,
 "id": "46008199",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena - Main Rink",
+"time": "7:00 PM"
 },
 "46020242": {
 "a": "9645010",
@@ -12205,7 +13243,9 @@
 "h_name": "Whitefish Bay",
 "hg": null,
 "id": "46020260",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "4:00 PM"
 },
 "46020264": {
 "a": "9645010",
@@ -12218,7 +13258,9 @@
 "h_name": "Monroe",
 "hg": null,
 "id": "46020264",
-"ot": false
+"ot": false,
+"rink": "Stateline Ice & Community Expo",
+"time": "3:00 PM"
 },
 "46020268": {
 "a": "9645006",
@@ -12231,7 +13273,9 @@
 "h_name": "Whitefish Bay",
 "hg": null,
 "id": "46020268",
-"ot": false
+"ot": false,
+"rink": "MSOE Kern Center",
+"time": "6:00 PM"
 },
 "46020271": {
 "a": "9644978",
@@ -12244,7 +13288,9 @@
 "h_name": "Whitefish Bay",
 "hg": null,
 "id": "46020271",
-"ot": false
+"ot": false,
+"rink": "MSOE Kern Center",
+"time": "6:00 PM"
 },
 "46020276": {
 "a": "9645001",
@@ -12257,7 +13303,9 @@
 "h_name": "Whitefish Bay",
 "hg": null,
 "id": "46020276",
-"ot": false
+"ot": false,
+"rink": "MSOE Kern Center",
+"time": "8:00 PM"
 },
 "46020277": {
 "a": "9644979",
@@ -12270,7 +13318,9 @@
 "h_name": "Whitefish Bay",
 "hg": null,
 "id": "46020277",
-"ot": false
+"ot": false,
+"rink": "MSOE Kern Center",
+"time": "1:00 PM"
 },
 "46020280": {
 "a": "9645010",
@@ -12283,7 +13333,9 @@
 "h_name": "Madison West",
 "hg": null,
 "id": "46020280",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "12:00 PM"
 },
 "46020281": {
 "a": "9644963",
@@ -12296,7 +13348,9 @@
 "h_name": "Whitefish Bay",
 "hg": null,
 "id": "46020281",
-"ot": false
+"ot": false,
+"rink": "MSOE Kern Center",
+"time": "1:00 PM"
 },
 "46020523": {
 "a": "9645398",
@@ -12405,7 +13459,7 @@
 },
 "46020584": {
 "a": "9645398",
-"a_name": "Icebergs",
+"a_name": "Stoughton",
 "ag": null,
 "date": "2027-01-12",
 "final": false,
@@ -12414,7 +13468,9 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "46020584",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "7:00 PM"
 },
 "46020586": {
 "a": "9645433",
@@ -12424,10 +13480,12 @@
 "final": false,
 "g": "G",
 "h": "9645398",
-"h_name": "Icebergs",
+"h_name": "Stoughton",
 "hg": null,
 "id": "46020586",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "8:00 PM"
 },
 "46020587": {
 "a": "9645434",
@@ -12437,14 +13495,16 @@
 "final": false,
 "g": "G",
 "h": "9645398",
-"h_name": "Icebergs",
+"h_name": "Stoughton",
 "hg": null,
 "id": "46020587",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "1:00 PM"
 },
 "46020588": {
 "a": "9645398",
-"a_name": "Icebergs",
+"a_name": "Stoughton",
 "ag": null,
 "date": "2027-01-21",
 "final": false,
@@ -12453,20 +13513,24 @@
 "h_name": "Metro Lynx",
 "hg": null,
 "id": "46020588",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:30 PM"
 },
 "46020589": {
 "a": "9645398",
-"a_name": "Icebergs",
+"a_name": "Stoughton",
 "ag": null,
 "date": "2027-01-25",
 "final": false,
 "g": "G",
 "h": "9645401",
-"h_name": "Bluebirds",
+"h_name": "Janesville",
 "hg": null,
 "id": "46020589",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "46020591": {
 "a": "9645400",
@@ -12476,10 +13540,12 @@
 "final": false,
 "g": "G",
 "h": "9645398",
-"h_name": "Icebergs",
+"h_name": "Stoughton",
 "hg": null,
 "id": "46020591",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "7:15 PM"
 },
 "46020593": {
 "a": "9645397",
@@ -12489,14 +13555,16 @@
 "final": false,
 "g": "G",
 "h": "9645398",
-"h_name": "Icebergs",
+"h_name": "Stoughton",
 "hg": null,
 "id": "46020593",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "7:15 PM"
 },
 "46020596": {
 "a": "9645398",
-"a_name": "Icebergs",
+"a_name": "Stoughton",
 "ag": null,
 "date": "2027-02-06",
 "final": false,
@@ -12505,11 +13573,13 @@
 "h_name": "USM Wildcats",
 "hg": null,
 "id": "46020596",
-"ot": false
+"ot": false,
+"rink": "University School of Milwaukee",
+"time": "2:30 PM"
 },
 "46020598": {
 "a": "9645398",
-"a_name": "Icebergs",
+"a_name": "Stoughton",
 "ag": null,
 "date": "2027-02-09",
 "final": false,
@@ -12518,7 +13588,9 @@
 "h_name": "Badger Lightning",
 "hg": null,
 "id": "46020598",
-"ot": false
+"ot": false,
+"rink": "Pierce Park",
+"time": "7:00 PM"
 },
 "46021106": {
 "a": "x9534835",
@@ -12619,7 +13691,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "46021621",
-"ot": false
+"ot": false,
+"rink": "Milt Lunda Memorial Arena",
+"time": "7:00 PM"
 },
 "46021788": {
 "a": "x9534833",
@@ -12632,7 +13706,9 @@
 "h_name": "Coulee Region",
 "hg": null,
 "id": "46021788",
-"ot": false
+"ot": false,
+"rink": "Panther Den Ice Arena",
+"time": "1:00 PM"
 },
 "46021841": {
 "a": "9645433",
@@ -12645,7 +13721,9 @@
 "h_name": "Coulee Region",
 "hg": null,
 "id": "46021841",
-"ot": false
+"ot": false,
+"rink": "Panther Den Ice Arena / Gymnastics",
+"time": "7:00 PM"
 },
 "46021843": {
 "a": "9645440",
@@ -12658,7 +13736,9 @@
 "h_name": "Coulee Region",
 "hg": null,
 "id": "46021843",
-"ot": false
+"ot": false,
+"rink": "Superior Ice Arena",
+"time": "7:00 PM"
 },
 "46021845": {
 "a": "9645434",
@@ -12671,11 +13751,13 @@
 "h_name": "Coulee Region",
 "hg": null,
 "id": "46021845",
-"ot": false
+"ot": false,
+"rink": "Panther Den Ice Arena / Gymnastics",
+"time": "1:00 PM"
 },
 "46021963": {
 "a": "9645398",
-"a_name": "Icebergs",
+"a_name": "Stoughton",
 "ag": null,
 "date": "2027-02-12",
 "final": false,
@@ -12684,7 +13766,9 @@
 "h_name": "Coulee Region",
 "hg": null,
 "id": "46021963",
-"ot": false
+"ot": false,
+"rink": "Panther Den Ice Arena / Gymnastics",
+"time": "7:00 PM"
 },
 "46023004": {
 "a": "9645412",
@@ -12787,7 +13871,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "46023118",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": null
 },
 "46023124": {
 "a": null,
@@ -12800,7 +13886,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "46023124",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": null
 },
 "46023126": {
 "a": "9645431",
@@ -12813,7 +13901,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "46023126",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "2:00 PM"
 },
 "46023136": {
 "a": "9645431",
@@ -12826,7 +13916,9 @@
 "h_name": "Northland Pines",
 "hg": null,
 "id": "46023136",
-"ot": false
+"ot": false,
+"rink": "Antigo Ice Arena",
+"time": "7:00 PM"
 },
 "46023139": {
 "a": "9645431",
@@ -12839,7 +13931,9 @@
 "h_name": "Medford",
 "hg": null,
 "id": "46023139",
-"ot": false
+"ot": false,
+"rink": "Simek Recreation Center",
+"time": "7:00 PM"
 },
 "46023176": {
 "a": "9645431",
@@ -12852,7 +13946,9 @@
 "h_name": "Metro Lynx",
 "hg": null,
 "id": "46023176",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:30 PM"
 },
 "46023201": {
 "a": "9645434",
@@ -12865,7 +13961,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "46023201",
-"ot": false
+"ot": false,
+"rink": "Milt Lunda Memorial Arena",
+"time": "7:00 PM"
 },
 "46025432": {
 "a": "9645440",
@@ -12950,10 +14048,12 @@
 "final": false,
 "g": "G",
 "h": "9645401",
-"h_name": "Bluebirds",
+"h_name": "Janesville",
 "hg": null,
 "id": "46025685",
-"ot": false
+"ot": false,
+"rink": "Madison",
+"time": "1:15 PM"
 },
 "46025690": {
 "a": "9645440",
@@ -12966,7 +14066,9 @@
 "h_name": "Proctor/Hermantown",
 "hg": null,
 "id": "46025690",
-"ot": false
+"ot": false,
+"rink": "Aspirus St. Lukes Events Center",
+"time": "7:00 PM"
 },
 "46025696": {
 "a": "9645440",
@@ -12979,7 +14081,9 @@
 "h_name": "Cloquet/Esko",
 "hg": null,
 "id": "46025696",
-"ot": false
+"ot": false,
+"rink": "Northwoods Credit Union Arena",
+"time": "7:00 PM"
 },
 "46025704": {
 "a": "x9534940",
@@ -12992,7 +14096,9 @@
 "h_name": "Superior Spartans",
 "hg": null,
 "id": "46025704",
-"ot": false
+"ot": false,
+"rink": "Superior Ice Arena",
+"time": "7:00 PM"
 },
 "46025730": {
 "a": "9645431",
@@ -13005,7 +14111,9 @@
 "h_name": "Superior Spartans",
 "hg": null,
 "id": "46025730",
-"ot": false
+"ot": false,
+"rink": "Superior Ice Arena",
+"time": "2:00 PM"
 },
 "46025734": {
 "a": "9645440",
@@ -13018,7 +14126,9 @@
 "h_name": "Duluth",
 "hg": null,
 "id": "46025734",
-"ot": false
+"ot": false,
+"rink": "Duluth Heritage Sports Center",
+"time": "7:00 PM"
 },
 "46025739": {
 "a": "9645438",
@@ -13031,7 +14141,9 @@
 "h_name": "Superior Spartans",
 "hg": null,
 "id": "46025739",
-"ot": false
+"ot": false,
+"rink": "Superior Ice Arena",
+"time": "7:00 PM"
 },
 "46026019": {
 "a": "x9533594",
@@ -13132,7 +14244,9 @@
 "h_name": "Neenah/Hortonville/Menasha",
 "hg": null,
 "id": "46030462",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": "5:00 PM"
 },
 "46030470": {
 "a": "9645065",
@@ -13145,7 +14259,9 @@
 "h_name": "Neenah/Hortonville/Menasha",
 "hg": null,
 "id": "46030470",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": "7:00 PM"
 },
 "46030502": {
 "a": "9644974",
@@ -13158,7 +14274,9 @@
 "h_name": "Waupun",
 "hg": null,
 "id": "46030502",
-"ot": false
+"ot": false,
+"rink": "Waupun Ice Arena",
+"time": "7:00 PM"
 },
 "46030505": {
 "a": "9644975",
@@ -13171,7 +14289,9 @@
 "h_name": "Neenah/Hortonville/Menasha",
 "hg": null,
 "id": "46030505",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": "7:00 PM"
 },
 "46030536": {
 "a": "9644974",
@@ -13184,7 +14304,9 @@
 "h_name": "Arrowhead",
 "hg": null,
 "id": "46030536",
-"ot": false
+"ot": false,
+"rink": "Howard G. Mullett Ice Center",
+"time": "7:00 PM"
 },
 "46030542": {
 "a": "9644974",
@@ -13197,7 +14319,9 @@
 "h_name": "De Pere",
 "hg": null,
 "id": "46030542",
-"ot": false
+"ot": false,
+"rink": "De Pere Ice Arena",
+"time": "7:00 PM"
 },
 "46030543": {
 "a": null,
@@ -13210,7 +14334,9 @@
 "h_name": "Neenah/Hortonville/Menasha",
 "hg": null,
 "id": "46030543",
-"ot": false
+"ot": false,
+"rink": "TBD",
+"time": "7:00 PM"
 },
 "46030551": {
 "a": null,
@@ -13223,7 +14349,9 @@
 "h_name": "Neenah/Hortonville/Menasha",
 "hg": null,
 "id": "46030551",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": null
 },
 "46030584": {
 "a": null,
@@ -13236,7 +14364,9 @@
 "h_name": "Neenah/Hortonville/Menasha",
 "hg": null,
 "id": "46030584",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": null
 },
 "46030588": {
 "a": "9645055",
@@ -13249,7 +14379,9 @@
 "h_name": "Neenah/Hortonville/Menasha",
 "hg": null,
 "id": "46030588",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": "7:00 PM"
 },
 "46031737": {
 "a": "x9534833",
@@ -13334,10 +14466,12 @@
 "final": false,
 "g": "G",
 "h": "9645401",
-"h_name": "Bluebirds",
+"h_name": "Janesville",
 "hg": null,
 "id": "46034976",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "46034977": {
 "a": "9645396",
@@ -13350,7 +14484,9 @@
 "h_name": "Metro Lynx",
 "hg": null,
 "id": "46034977",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:30 PM"
 },
 "46034978": {
 "a": "9645434",
@@ -13363,7 +14499,9 @@
 "h_name": "Badger Lightning",
 "hg": null,
 "id": "46034978",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "5:00 PM"
 },
 "46034979": {
 "a": "9645433",
@@ -13376,7 +14514,9 @@
 "h_name": "Badger Lightning",
 "hg": null,
 "id": "46034979",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "4:00 PM"
 },
 "46034980": {
 "a": "9645396",
@@ -13389,11 +14529,13 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "46034980",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "7:00 PM"
 },
 "46034981": {
 "a": "9645401",
-"a_name": "Bluebirds",
+"a_name": "Janesville",
 "ag": null,
 "date": "2027-02-02",
 "final": false,
@@ -13402,7 +14544,9 @@
 "h_name": "Badger Lightning",
 "hg": null,
 "id": "46034981",
-"ot": false
+"ot": false,
+"rink": "Sauk Prairie Ice Arena",
+"time": "7:30 PM"
 },
 "46034982": {
 "a": "9645400",
@@ -13415,7 +14559,9 @@
 "h_name": "Badger Lightning",
 "hg": null,
 "id": "46034982",
-"ot": false
+"ot": false,
+"rink": "Sauk Prairie Ice Arena",
+"time": "7:30 PM"
 },
 "46034983": {
 "a": "9645425",
@@ -13428,7 +14574,9 @@
 "h_name": "Badger Lightning",
 "hg": null,
 "id": "46034983",
-"ot": false
+"ot": false,
+"rink": "Reedsburg Ice Arena",
+"time": "7:00 PM"
 },
 "46035468": {
 "a": "9644961",
@@ -13501,7 +14649,9 @@
 "h_name": "Stoughton",
 "hg": null,
 "id": "46035490",
-"ot": false
+"ot": false,
+"rink": "Mandt Community Center",
+"time": "7:15 PM"
 },
 "46035492": {
 "a": "9644959",
@@ -13514,7 +14664,9 @@
 "h_name": "Sauk Prairie",
 "hg": null,
 "id": "46035492",
-"ot": false
+"ot": false,
+"rink": "Sauk Prairie Ice Arena",
+"time": "7:30 PM"
 },
 "46035493": {
 "a": "9645047",
@@ -13527,7 +14679,9 @@
 "h_name": "Sauk Prairie",
 "hg": null,
 "id": "46035493",
-"ot": false
+"ot": false,
+"rink": "Sauk Prairie Ice Arena",
+"time": "7:30 PM"
 },
 "46035494": {
 "a": "9644961",
@@ -13540,7 +14694,9 @@
 "h_name": "Madison West",
 "hg": null,
 "id": "46035494",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:30 PM"
 },
 "46035495": {
 "a": "9644983",
@@ -13553,7 +14709,9 @@
 "h_name": "Sauk Prairie",
 "hg": null,
 "id": "46035495",
-"ot": false
+"ot": false,
+"rink": "Sauk Prairie Ice Arena",
+"time": "2:00 PM"
 },
 "46036517": {
 "a": null,
@@ -13566,7 +14724,9 @@
 "h_name": "Monona Grove",
 "hg": null,
 "id": "46036517",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": null
 },
 "46036518": {
 "a": null,
@@ -13579,7 +14739,9 @@
 "h_name": "Monona Grove",
 "hg": null,
 "id": "46036518",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": null
 },
 "46036557": {
 "a": "9645037",
@@ -13592,7 +14754,9 @@
 "h_name": "Rochester Lourdes",
 "hg": null,
 "id": "46036557",
-"ot": false
+"ot": false,
+"rink": "Graham Arena Complex",
+"time": "7:00 PM"
 },
 "46036740": {
 "a": "9645397",
@@ -13680,7 +14844,9 @@
 "h_name": "Superior Spartans",
 "hg": null,
 "id": "46036747",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "1:15 PM"
 },
 "46036748": {
 "a": "9645419",
@@ -13693,7 +14859,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "46036748",
-"ot": false
+"ot": false,
+"rink": "Wilson Ice Arena",
+"time": "7:00 PM"
 },
 "46036749": {
 "a": "9645417",
@@ -13706,11 +14874,13 @@
 "h_name": "Fox Cities Stars",
 "hg": null,
 "id": "46036749",
-"ot": false
+"ot": false,
+"rink": "Tri-County Ice Arena",
+"time": "8:00 PM"
 },
 "46036770": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2027-01-20",
 "final": false,
@@ -13719,7 +14889,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "46036770",
-"ot": false
+"ot": false,
+"rink": "The Ponds of Brookfield Ice Arena",
+"time": "6:50 PM"
 },
 "46036771": {
 "a": "9645417",
@@ -13732,7 +14904,9 @@
 "h_name": "Arrowhead",
 "hg": null,
 "id": "46036771",
-"ot": false
+"ot": false,
+"rink": "Howard G. Mullett Ice Center - Main Rink",
+"time": "7:00 PM"
 },
 "46036778": {
 "a": "9645417",
@@ -13745,7 +14919,9 @@
 "h_name": "USM Wildcats",
 "hg": null,
 "id": "46036778",
-"ot": false
+"ot": false,
+"rink": "Uihlein Ice Arena",
+"time": "7:00 PM"
 },
 "46036786": {
 "a": "9645411",
@@ -13758,7 +14934,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "46036786",
-"ot": false
+"ot": false,
+"rink": "The Ponds of Brookfield Ice Arena",
+"time": "7:00 PM"
 },
 "46036788": {
 "a": "9645417",
@@ -13768,10 +14946,12 @@
 "final": false,
 "g": "G",
 "h": "9645401",
-"h_name": "Bluebirds",
+"h_name": "Janesville",
 "hg": null,
 "id": "46036788",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "46036928": {
 "a": "9644983",
@@ -13889,7 +15069,9 @@
 "h_name": "Kenosha",
 "hg": null,
 "id": "46036948",
-"ot": false
+"ot": false,
+"rink": "Pleasant Prairie RecPlex",
+"time": "4:15 PM"
 },
 "46036965": {
 "a": "9644979",
@@ -13902,7 +15084,9 @@
 "h_name": "Oregon",
 "hg": null,
 "id": "46036965",
-"ot": false
+"ot": false,
+"rink": "Oregon Ice Arena",
+"time": "7:00 PM"
 },
 "46036967": {
 "a": "9644959",
@@ -13915,7 +15099,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46036967",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": null
 },
 "46036968": {
 "a": "9644959",
@@ -13928,7 +15114,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46036968",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": null
 },
 "46036969": {
 "a": "9644959",
@@ -13941,7 +15129,9 @@
 "h_name": "Marquette",
 "hg": null,
 "id": "46036969",
-"ot": false
+"ot": false,
+"rink": "Eble Park Ice Arena",
+"time": "7:00 PM"
 },
 "46039273": {
 "a": "9645014",
@@ -14059,7 +15249,9 @@
 "h_name": "De Pere",
 "hg": null,
 "id": "46039306",
-"ot": false
+"ot": false,
+"rink": "De Pere Ice Arena",
+"time": "8:00 PM"
 },
 "46039309": {
 "a": null,
@@ -14072,7 +15264,9 @@
 "h_name": "De Pere",
 "hg": null,
 "id": "46039309",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": null
 },
 "46039314": {
 "a": null,
@@ -14085,7 +15279,9 @@
 "h_name": "De Pere",
 "hg": null,
 "id": "46039314",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": null
 },
 "46039319": {
 "a": "9645065",
@@ -14098,7 +15294,9 @@
 "h_name": "De Pere",
 "hg": null,
 "id": "46039319",
-"ot": false
+"ot": false,
+"rink": "De Pere Ice Arena",
+"time": "8:00 PM"
 },
 "46039323": {
 "a": "9645094",
@@ -14111,7 +15309,9 @@
 "h_name": "De Pere",
 "hg": null,
 "id": "46039323",
-"ot": false
+"ot": false,
+"rink": "De Pere Ice Arena",
+"time": "6:00 PM"
 },
 "46039326": {
 "a": "9645004",
@@ -14124,7 +15324,9 @@
 "h_name": "De Pere",
 "hg": null,
 "id": "46039326",
-"ot": false
+"ot": false,
+"rink": "De Pere Ice Arena",
+"time": "8:00 PM"
 },
 "46039331": {
 "a": "9645006",
@@ -14137,7 +15339,9 @@
 "h_name": "De Pere",
 "hg": null,
 "id": "46039331",
-"ot": false
+"ot": false,
+"rink": "De Pere Ice Arena",
+"time": null
 },
 "46039336": {
 "a": "9645016",
@@ -14150,7 +15354,9 @@
 "h_name": "De Pere",
 "hg": null,
 "id": "46039336",
-"ot": false
+"ot": false,
+"rink": "De Pere Ice Arena",
+"time": "8:00 PM"
 },
 "46040173": {
 "a": "9644960",
@@ -14238,7 +15444,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46040235",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": null
 },
 "46040239": {
 "a": "9645046",
@@ -14251,7 +15459,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46040239",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": null
 },
 "46040245": {
 "a": "9645046",
@@ -14264,7 +15474,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "46040245",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "7:00 PM"
 },
 "46040251": {
 "a": "9645046",
@@ -14277,7 +15489,9 @@
 "h_name": "South Central",
 "hg": null,
 "id": "46040251",
-"ot": false
+"ot": false,
+"rink": "LEGACY20 Arena at DeForest Yards",
+"time": "7:30 PM"
 },
 "46040256": {
 "a": "9645048",
@@ -14290,7 +15504,9 @@
 "h_name": "Tomah/Sparta",
 "hg": null,
 "id": "46040256",
-"ot": false
+"ot": false,
+"rink": "Sparta Youth Hockey",
+"time": "7:00 PM"
 },
 "46040259": {
 "a": "9645047",
@@ -14303,7 +15519,9 @@
 "h_name": "Tomah/Sparta",
 "hg": null,
 "id": "46040259",
-"ot": false
+"ot": false,
+"rink": "Sparta Youth Hockey",
+"time": "7:00 PM"
 },
 "46040262": {
 "a": "9645046",
@@ -14316,7 +15534,9 @@
 "h_name": "Marshfield",
 "hg": null,
 "id": "46040262",
-"ot": false
+"ot": false,
+"rink": "Marshfield Youth Hockey Association",
+"time": "7:00 PM"
 },
 "46040297": {
 "a": "x9533629",
@@ -14329,7 +15549,9 @@
 "h_name": "Tomah/Sparta",
 "hg": null,
 "id": "46040297",
-"ot": false
+"ot": false,
+"rink": "Tomah Ice Center",
+"time": "7:00 PM"
 },
 "46041186": {
 "a": "9645034",
@@ -14385,7 +15607,9 @@
 "h_name": "Robbinsdale Armstrong/Cooper",
 "hg": null,
 "id": "46041254",
-"ot": false
+"ot": false,
+"rink": "Rocket Red Nose Classic",
+"time": "7:00 PM"
 },
 "46041333": {
 "a": "9645409",
@@ -14398,7 +15622,9 @@
 "h_name": "Shakopee",
 "hg": null,
 "id": "46041333",
-"ot": false
+"ot": false,
+"rink": "St. Croix Valley Recreation Center",
+"time": "12:30 PM"
 },
 "46041335": {
 "a": "x9664648",
@@ -14531,7 +15757,9 @@
 "h_name": "Stillwater",
 "hg": null,
 "id": "46041363",
-"ot": false
+"ot": false,
+"rink": "St. Croix Valley Recreation Center",
+"time": "3:00 PM"
 },
 "46041372": {
 "a": "x9534903",
@@ -14544,7 +15772,9 @@
 "h_name": "Hayward Co-Op",
 "hg": null,
 "id": "46041372",
-"ot": false
+"ot": false,
+"rink": "Hayward Sports Center",
+"time": "7:00 PM"
 },
 "46041379": {
 "a": "x9535036",
@@ -14557,7 +15787,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "46041379",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "7:00 PM"
 },
 "46041384": {
 "a": "x9534942",
@@ -14570,7 +15802,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "46041384",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "7:30 PM"
 },
 "46041390": {
 "a": "9645407",
@@ -14583,7 +15817,9 @@
 "h_name": "Chisago Lakes",
 "hg": null,
 "id": "46041390",
-"ot": false
+"ot": false,
+"rink": "Chisago Lakes Ice Arena",
+"time": "2:00 PM"
 },
 "46041394": {
 "a": "x9534835",
@@ -14593,10 +15829,12 @@
 "final": false,
 "g": "G",
 "h": "9645427",
-"h_name": "Warbirds",
+"h_name": "Fond du Lac",
 "hg": null,
 "id": "46041394",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center",
+"time": "5:00 PM"
 },
 "46041396": {
 "a": "9645407",
@@ -14609,7 +15847,9 @@
 "h_name": "Rochester Century/JM",
 "hg": null,
 "id": "46041396",
-"ot": false
+"ot": false,
+"rink": "Rochester Graham Arena",
+"time": "7:00 PM"
 },
 "46041399": {
 "a": "x9534936",
@@ -14622,7 +15862,9 @@
 "h_name": "Hayward Co-Op",
 "hg": null,
 "id": "46041399",
-"ot": false
+"ot": false,
+"rink": "Hayward Sports Center",
+"time": "2:00 PM"
 },
 "46041402": {
 "a": "9645407",
@@ -14635,7 +15877,9 @@
 "h_name": "Rochester Mayo",
 "hg": null,
 "id": "46041402",
-"ot": false
+"ot": false,
+"rink": "Rochester Graham Arena",
+"time": "5:00 PM"
 },
 "46041405": {
 "a": "9645407",
@@ -14648,7 +15892,9 @@
 "h_name": "Mounds View/Irondale",
 "hg": null,
 "id": "46041405",
-"ot": false
+"ot": false,
+"rink": "National Sports Center",
+"time": "7:30 PM"
 },
 "46041407": {
 "a": "9645440",
@@ -14763,14 +16009,16 @@
 "final": false,
 "g": "G",
 "h": "9645401",
-"h_name": "Bluebirds",
+"h_name": "Janesville",
 "hg": null,
 "id": "46042252",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": null
 },
 "46042255": {
 "a": "9645401",
-"a_name": "Bluebirds",
+"a_name": "Janesville",
 "ag": null,
 "date": "2027-01-11",
 "final": false,
@@ -14779,7 +16027,9 @@
 "h_name": "Beaver Dam",
 "hg": null,
 "id": "46042255",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "7:00 PM"
 },
 "46042256": {
 "a": "9645400",
@@ -14789,10 +16039,12 @@
 "final": false,
 "g": "G",
 "h": "9645401",
-"h_name": "Bluebirds",
+"h_name": "Janesville",
 "hg": null,
 "id": "46042256",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "46042259": {
 "a": "9645397",
@@ -14802,14 +16054,16 @@
 "final": false,
 "g": "G",
 "h": "9645401",
-"h_name": "Bluebirds",
+"h_name": "Janesville",
 "hg": null,
 "id": "46042259",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "5:00 PM"
 },
 "46042260": {
 "a": "9645401",
-"a_name": "Bluebirds",
+"a_name": "Janesville",
 "ag": null,
 "date": "2027-01-29",
 "final": false,
@@ -14818,11 +16072,13 @@
 "h_name": "Northland Pines",
 "hg": null,
 "id": "46042260",
-"ot": false
+"ot": false,
+"rink": "Rhinelander Ice Arena",
+"time": "5:00 PM"
 },
 "46042262": {
 "a": "9645401",
-"a_name": "Bluebirds",
+"a_name": "Janesville",
 "ag": null,
 "date": "2027-02-08",
 "final": false,
@@ -14831,7 +16087,9 @@
 "h_name": "Metro Lynx",
 "hg": null,
 "id": "46042262",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:00 PM"
 },
 "46042265": {
 "a": "9645425",
@@ -14859,7 +16117,9 @@
 "h_name": "Arrowhead",
 "hg": null,
 "id": "46042407",
-"ot": false
+"ot": false,
+"rink": "Howard G. Mullett Ice Center - Main Rink",
+"time": "7:30 PM"
 },
 "46042411": {
 "a": "9645412",
@@ -14872,11 +16132,13 @@
 "h_name": "Arrowhead",
 "hg": null,
 "id": "46042411",
-"ot": false
+"ot": false,
+"rink": "Howard G. Mullett Ice Center - Main Rink",
+"time": "7:00 PM"
 },
 "46042412": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2027-01-19",
 "final": false,
@@ -14885,7 +16147,9 @@
 "h_name": "Arrowhead",
 "hg": null,
 "id": "46042412",
-"ot": false
+"ot": false,
+"rink": "Howard G. Mullett Ice Center - Main Rink",
+"time": "7:00 PM"
 },
 "46042417": {
 "a": "9645425",
@@ -14898,7 +16162,9 @@
 "h_name": "Arrowhead",
 "hg": null,
 "id": "46042417",
-"ot": false
+"ot": false,
+"rink": "Howard G. Mullett Ice Center - Main Rink",
+"time": "7:00 PM"
 },
 "46042418": {
 "a": "9644968",
@@ -14971,7 +16237,9 @@
 "h_name": "USM Wildcats",
 "hg": null,
 "id": "46042424",
-"ot": false
+"ot": false,
+"rink": "Uihlein Ice Arena - Main Rink",
+"time": "7:00 PM"
 },
 "46042428": {
 "a": "9644976",
@@ -14984,7 +16252,9 @@
 "h_name": "Cedarburg",
 "hg": null,
 "id": "46042428",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "7:00 PM"
 },
 "46042429": {
 "a": "9645411",
@@ -14997,7 +16267,9 @@
 "h_name": "Fox Cities Stars",
 "hg": null,
 "id": "46042429",
-"ot": false
+"ot": false,
+"rink": "Tri-County Ice Arena",
+"time": "8:00 PM"
 },
 "46042433": {
 "a": "9644976",
@@ -15010,7 +16282,9 @@
 "h_name": "Fond du Lac",
 "hg": null,
 "id": "46042433",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center",
+"time": "1:30 PM"
 },
 "46042443": {
 "a": "9644976",
@@ -15023,7 +16297,9 @@
 "h_name": "South Central",
 "hg": null,
 "id": "46042443",
-"ot": false
+"ot": false,
+"rink": "LEGACY20 Arena at DeForest Yards",
+"time": "7:30 PM"
 },
 "46042681": {
 "a": "9644956",
@@ -15096,7 +16372,9 @@
 "h_name": "Monroe",
 "hg": null,
 "id": "46042734",
-"ot": false
+"ot": false,
+"rink": "Stateline Ice & Community Expo",
+"time": "3:00 PM"
 },
 "46042747": {
 "a": "9644956",
@@ -15109,7 +16387,9 @@
 "h_name": "South Central",
 "hg": null,
 "id": "46042747",
-"ot": false
+"ot": false,
+"rink": "LEGACY20 Arena at DeForest Yards",
+"time": "9:00 AM"
 },
 "46042751": {
 "a": "9644978",
@@ -15122,7 +16402,9 @@
 "h_name": "Monroe",
 "hg": null,
 "id": "46042751",
-"ot": false
+"ot": false,
+"rink": "Stateline Ice & Community Expo",
+"time": "7:00 PM"
 },
 "46042755": {
 "a": "9644956",
@@ -15135,7 +16417,9 @@
 "h_name": "Janesville",
 "hg": null,
 "id": "46042755",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "46042761": {
 "a": "9644956",
@@ -15148,7 +16432,9 @@
 "h_name": "Beloit Memorial",
 "hg": null,
 "id": "46042761",
-"ot": false
+"ot": false,
+"rink": "Telfer Pavilion & Edwards Ice Arena",
+"time": "3:00 PM"
 },
 "46042764": {
 "a": "9645419",
@@ -15236,7 +16522,9 @@
 "h_name": "Middleton",
 "hg": null,
 "id": "46044956",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": null
 },
 "46044964": {
 "a": null,
@@ -15249,7 +16537,9 @@
 "h_name": "Middleton",
 "hg": null,
 "id": "46044964",
-"ot": false
+"ot": false,
+"rink": "Poppy Waterman Ice Arena",
+"time": null
 },
 "46044966": {
 "a": "9644978",
@@ -15262,7 +16552,9 @@
 "h_name": "Middleton",
 "hg": null,
 "id": "46044966",
-"ot": false
+"ot": false,
+"rink": "Bob Suter's LEGACY20 Arena Middleton",
+"time": "7:45 PM"
 },
 "46044977": {
 "a": "9644985",
@@ -15275,7 +16567,9 @@
 "h_name": "Middleton",
 "hg": null,
 "id": "46044977",
-"ot": false
+"ot": false,
+"rink": "Bob Suter's LEGACY20 Arena Middleton",
+"time": "7:45 PM"
 },
 "46044979": {
 "a": "9644983",
@@ -15288,7 +16582,9 @@
 "h_name": "Janesville",
 "hg": null,
 "id": "46044979",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:30 PM"
 },
 "46044981": {
 "a": "9644961",
@@ -15301,7 +16597,9 @@
 "h_name": "Milton",
 "hg": null,
 "id": "46044981",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "5:00 PM"
 },
 "46044982": {
 "a": "9644983",
@@ -15314,7 +16612,9 @@
 "h_name": "University School",
 "hg": null,
 "id": "46044982",
-"ot": false
+"ot": false,
+"rink": "Uihlein Ice Arena",
+"time": "7:00 PM"
 },
 "46044984": {
 "a": "9644955",
@@ -15327,7 +16627,9 @@
 "h_name": "Marshfield",
 "hg": null,
 "id": "46044984",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "5:00 PM"
 },
 "46044986": {
 "a": "9644983",
@@ -15340,7 +16642,9 @@
 "h_name": "Madison Memorial",
 "hg": null,
 "id": "46044986",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:45 PM"
 },
 "46044988": {
 "a": "9644983",
@@ -15353,7 +16657,9 @@
 "h_name": "South Central",
 "hg": null,
 "id": "46044988",
-"ot": false
+"ot": false,
+"rink": "LEGACY20 Arena at DeForest Yards",
+"time": "7:30 PM"
 },
 "46044989": {
 "a": "9644984",
@@ -15366,7 +16672,9 @@
 "h_name": "Middleton",
 "hg": null,
 "id": "46044989",
-"ot": false
+"ot": false,
+"rink": "Bob Suter's Legacy20 Arena Middleton - Main",
+"time": "7:45 PM"
 },
 "46044993": {
 "a": "9644998",
@@ -15379,7 +16687,9 @@
 "h_name": "Middleton",
 "hg": null,
 "id": "46044993",
-"ot": false
+"ot": false,
+"rink": "Bob Suter's LEGACY20 Arena Middleton",
+"time": "7:45 PM"
 },
 "46044997": {
 "a": "9644978",
@@ -15392,7 +16702,9 @@
 "h_name": "Middleton",
 "hg": null,
 "id": "46044997",
-"ot": false
+"ot": false,
+"rink": "Telfer Pavilion & Edwards Ice Arena",
+"time": "7:30 PM"
 },
 "46046720": {
 "a": "9645397",
@@ -15510,7 +16822,9 @@
 "h_name": "Madison West",
 "hg": null,
 "id": "46047747",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:30 PM"
 },
 "46047748": {
 "a": "9644978",
@@ -15523,7 +16837,9 @@
 "h_name": "Sun Prairie",
 "hg": null,
 "id": "46047748",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena - Cardinal Rink",
+"time": "7:30 PM"
 },
 "46047749": {
 "a": "9644962",
@@ -15536,7 +16852,9 @@
 "h_name": "Beloit Memorial",
 "hg": null,
 "id": "46047749",
-"ot": false
+"ot": false,
+"rink": "Telfer Pavilion & Edwards Ice Arena",
+"time": "7:00 PM"
 },
 "46047750": {
 "a": "9644985",
@@ -15549,7 +16867,9 @@
 "h_name": "Beloit Memorial",
 "hg": null,
 "id": "46047750",
-"ot": false
+"ot": false,
+"rink": "Telfer Pavilion & Edwards Ice Arena",
+"time": "7:00 PM"
 },
 "46047751": {
 "a": "9644978",
@@ -15562,7 +16882,9 @@
 "h_name": "Janesville",
 "hg": null,
 "id": "46047751",
-"ot": false
+"ot": false,
+"rink": "Woodman's Sports & Convention Center",
+"time": "7:00 PM"
 },
 "46047752": {
 "a": "9644978",
@@ -15575,7 +16897,9 @@
 "h_name": "Madison West",
 "hg": null,
 "id": "46047752",
-"ot": false
+"ot": false,
+"rink": "Telfer Pavilion & Edwards Ice Arena",
+"time": "7:00 PM"
 },
 "46048294": {
 "a": "9645400",
@@ -15648,7 +16972,9 @@
 "h_name": "USM Wildcats",
 "hg": null,
 "id": "46048299",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "5:00 PM"
 },
 "46048300": {
 "a": "9645400",
@@ -15661,7 +16987,9 @@
 "h_name": "USM Wildcats",
 "hg": null,
 "id": "46048300",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:00 PM"
 },
 "46048302": {
 "a": "9645412",
@@ -15674,11 +17002,13 @@
 "h_name": "USM Wildcats",
 "hg": null,
 "id": "46048302",
-"ot": false
+"ot": false,
+"rink": "Uihlein Ice Arena",
+"time": "7:00 PM"
 },
 "46048304": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2027-01-14",
 "final": false,
@@ -15687,7 +17017,9 @@
 "h_name": "USM Wildcats",
 "hg": null,
 "id": "46048304",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center",
+"time": "7:00 PM"
 },
 "46048306": {
 "a": "9645425",
@@ -15700,7 +17032,9 @@
 "h_name": "Fox Cities Stars",
 "hg": null,
 "id": "46048306",
-"ot": false
+"ot": false,
+"rink": "Tri-County Ice Arena",
+"time": "8:00 PM"
 },
 "46048377": {
 "a": "9645028",
@@ -15784,7 +17118,9 @@
 "h_name": "Tomahawk",
 "hg": null,
 "id": "46048535",
-"ot": false
+"ot": false,
+"rink": "SARA Park",
+"time": "2:00 PM"
 },
 "46048536": {
 "a": "9645036",
@@ -15797,7 +17133,9 @@
 "h_name": "Tomahawk",
 "hg": null,
 "id": "46048536",
-"ot": false
+"ot": false,
+"rink": "SARA Park",
+"time": "7:00 PM"
 },
 "46048537": {
 "a": "9645028",
@@ -15821,11 +17159,13 @@
 "date": "2026-12-29",
 "final": false,
 "g": "B",
-"h": null,
-"h_name": "TBD",
+"h": "9645003",
+"h_name": "Muskego",
 "hg": null,
 "id": "46048542",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": "11:30 AM"
 },
 "46048543": {
 "a": "9645028",
@@ -15851,7 +17191,9 @@
 "h_name": "Wausau West",
 "hg": null,
 "id": "46048558",
-"ot": false
+"ot": false,
+"rink": "Marathon County Ice Arena",
+"time": "7:00 PM"
 },
 "46048560": {
 "a": null,
@@ -15864,7 +17206,9 @@
 "h_name": "Tomahawk",
 "hg": null,
 "id": "46048560",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46048562": {
 "a": null,
@@ -15877,7 +17221,9 @@
 "h_name": "Tomahawk",
 "hg": null,
 "id": "46048562",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46048564": {
 "a": null,
@@ -15890,7 +17236,9 @@
 "h_name": "Tomahawk",
 "hg": null,
 "id": "46048564",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46048740": {
 "a": "9645427",
@@ -15933,7 +17281,9 @@
 "h_name": "Fox Cities Stars",
 "hg": null,
 "id": "46048746",
-"ot": false
+"ot": false,
+"rink": "Tri-County Ice Arena",
+"time": "8:00 PM"
 },
 "46048762": {
 "a": "9645419",
@@ -15943,10 +17293,12 @@
 "final": false,
 "g": "G",
 "h": "9645427",
-"h_name": "Warbirds",
+"h_name": "Fond du Lac",
 "hg": null,
 "id": "46048762",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center",
+"time": "7:00 PM"
 },
 "46048775": {
 "a": "9645419",
@@ -15959,7 +17311,9 @@
 "h_name": "Hayward Co-Op",
 "hg": null,
 "id": "46048775",
-"ot": false
+"ot": false,
+"rink": "Hayward Sport Center",
+"time": "7:00 PM"
 },
 "46048779": {
 "a": "9645397",
@@ -15972,7 +17326,9 @@
 "h_name": "Fox Cities Stars",
 "hg": null,
 "id": "46048779",
-"ot": false
+"ot": false,
+"rink": "Tri-County Ice Arena",
+"time": "5:00 PM"
 },
 "46049228": {
 "a": "9645419",
@@ -16090,7 +17446,9 @@
 "h_name": "Spooner",
 "hg": null,
 "id": "46051158",
-"ot": false
+"ot": false,
+"rink": "301 Walnut St - Spooner Civic Center",
+"time": "6:00 PM"
 },
 "46051159": {
 "a": "9645038",
@@ -16103,7 +17461,9 @@
 "h_name": "Northwest Icemen",
 "hg": null,
 "id": "46051159",
-"ot": false
+"ot": false,
+"rink": "Barron Ice Arena - Main Rink",
+"time": "7:00 PM"
 },
 "46051160": {
 "a": "9644995",
@@ -16116,7 +17476,9 @@
 "h_name": "Spooner",
 "hg": null,
 "id": "46051160",
-"ot": false
+"ot": false,
+"rink": "301 Walnut St - Spooner Civic Center",
+"time": "7:00 PM"
 },
 "46051161": {
 "a": "9645038",
@@ -16129,7 +17491,9 @@
 "h_name": "WSFLG",
 "hg": null,
 "id": "46051161",
-"ot": false
+"ot": false,
+"rink": "24185 1st Ave - Lodge Center Arena",
+"time": "7:00 PM"
 },
 "46051162": {
 "a": "9645038",
@@ -16142,7 +17506,9 @@
 "h_name": "Regis/Altoona/McDonell",
 "hg": null,
 "id": "46051162",
-"ot": false
+"ot": false,
+"rink": "Altoona Sports Center - Main Rink",
+"time": "7:00 PM"
 },
 "46051163": {
 "a": "9645047",
@@ -16155,33 +17521,39 @@
 "h_name": "Spooner",
 "hg": null,
 "id": "46051163",
-"ot": false
+"ot": false,
+"rink": "301 Walnut St - Spooner Civic Center",
+"time": "1:00 PM"
 },
 "46051190": {
-"a": "9645038",
-"a_name": "Spooner",
+"a": "9644993",
+"a_name": "Menomonie",
 "ag": null,
 "date": "2026-12-29",
 "final": false,
 "g": "B",
-"h": null,
-"h_name": "TBD @ Menomonie Tourney",
+"h": "9645038",
+"h_name": "Spooner",
 "hg": null,
 "id": "46051190",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center - Main Rink",
+"time": "5:00 PM"
 },
 "46051191": {
-"a": "9645038",
-"a_name": "Spooner",
+"a": "9645044",
+"a_name": "Black River Falls",
 "ag": null,
 "date": "2026-12-30",
 "final": false,
 "g": "B",
-"h": null,
-"h_name": "TBD @ Menomonie Tourney",
+"h": "9645038",
+"h_name": "Spooner",
 "hg": null,
 "id": "46051191",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center - Main Rink",
+"time": "1:00 PM"
 },
 "46051192": {
 "a": "9645038",
@@ -16194,7 +17566,9 @@
 "h_name": "TBD- MBC Tourney Game 1",
 "hg": null,
 "id": "46051192",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46051193": {
 "a": null,
@@ -16207,7 +17581,9 @@
 "h_name": "Spooner",
 "hg": null,
 "id": "46051193",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": "12:00 AM"
 },
 "46051846": {
 "a": "9645397",
@@ -16250,7 +17626,9 @@
 "h_name": "Metro Lynx",
 "hg": null,
 "id": "46051851",
-"ot": false
+"ot": false,
+"rink": "Beaver Dam High School",
+"time": "7:00 PM"
 },
 "46051867": {
 "a": "9645403",
@@ -16278,7 +17656,9 @@
 "h_name": "Metro Lynx",
 "hg": null,
 "id": "46051868",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:30 PM"
 },
 "46051976": {
 "a": "9645435",
@@ -16321,7 +17701,9 @@
 "h_name": "Eau Claire Memorial",
 "hg": null,
 "id": "46052074",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center",
+"time": "7:00 PM"
 },
 "46052075": {
 "a": "9644990",
@@ -16334,7 +17716,9 @@
 "h_name": "Rice Lake",
 "hg": null,
 "id": "46052075",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46052076": {
 "a": "9644987",
@@ -16347,7 +17731,9 @@
 "h_name": "Eau Claire Memorial",
 "hg": null,
 "id": "46052076",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:30 PM"
 },
 "46052078": {
 "a": "9644995",
@@ -16360,7 +17746,9 @@
 "h_name": "Eau Claire Memorial",
 "hg": null,
 "id": "46052078",
-"ot": false
+"ot": false,
+"rink": "Hobbs Municipal Ice Center",
+"time": "7:00 PM"
 },
 "46052421": {
 "a": "9645055",
@@ -16433,7 +17821,9 @@
 "h_name": "Marshfield",
 "hg": null,
 "id": "46052435",
-"ot": false
+"ot": false,
+"rink": "Marshfield Area Ice Arena",
+"time": "7:00 PM"
 },
 "46052437": {
 "a": null,
@@ -16446,7 +17836,9 @@
 "h_name": "Wausau West",
 "hg": null,
 "id": "46052437",
-"ot": false
+"ot": false,
+"rink": "1201 Stewart Avenue",
+"time": null
 },
 "46052439": {
 "a": null,
@@ -16459,7 +17851,9 @@
 "h_name": "Wausau West",
 "hg": null,
 "id": "46052439",
-"ot": false
+"ot": false,
+"rink": "1201 Stewart Avenue",
+"time": null
 },
 "46052442": {
 "a": "9645056",
@@ -16472,7 +17866,9 @@
 "h_name": "Wausau West",
 "hg": null,
 "id": "46052442",
-"ot": false
+"ot": false,
+"rink": "1201 Stewart Avenue",
+"time": "7:00 PM"
 },
 "46052443": {
 "a": "9645051",
@@ -16485,7 +17881,9 @@
 "h_name": "Wausau West",
 "hg": null,
 "id": "46052443",
-"ot": false
+"ot": false,
+"rink": "1201 Stewart Avenue",
+"time": "1:45 PM"
 },
 "46052448": {
 "a": "9644985",
@@ -16543,7 +17941,9 @@
 "h_name": "Madison West",
 "hg": null,
 "id": "46052471",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "7:00 PM"
 },
 "46052473": {
 "a": "9644984",
@@ -16556,7 +17956,9 @@
 "h_name": "Verona",
 "hg": null,
 "id": "46052473",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena - Main Rink",
+"time": "7:00 PM"
 },
 "46052476": {
 "a": "9644982",
@@ -16569,7 +17971,9 @@
 "h_name": "Verona",
 "hg": null,
 "id": "46052476",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:00 PM"
 },
 "46052477": {
 "a": "9644979",
@@ -16582,7 +17986,9 @@
 "h_name": "Verona",
 "hg": null,
 "id": "46052477",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "7:00 PM"
 },
 "46052481": {
 "a": "9644985",
@@ -16595,20 +18001,24 @@
 "h_name": "University School",
 "hg": null,
 "id": "46052481",
-"ot": false
+"ot": false,
+"rink": "Uihlein Ice Arena",
+"time": "2:30 PM"
 },
 "46052484": {
-"a": "9644985",
-"a_name": "Verona",
+"a": "9645055",
+"a_name": "Wausau West",
 "ag": null,
 "date": "2026-12-30",
 "final": false,
 "g": "B",
-"h": null,
-"h_name": "TBD",
+"h": "9644985",
+"h_name": "Verona",
 "hg": null,
 "id": "46052484",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "5:00 PM"
 },
 "46052486": {
 "a": "9644990",
@@ -16626,17 +18036,19 @@
 "time": "7:30 PM"
 },
 "46052487": {
-"a": "9644985",
-"a_name": "Verona",
+"a": "9644987",
+"a_name": "Chippewa Falls",
 "ag": null,
 "date": "2026-12-29",
 "final": false,
 "g": "B",
-"h": null,
-"h_name": "TBD",
+"h": "9644985",
+"h_name": "Verona",
 "hg": null,
 "id": "46052487",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "12:30 PM"
 },
 "46054540": {
 "a": "9644984",
@@ -16709,7 +18121,9 @@
 "h_name": "Janesville",
 "hg": null,
 "id": "46054579",
-"ot": false
+"ot": false,
+"rink": "Naga-Waukee Ice Arena - Golf Road, Delafield, WI",
+"time": "4:30 PM"
 },
 "46054582": {
 "a": "9644979",
@@ -16722,7 +18136,9 @@
 "h_name": "Sun Prairie",
 "hg": null,
 "id": "46054582",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena - Cardinal Rink",
+"time": "7:30 PM"
 },
 "46054592": {
 "a": null,
@@ -16735,7 +18151,9 @@
 "h_name": "Sun Prairie",
 "hg": null,
 "id": "46054592",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena - Cardinal Rink",
+"time": null
 },
 "46054595": {
 "a": null,
@@ -16748,7 +18166,9 @@
 "h_name": "Sun Prairie",
 "hg": null,
 "id": "46054595",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena - Cardinal Rink",
+"time": null
 },
 "46054600": {
 "a": "9644982",
@@ -16761,7 +18181,9 @@
 "h_name": "Sun Prairie",
 "hg": null,
 "id": "46054600",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena - Cardinal Rink",
+"time": "8:00 PM"
 },
 "46056005": {
 "a": "9645029",
@@ -16849,7 +18271,9 @@
 "h_name": "Northland Pines",
 "hg": null,
 "id": "46056010",
-"ot": false
+"ot": false,
+"rink": "Eagle River",
+"time": "7:00 PM"
 },
 "46056011": {
 "a": null,
@@ -16862,7 +18286,9 @@
 "h_name": "Waupaca",
 "hg": null,
 "id": "46056011",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46056012": {
 "a": "9645029",
@@ -16875,7 +18301,9 @@
 "h_name": "East Merrill",
 "hg": null,
 "id": "46056012",
-"ot": false
+"ot": false,
+"rink": "Merrill",
+"time": "7:00 PM"
 },
 "46056013": {
 "a": "9645029",
@@ -16888,7 +18316,9 @@
 "h_name": "Stoughton",
 "hg": null,
 "id": "46056013",
-"ot": false
+"ot": false,
+"rink": "Stoughton",
+"time": "2:00 PM"
 },
 "46056014": {
 "a": null,
@@ -16901,7 +18331,9 @@
 "h_name": "Waupaca",
 "hg": null,
 "id": "46056014",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46056015": {
 "a": "9644968",
@@ -16914,7 +18346,9 @@
 "h_name": "Waupaca",
 "hg": null,
 "id": "46056015",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46056017": {
 "a": null,
@@ -16927,7 +18361,9 @@
 "h_name": "Waupaca",
 "hg": null,
 "id": "46056017",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46056018": {
 "a": "9645017",
@@ -16940,7 +18376,9 @@
 "h_name": "Waupaca",
 "hg": null,
 "id": "46056018",
-"ot": false
+"ot": false,
+"rink": "Waupaca Expo Center",
+"time": "7:00 PM"
 },
 "46056097": {
 "a": "9645047",
@@ -16968,7 +18406,9 @@
 "h_name": "Fond du Lac",
 "hg": null,
 "id": "46056103",
-"ot": false
+"ot": false,
+"rink": "Blue Line Family Ice Center",
+"time": "7:30 PM"
 },
 "46056106": {
 "a": "9644962",
@@ -16981,7 +18421,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46056106",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center",
+"time": null
 },
 "46056112": {
 "a": "9644963",
@@ -16994,7 +18436,9 @@
 "h_name": "South Central",
 "hg": null,
 "id": "46056112",
-"ot": false
+"ot": false,
+"rink": "LEGACY20 Arena at DeForest Yards",
+"time": "7:30 PM"
 },
 "46056115": {
 "a": "9645048",
@@ -17007,7 +18451,9 @@
 "h_name": "South Central",
 "hg": null,
 "id": "46056115",
-"ot": false
+"ot": false,
+"rink": "LEGACY20 Arena at DeForest Yards",
+"time": "7:30 PM"
 },
 "46056169": {
 "a": "9691313",
@@ -17080,7 +18526,9 @@
 "h_name": "Merrill",
 "hg": null,
 "id": "46056181",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center",
+"time": "7:00 PM"
 },
 "46056182": {
 "a": "9645029",
@@ -17093,7 +18541,9 @@
 "h_name": "Merrill",
 "hg": null,
 "id": "46056182",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center",
+"time": "7:00 PM"
 },
 "46056186": {
 "a": "9645032",
@@ -17106,7 +18556,9 @@
 "h_name": "Merrill",
 "hg": null,
 "id": "46056186",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center",
+"time": "2:00 PM"
 },
 "46057708": {
 "a": null,
@@ -17119,7 +18571,9 @@
 "h_name": "Somerset",
 "hg": null,
 "id": "46057708",
-"ot": false
+"ot": false,
+"rink": "Aspirus St. Luke's Sports & Event Center",
+"time": null
 },
 "46060864": {
 "a": "9645006",
@@ -17222,7 +18676,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "46060871",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "1:00 PM"
 },
 "46060872": {
 "a": null,
@@ -17235,7 +18691,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "46060872",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "1:00 PM"
 },
 "46060874": {
 "a": "9644998",
@@ -17248,7 +18706,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "46060874",
-"ot": false
+"ot": false,
+"rink": "The Ponds of Brookfield Ice Arena",
+"time": "6:45 PM"
 },
 "46060876": {
 "a": "9645001",
@@ -17261,7 +18721,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "46060876",
-"ot": false
+"ot": false,
+"rink": "The Ponds of Brookfield Ice Arena",
+"time": "6:45 PM"
 },
 "46060880": {
 "a": null,
@@ -17274,7 +18736,9 @@
 "h_name": "Brookfield",
 "hg": null,
 "id": "46060880",
-"ot": false
+"ot": false,
+"rink": "The Ponds of Brookfield Ice Arena",
+"time": null
 },
 "46060883": {
 "a": "9644999",
@@ -17287,7 +18751,9 @@
 "h_name": "Chippewa Falls",
 "hg": null,
 "id": "46060883",
-"ot": false
+"ot": false,
+"rink": "Chippewa Area Ice Arena",
+"time": "7:00 PM"
 },
 "46060884": {
 "a": "9645048",
@@ -17315,7 +18781,9 @@
 "h_name": "Superior",
 "hg": null,
 "id": "46060885",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "2:00 PM"
 },
 "46060887": {
 "a": "9644999",
@@ -17328,7 +18796,9 @@
 "h_name": "University School",
 "hg": null,
 "id": "46060887",
-"ot": false
+"ot": false,
+"rink": "Uihlein Ice Arena",
+"time": null
 },
 "46060888": {
 "a": "9644963",
@@ -17371,7 +18841,9 @@
 "h_name": "Appleton United",
 "hg": null,
 "id": "46061111",
-"ot": false
+"ot": false,
+"rink": "Appleton Family Ice Center",
+"time": "7:30 PM"
 },
 "46061516": {
 "a": "9645397",
@@ -17534,7 +19006,9 @@
 "h_name": "Lakeland",
 "hg": null,
 "id": "46063518",
-"ot": false
+"ot": false,
+"rink": "Lakeland Hawks Ice Arena",
+"time": "1:00 PM"
 },
 "46063520": {
 "a": "9644995",
@@ -17547,7 +19021,9 @@
 "h_name": "Regis/Altoona/McDonell",
 "hg": null,
 "id": "46063520",
-"ot": false
+"ot": false,
+"rink": "Altoona Sports Center",
+"time": "7:00 PM"
 },
 "46063524": {
 "a": "9645035",
@@ -17560,7 +19036,9 @@
 "h_name": "Regis/Altoona/McDonell",
 "hg": null,
 "id": "46063524",
-"ot": false
+"ot": false,
+"rink": "Altoona Sports Center",
+"time": "7:00 PM"
 },
 "46063526": {
 "a": "9645059",
@@ -17573,7 +19051,9 @@
 "h_name": "Regis/Altoona/McDonell",
 "hg": null,
 "id": "46063526",
-"ot": false
+"ot": false,
+"rink": "Altoona Sports Center",
+"time": "7:00 PM"
 },
 "46063529": {
 "a": "9645051",
@@ -17586,7 +19066,9 @@
 "h_name": "Regis/Altoona/McDonell",
 "hg": null,
 "id": "46063529",
-"ot": false
+"ot": false,
+"rink": "Altoona Sports Center",
+"time": "7:00 PM"
 },
 "46063538": {
 "a": null,
@@ -17599,7 +19081,9 @@
 "h_name": "Regis/Altoona/McDonell",
 "hg": null,
 "id": "46063538",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46063540": {
 "a": "9645004",
@@ -17612,7 +19096,9 @@
 "h_name": "Janesville",
 "hg": null,
 "id": "46063540",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46063541": {
 "a": null,
@@ -17625,7 +19111,9 @@
 "h_name": "Regis/Altoona/McDonell",
 "hg": null,
 "id": "46063541",
-"ot": false
+"ot": false,
+"rink": "United Civic Center Ice Arena",
+"time": null
 },
 "46063543": {
 "a": "9644979",
@@ -17638,7 +19126,9 @@
 "h_name": "Madison West",
 "hg": null,
 "id": "46063543",
-"ot": false
+"ot": false,
+"rink": null,
+"time": "7:00 PM"
 },
 "46063548": {
 "a": "9645036",
@@ -17651,7 +19141,9 @@
 "h_name": "West Salem",
 "hg": null,
 "id": "46063548",
-"ot": false
+"ot": false,
+"rink": "Panther Den Ice Arena / Gymnastics",
+"time": null
 },
 "46063680": {
 "a": "9644969",
@@ -17709,7 +19201,9 @@
 "h_name": "Tomahawk",
 "hg": null,
 "id": "46063705",
-"ot": false
+"ot": false,
+"rink": "Community First Champion Center",
+"time": "12:00 PM"
 },
 "46063715": {
 "a": "9645065",
@@ -17722,7 +19216,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46063715",
-"ot": false
+"ot": false,
+"rink": "Historic Eagle River Sports Arena",
+"time": null
 },
 "46063718": {
 "a": "9645065",
@@ -17735,7 +19231,9 @@
 "h_name": "Arrowhead",
 "hg": null,
 "id": "46063718",
-"ot": false
+"ot": false,
+"rink": "Arrowhead Union High School North Campus",
+"time": "7:00 PM"
 },
 "46063723": {
 "a": null,
@@ -17748,7 +19246,9 @@
 "h_name": "Hayward Co-Op",
 "hg": null,
 "id": "46063723",
-"ot": false
+"ot": false,
+"rink": null,
+"time": null
 },
 "46063724": {
 "a": null,
@@ -17761,11 +19261,13 @@
 "h_name": "Hayward Co-Op",
 "hg": null,
 "id": "46063724",
-"ot": false
+"ot": false,
+"rink": null,
+"time": null
 },
 "46063726": {
 "a": "9645427",
-"a_name": "Warbirds",
+"a_name": "Fond du Lac",
 "ag": null,
 "date": "2027-01-22",
 "final": false,
@@ -17774,7 +19276,9 @@
 "h_name": "Hayward Co-Op",
 "hg": null,
 "id": "46063726",
-"ot": false
+"ot": false,
+"rink": "Hayward Sport Center",
+"time": "7:00 PM"
 },
 "46063727": {
 "a": "9645438",
@@ -17787,7 +19291,9 @@
 "h_name": "Hudson",
 "hg": null,
 "id": "46063727",
-"ot": false
+"ot": false,
+"rink": "Hudson Sports & Civic Center",
+"time": "1:30 PM"
 },
 "46063728": {
 "a": "9645434",
@@ -17800,7 +19306,9 @@
 "h_name": "Hayward Co-Op",
 "hg": null,
 "id": "46063728",
-"ot": false
+"ot": false,
+"rink": "Hayward Sport Center",
+"time": "6:00 PM"
 },
 "46063811": {
 "a": "9645006",
@@ -17873,7 +19381,9 @@
 "h_name": "La Crescent - Hokah",
 "hg": null,
 "id": "46067945",
-"ot": false
+"ot": false,
+"rink": "La Crescent Community Ice Arena",
+"time": "7:00 PM"
 },
 "46067947": {
 "a": "9691313",
@@ -17886,7 +19396,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "46067947",
-"ot": false
+"ot": false,
+"rink": "Viroqua Community Arena",
+"time": "11:00 AM"
 },
 "46067964": {
 "a": "9645047",
@@ -17899,7 +19411,9 @@
 "h_name": "West Salem",
 "hg": null,
 "id": "46067964",
-"ot": false
+"ot": false,
+"rink": "Panther Den Ice Arena / Gymnastics",
+"time": "7:00 PM"
 },
 "46067973": {
 "a": "9645047",
@@ -17912,7 +19426,9 @@
 "h_name": "Madison West",
 "hg": null,
 "id": "46067973",
-"ot": false
+"ot": false,
+"rink": "Madison Ice Arena",
+"time": "6:30 PM"
 },
 "46071944": {
 "a": "9645008",
@@ -18000,7 +19516,9 @@
 "h_name": "Waukesha",
 "hg": null,
 "id": "46071962",
-"ot": false
+"ot": false,
+"rink": "Naga-Waukee Ice Arena",
+"time": "4:30 PM"
 },
 "46071966": {
 "a": "9645008",
@@ -18013,7 +19531,9 @@
 "h_name": "Bay Area Storm",
 "hg": null,
 "id": "46071966",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "7:00 PM"
 },
 "46071979": {
 "a": "9645008",
@@ -18026,7 +19546,9 @@
 "h_name": "Cedarburg",
 "hg": null,
 "id": "46071979",
-"ot": false
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "6:45 PM"
 },
 "46072010": {
 "a": "9645008",
@@ -18039,7 +19561,9 @@
 "h_name": "Marquette",
 "hg": null,
 "id": "46072010",
-"ot": false
+"ot": false,
+"rink": "Eble Park Ice Arena",
+"time": "6:00 PM"
 },
 "46072030": {
 "a": "9645008",
@@ -18052,7 +19576,9 @@
 "h_name": "Monroe",
 "hg": null,
 "id": "46072030",
-"ot": false
+"ot": false,
+"rink": "Stateline Ice & Community Expo",
+"time": null
 },
 "46072031": {
 "a": "9645008",
@@ -18065,7 +19591,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46072031",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": null
 },
 "46072033": {
 "a": "9645008",
@@ -18078,7 +19606,9 @@
 "h_name": "TBD",
 "hg": null,
 "id": "46072033",
-"ot": false
+"ot": false,
+"rink": "Sun Prairie Ice Arena",
+"time": null
 },
 "46073935": {
 "a": "9645016",
@@ -18121,7 +19651,9 @@
 "h_name": "Hancock",
 "hg": null,
 "id": "46074521",
-"ot": false
+"ot": false,
+"rink": "Hancock",
+"time": "1:00 PM"
 },
 "46074528": {
 "a": "9645059",
@@ -18134,7 +19666,9 @@
 "h_name": "Bay Area Storm",
 "hg": null,
 "id": "46074528",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "5:30 PM"
 },
 "46074538": {
 "a": "9645004",
@@ -18147,7 +19681,9 @@
 "h_name": "Bay Area Storm",
 "hg": null,
 "id": "46074538",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "3:00 PM"
 },
 "46074542": {
 "a": "9644998",
@@ -18160,7 +19696,9 @@
 "h_name": "Bay Area Storm",
 "hg": null,
 "id": "46074542",
-"ot": false
+"ot": false,
+"rink": "Cornerstone Community Center",
+"time": "7:00 PM"
 },
 "46075114": {
 "a": "9644996",
@@ -18216,7 +19754,9 @@
 "h_name": "Black River Falls",
 "hg": null,
 "id": "46075147",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "3:00 PM"
 },
 "46075149": {
 "a": "9645060",
@@ -18229,7 +19769,9 @@
 "h_name": "Menomonie",
 "hg": null,
 "id": "46075149",
-"ot": false
+"ot": false,
+"rink": "Fanetti Community Center",
+"time": "3:00 PM"
 },
 "46075153": {
 "a": "9645060",
@@ -18242,7 +19784,9 @@
 "h_name": "St Paul Academy",
 "hg": null,
 "id": "46075153",
-"ot": false
+"ot": false,
+"rink": "Drake Arena",
+"time": "7:00 PM"
 },
 "46075159": {
 "a": "9645112",
@@ -18255,7 +19799,9 @@
 "h_name": "WSFLG",
 "hg": null,
 "id": "46075159",
-"ot": false
+"ot": false,
+"rink": "Lodge Center Arena",
+"time": "7:00 PM"
 },
 "46075161": {
 "a": null,
@@ -18268,7 +19814,9 @@
 "h_name": "WSFLG",
 "hg": null,
 "id": "46075161",
-"ot": false
+"ot": false,
+"rink": "Lodge Center Arena",
+"time": "7:00 PM"
 },
 "46075177": {
 "a": "9645111",
@@ -18281,7 +19829,9 @@
 "h_name": "WSFLG",
 "hg": null,
 "id": "46075177",
-"ot": false
+"ot": false,
+"rink": "Lodge Center Arena",
+"time": "6:00 PM"
 },
 "46075190": {
 "a": "9645060",
@@ -18294,7 +19844,9 @@
 "h_name": "Northwest Icemen",
 "hg": null,
 "id": "46075190",
-"ot": false
+"ot": false,
+"rink": "J&A Northwest Ice Arena",
+"time": "6:00 PM"
 },
 "46075191": {
 "a": "9645112",
@@ -18307,7 +19859,9 @@
 "h_name": "WSFLG",
 "hg": null,
 "id": "46075191",
-"ot": false
+"ot": false,
+"rink": "Lodge Center Arena",
+"time": "7:00 PM"
 },
 "46077122": {
 "a": "9645058",
@@ -18320,7 +19874,9 @@
 "h_name": "Merrill",
 "hg": null,
 "id": "46077122",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center",
+"time": "6:00 PM"
 },
 "46077709": {
 "a": "9645013",
@@ -18391,7 +19947,9 @@
 "h_name": "Merrill",
 "hg": null,
 "id": "46077805",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center",
+"time": "5:00 PM"
 },
 "46077848": {
 "a": "9645059",
@@ -18434,7 +19992,9 @@
 "h_name": "River Falls",
 "hg": null,
 "id": "46078076",
-"ot": false
+"ot": false,
+"rink": "McFarland Community Ice Arena",
+"time": "2:30 PM"
 },
 "46078207": {
 "a": "9644991",
@@ -18492,7 +20052,9 @@
 "h_name": "WSFLG",
 "hg": null,
 "id": "46080290",
-"ot": false
+"ot": false,
+"rink": "Lodge Center Arena",
+"time": "2:00 PM"
 },
 "46080292": {
 "a": "x9533629",
@@ -18520,7 +20082,9 @@
 "h_name": "La Crescent-Hokah",
 "hg": null,
 "id": "46080298",
-"ot": false
+"ot": false,
+"rink": "La Crescent Community Ice Arena",
+"time": "7:00 PM"
 },
 "46080303": {
 "a": "9645047",
@@ -18533,7 +20097,9 @@
 "h_name": "La Crescent-Hokah",
 "hg": null,
 "id": "46080303",
-"ot": false
+"ot": false,
+"rink": "La Crescent Community Ice Arena",
+"time": "7:00 PM"
 },
 "46080924": {
 "a": "9645056",
@@ -18546,7 +20112,9 @@
 "h_name": "Merrill",
 "hg": null,
 "id": "46080924",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center",
+"time": "8:00 PM"
 },
 "46080926": {
 "a": "9644962",
@@ -18559,7 +20127,9 @@
 "h_name": "Merrill",
 "hg": null,
 "id": "46080926",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center",
+"time": "2:00 PM"
 },
 "46080927": {
 "a": "9645023",
@@ -18572,7 +20142,9 @@
 "h_name": "Merrill",
 "hg": null,
 "id": "46080927",
-"ot": false
+"ot": false,
+"rink": "Smith Multi-Purpose Center",
+"time": "7:00 PM"
 },
 "46082500": {
 "a": "9645434",
@@ -18585,7 +20157,9 @@
 "h_name": "Viroqua",
 "hg": null,
 "id": "46082500",
-"ot": false
+"ot": false,
+"rink": "Verona Ice Arena",
+"time": "2:00 PM"
 },
 "46084838": {
 "a": "9645026",
@@ -18628,7 +20202,9 @@
 "h_name": "Northwest Icemen",
 "hg": null,
 "id": "46084840",
-"ot": false
+"ot": false,
+"rink": "St Croix Falls",
+"time": "7:00 PM"
 },
 "46084844": {
 "a": "9644995",
@@ -18641,7 +20217,9 @@
 "h_name": "Chippewa Falls",
 "hg": null,
 "id": "46084844",
-"ot": false
+"ot": false,
+"rink": "Chippewa Falls",
+"time": "7:00 PM"
 },
 "46084846": {
 "a": "9644987",
@@ -18654,7 +20232,9 @@
 "h_name": "Rice Lake",
 "hg": null,
 "id": "46084846",
-"ot": false
+"ot": false,
+"rink": "Rice Lake Hockey Arena",
+"time": "7:00 PM"
 },
 "46084847": {
 "a": "9645111",
@@ -18667,7 +20247,9 @@
 "h_name": "Rice Lake",
 "hg": null,
 "id": "46084847",
-"ot": false
+"ot": false,
+"rink": "Rice Lake Hockey Arena",
+"time": "5:00 PM"
 },
 "46085518": {
 "a": "9645038",
@@ -18695,7 +20277,9 @@
 "h_name": "Chequamegon/Phillips/Butternut",
 "hg": null,
 "id": "46086556",
-"ot": false
+"ot": false,
+"rink": "Park Falls Recreation Arena",
+"time": "6:00 PM"
 },
 "46087078": {
 "a": "9645027",
@@ -18912,7 +20496,9 @@
 "h_name": "Northland Pines",
 "hg": null,
 "id": "46096139",
-"ot": false
+"ot": false,
+"rink": "Eagle River",
+"time": "7:00 PM"
 },
 "46097277": {
 "a": "9645017",
@@ -18958,6 +20544,21 @@
 "ot": false,
 "rink": "Beaver Dam Family Center Ice Arena",
 "time": "7:00 PM"
+},
+"46101414": {
+"a": "9645001",
+"a_name": "Cedarburg",
+"ag": null,
+"date": "2027-02-06",
+"final": false,
+"g": "B",
+"h": "9645017",
+"h_name": "Manitowoc",
+"hg": null,
+"id": "46101414",
+"ot": false,
+"rink": "Manitowoc County Ice Center",
+"time": "5:30 PM"
 },
 "46101503": {
 "a": "9645408",
@@ -19017,6 +20618,21 @@
 "rink": "Historic Eagle River Sports Arena",
 "time": null
 },
+"46104233": {
+"a": "x9533594",
+"a_name": "Fairmont",
+"ag": null,
+"date": "2026-12-29",
+"final": false,
+"g": "B",
+"h": "9645037",
+"h_name": "Somerset",
+"hg": null,
+"id": "46104233",
+"ot": false,
+"rink": "Aspirus St. Luke's Sports & Event Center",
+"time": "3:45 PM"
+},
 "46104970": {
 "a": "9645006",
 "a_name": "Marquette",
@@ -19032,6 +20648,51 @@
 "rink": "Ozaukee Ice Center",
 "time": "5:15 PM"
 },
+"46104972": {
+"a": "9644963",
+"a_name": "Stoughton",
+"ag": null,
+"date": "2027-01-09",
+"final": false,
+"g": "B",
+"h": "9645001",
+"h_name": "Cedarburg",
+"hg": null,
+"id": "46104972",
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "6:00 PM"
+},
+"46104975": {
+"a": "9645004",
+"a_name": "Kenosha",
+"ag": null,
+"date": "2027-01-22",
+"final": false,
+"g": "B",
+"h": "9645001",
+"h_name": "Cedarburg",
+"hg": null,
+"id": "46104975",
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "5:15 PM"
+},
+"46104983": {
+"a": "9644962",
+"a_name": "South Central",
+"ag": null,
+"date": "2027-02-13",
+"final": false,
+"g": "B",
+"h": "9645001",
+"h_name": "Cedarburg",
+"hg": null,
+"id": "46104983",
+"ot": false,
+"rink": "Ozaukee Ice Center",
+"time": "2:00 PM"
+},
 "46104988": {
 "a": "9645001",
 "a_name": "Cedarburg",
@@ -19045,6 +20706,21 @@
 "id": "46104988",
 "ot": false,
 "rink": "Appleton Family Ice Center",
+"time": "7:00 PM"
+},
+"46104991": {
+"a": "9645001",
+"a_name": "Cedarburg",
+"ag": null,
+"date": "2027-01-21",
+"final": false,
+"g": "B",
+"h": "9644998",
+"h_name": "Arrowhead",
+"hg": null,
+"id": "46104991",
+"ot": false,
+"rink": "Howard G. Mullett Ice Center",
 "time": "7:00 PM"
 },
 "46105154": {
@@ -19092,6 +20768,21 @@
 "rink": "Smith Multi-Purpose Center",
 "time": "7:00 PM"
 },
+"46105541": {
+"a": "x9533668",
+"a_name": "Hibbing/Chisholm",
+"ag": null,
+"date": "2027-01-21",
+"final": false,
+"g": "B",
+"h": "9645059",
+"h_name": "Superior",
+"hg": null,
+"id": "46105541",
+"ot": false,
+"rink": "Wessman Arena",
+"time": "7:00 PM"
+},
 "46105552": {
 "a": "9645059",
 "a_name": "Superior",
@@ -19106,6 +20797,66 @@
 "ot": false,
 "rink": "Duluth Heritage Sports Center",
 "time": "3:00 PM"
+},
+"46105559": {
+"a": "9645059",
+"a_name": "Superior",
+"ag": null,
+"date": "2026-12-29",
+"final": false,
+"g": "B",
+"h": null,
+"h_name": "TBD",
+"hg": null,
+"id": "46105559",
+"ot": false,
+"rink": "Duluth Heritage Sports Center",
+"time": null
+},
+"46105565": {
+"a": "9645059",
+"a_name": "Superior",
+"ag": null,
+"date": "2026-12-30",
+"final": false,
+"g": "B",
+"h": null,
+"h_name": "TBD",
+"hg": null,
+"id": "46105565",
+"ot": false,
+"rink": "Duluth Heritage Sports Center",
+"time": null
+},
+"46105574": {
+"a": "9645048",
+"a_name": "West Salem",
+"ag": null,
+"date": "2027-01-12",
+"final": false,
+"g": "B",
+"h": "9645059",
+"h_name": "Superior",
+"hg": null,
+"id": "46105574",
+"ot": false,
+"rink": "Wessman Arena",
+"time": "7:00 PM"
+},
+"46105577": {
+"a": "9645059",
+"a_name": "Superior",
+"ag": null,
+"date": "2027-02-05",
+"final": false,
+"g": "B",
+"h": "x9533617",
+"h_name": "Northern Lakes",
+"hg": null,
+"id": "46105577",
+"ot": false,
+"rink": "Hallett Community Center",
+"time": "7:00 PM"
 },
 "46106325": {
 "a": "9645038",
