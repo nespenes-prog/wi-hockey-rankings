@@ -162,7 +162,7 @@
     <div class="dchr-card" id="dchr-pomsg" hidden></div>
     <div class="dchr-po-grid" id="dchr-pogrid"></div>
     <details style="margin-top:16px"><summary style="cursor:pointer;color:#2B7BB9;font-weight:600">How the playoff picture works</summary>
-      <p class="dchr-muted" style="font-size:14px;line-height:1.5">Teams are placed in the four WIAA sectionals for each division. Seeds are <b>projected</b> from our ratings: the real seeds are set by the coaches at the WIAA seeding meeting, and they weigh things like record and head-to-head too. Each sectional is played out as a single-elimination bracket (top seeds get byes past the regional semifinal when the sectional has fewer than 16 teams), then the four sectional winners meet at state. We play the whole tournament 10,000 times. Each time, every team&#x2019;s strength is drawn around its rating, with a wider spread for teams that have played fewer games, so early-season odds stay modest. The seed range in gray is where a team lands in the middle 80% of those runs. Odds use games through the latest update and get sharper as the season goes on.</p>
+      <p class="dchr-muted" style="font-size:14px;line-height:1.5">Teams are placed in the four WIAA sectionals for each division. Seeds are <b>projected</b> from our ratings: the real seeds are set by the coaches at the WIAA seeding meeting, and they weigh things like record and head-to-head too. Each sectional is played out as a single-elimination bracket (top seeds get byes past the regional semifinal when the sectional has fewer than 16 teams), then the four sectional winners meet at state. We play out the rest of the regular season and the whole tournament 2,000 times. Each time, every team&#x2019;s strength is drawn around its rating, with a wider spread for teams that have played fewer games, so early-season odds stay modest; the remaining schedule is played with those strengths, the league is re-rated, and the sectionals are seeded from those season-end ratings. The seed range in gray is where a team lands in the middle 80% of those runs. Odds use games through the latest update and get sharper as the season goes on.</p>
     </details>
   </div>
 
@@ -712,7 +712,8 @@
         var byes = rows.filter(function (r) { return r.n < 16 && 17 - r.seed > r.n; }).length;
         card.appendChild(el("div", "dchr-muted", rows.length + " teams" + (byes && byes < rows.length ? " \u00B7 top " + byes + " seeds skip the regional semifinal" : "")));
         var t = el("table"), th = el("tr");
-        [["Seed", null, "Projected seed from our ratings. Gray = likely range (middle 80% of simulations)."], ["Team", null, null], ["Record", "n", null],
+        [["Seed", null, "Projected seed from season-end ratings after playing out the rest of the schedule. Gray = likely range (middle 80% of simulations)."], ["Team", null, null], ["Record", "n", null],
+         ["Proj. final", "n", "Average regular-season record after playing out the games left on the schedule."],
          ["Win regional", "n", "Chance to win its regional and reach the sectional semifinal."], ["Win sectional", "n", "Chance to win the sectional and go to state."],
          ["Win state", "n", "Chance to win the state title."]].forEach(function (c) {
           var h = el("th", c[1], c[0]); if (c[2]) { h.setAttribute("data-tip", c[2]); h.appendChild(el("span", "dchr-q", "?")); } th.appendChild(h);
@@ -727,6 +728,7 @@
           tm.addEventListener("click", function (e) { e.stopPropagation(); S.view = "rank"; S.scope = "state"; S.team = r.id; S.week = null; drawAll(); });
           tr.appendChild(tm);
           tr.appendChild(el("td", "n", r.w + "-" + r.l + (r.t ? "-" + r.t : "")));
+          var pf = el("td", "n flat", r.pw != null && r.left ? r.pw + "-" + r.pl + (r.t ? "-" + r.t : "") : "\u2013"); if (r.left) pf.title = r.left + " regular-season games left"; tr.appendChild(pf);
           tr.appendChild(poCell(r.reg, 1)); tr.appendChild(poCell(r.sec, 1)); tr.appendChild(poCell(r.champ, 1));
           tb.appendChild(tr);
         });

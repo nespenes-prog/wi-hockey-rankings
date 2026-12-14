@@ -13,7 +13,7 @@ from collections import defaultdict
 import config as C
 
 
-def krach_fast(games, init=None):
+def krach_fast(games, init=None, tol=1e-7):
     """Same model as build.krach, warm-started so the many what-if fits stay quick."""
     teams = sorted({t for x in games for t in (x["a"], x["h"])})
     W = defaultdict(float); N = defaultdict(lambda: defaultdict(float))
@@ -26,7 +26,7 @@ def krach_fast(games, init=None):
     K = {t: (init or {}).get(t, 100.0) for t in teams}
     for _ in range(3000):
         new = {t: (W[t] + .5) / (sum(n / (K[t] + K[o]) for o, n in N[t].items()) + 1 / (K[t] + C.GHOST_RATING)) for t in teams}
-        done = max(abs(new[t] - K[t]) / K[t] for t in teams) < 1e-7
+        done = max(abs(new[t] - K[t]) / K[t] for t in teams) < tol
         K = new
         if done: break
     return K
