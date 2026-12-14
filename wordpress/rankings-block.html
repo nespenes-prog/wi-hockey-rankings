@@ -37,6 +37,20 @@
     #dchr .dchr-br-t.area .nm { font-weight: 700; }
     #dchr .dchr-br-t.bye { color: #aaa; font-style: italic; }
     #dchr .dchr-br-champ { border: 2px solid #1F4E79; background: #F4F8FC; }
+    #dchr .dchr-tr { --tr-s1: #257de0; --tr-s2: #f47230; }
+    #dchr .dchr-tr-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+    #dchr .dchr-tr-tile { border: 1px solid #E5E5E5; border-radius: 10px; padding: 12px 14px; background: #fff; }
+    #dchr .dchr-tr-tile .v { font-size: 26px; font-weight: 700; color: #0A0A0A; font-variant-numeric: tabular-nums; }
+    #dchr .dchr-tr-tile .l { font-size: 13px; color: #666; }
+    #dchr .dchr-tr-tile .s { font-size: 12px; color: #666; margin-top: 2px; }
+    #dchr .dchr-tr-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-top: 16px; }
+    #dchr .dchr-tr-legend { display: flex; gap: 16px; font-size: 13px; color: #444; margin: 2px 0 6px; }
+    #dchr .dchr-tr-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+    #dchr .dchr-tr-chart { position: relative; }
+    #dchr .dchr-tr-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+    #dchr .dchr-tr-tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid #D5DEE8; border-radius: 6px; padding: 6px 9px; font-size: 12px; line-height: 1.5; box-shadow: 0 3px 10px rgba(0,0,0,.12); white-space: nowrap; }
+    #dchr .dchr-tr-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+    #dchr td.tr-up { color: #B42318; font-weight: 600; } #dchr td.tr-down { color: #1E5BB4; font-weight: 600; }
     #dchr .dchr-mv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
     #dchr .dchr-mv-head h3 { margin: 0; }
     #dchr .dchr-mv-tabs button { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid #1F4E79; background: #fff; color: #1F4E79; border-radius: 999px; cursor: pointer; margin-right: 4px; }
@@ -90,6 +104,7 @@
     <button type="button" data-view="rank" aria-pressed="true">Power Rankings</button>
     <button type="button" data-view="pen" aria-pressed="false">Most Penalized</button>
     <button type="button" data-view="po" aria-pressed="false">Playoff picture</button>
+    <button type="button" data-view="tr" aria-pressed="false">Season trends</button>
   </div>
 
   <div class="dchr-controls">
@@ -166,6 +181,24 @@
     </details>
   </div>
 
+  <div id="dchr-trview" class="dchr-tr" hidden>
+    <div class="dchr-tr-tiles" id="dchr-tr-tiles"></div>
+    <div class="dchr-tr-two">
+      <div class="dchr-card"><h3>Penalties per game, by week</h3><div class="dchr-muted">Both teams combined, games with penalty details.</div><div class="dchr-tr-legend" id="dchr-tr-lg1"></div><div class="dchr-tr-chart" id="dchr-tr-c1"></div></div>
+      <div class="dchr-card"><h3>Goals per game, by week</h3><div class="dchr-muted">Both teams combined, every final.</div><div class="dchr-tr-legend" id="dchr-tr-lg2"></div><div class="dchr-tr-chart" id="dchr-tr-c2"></div></div>
+    </div>
+    <div class="dchr-card" style="margin-top:16px">
+      <h3>What&#x2019;s being called</h3>
+      <div class="dchr-muted" id="dchr-tr-callsub"></div>
+      <div class="dchr-scroll"><table><thead><tr><th>Call</th><th class="n">Season</th><th class="n">Per game</th><th class="n">Early season</th><th class="n">Lately</th><th class="n">Change</th><th>By week</th></tr></thead><tbody id="dchr-tr-calls"></tbody></table></div>
+    </div>
+    <div class="dchr-tr-two">
+      <div class="dchr-card"><h3>Home vs. away</h3><div class="dchr-scroll"><table><thead><tr><th></th><th class="n">Home</th><th class="n">Away</th></tr></thead><tbody id="dchr-tr-home"></tbody></table></div><div class="dchr-muted" id="dchr-tr-homenote"></div></div>
+      <div class="dchr-card"><h3>Boys vs. girls</h3><div class="dchr-scroll"><table><thead><tr><th>Statewide, season</th><th class="n">Boys</th><th class="n">Girls</th></tr></thead><tbody id="dchr-tr-bg"></tbody></table></div></div>
+    </div>
+    <p class="dchr-muted" style="font-size:13px">Weeks run Monday&#x2013;Sunday and are labeled by their Sunday; a hollow point is the week in progress. &#x201C;Our area&#x201D; is every game with at least one area team. &#x201C;Early season&#x201D; is the first half of the weeks so far, &#x201C;lately&#x201D; the last two full weeks.</p>
+  </div>
+
   <div id="dchr-penview" hidden>
   <div class="dchr-card">
     <div class="dchr-scroll">
@@ -226,6 +259,7 @@
     var S = { view: "rank", g: "B", scope: "area", div: "", week: null, team: null, mv: "night", pod: "B1", flip: {} }, D = null, P = null;
     var PEN_URL = DATA_URL.replace("rankings.json", "penalties.json");
     var PO_URL = DATA_URL.replace("rankings.json", "playoffs.json");
+    var TR_URL = DATA_URL.replace("rankings.json", "trends.json");
 
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     function name(id) { return (D.names && D.names[id]) || (id ? String(id).replace(/^x/, "") : "TBD"); }
@@ -620,6 +654,114 @@
       });
     }
 
+    var TR = null;
+    function shortDate(d) { return new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+    function lineChart(box, weeks, series, fmt) {
+      // series: [{name, cls, vals:[number|null]}]; one y-axis, starts at 0
+      box.innerHTML = "";
+      var W = 560, H = 220, L = 34, R = 70, T = 10, B = 26, n = weeks.length;
+      var max = 0; series.forEach(function (s1) { s1.vals.forEach(function (v) { if (v != null) max = Math.max(max, v); }); });
+      var step = max > 12 ? 4 : max > 6 ? 2 : 1, top = Math.ceil((max * 1.1) / step) * step || 1;
+      function x(i) { return L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1)); }
+      function y(v) { return T + (H - T - B) * (1 - v / top); }
+      var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("role", "img");
+      function mk(tag, at, txt) { var e = document.createElementNS(ns, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+      for (var gv = 0; gv <= top; gv += step) {
+        mk("line", { x1: L, x2: W - R, y1: y(gv), y2: y(gv), stroke: "#E5E5E5", "stroke-width": 1 });
+        mk("text", { x: L - 6, y: y(gv) + 4, "text-anchor": "end", "font-size": 11, fill: "#666" }, gv);
+      }
+      weeks.forEach(function (w, i) { mk("text", { x: x(i), y: H - 6, "text-anchor": "middle", "font-size": 11, fill: "#666" }, shortDate(w.end)); });
+      var ends = [];
+      series.forEach(function (s1) {
+        var d = "", started = false;
+        s1.vals.forEach(function (v, i) { if (v == null) { started = false; return; } d += (started ? "L" : "M") + x(i) + " " + y(v); started = true; });
+        mk("path", { d: d, fill: "none", stroke: "var(" + s1.cls + ")", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+        s1.vals.forEach(function (v, i) {
+          if (v == null) return;
+          var hollow = weeks[i].partial;
+          mk("circle", { cx: x(i), cy: y(v), r: 4, fill: hollow ? "#fff" : "var(" + s1.cls + ")", stroke: hollow ? "var(" + s1.cls + ")" : "#fff", "stroke-width": 2 });
+        });
+        var li = -1; s1.vals.forEach(function (v, i) { if (v != null) li = i; });
+        if (li >= 0) ends.push({ y: y(s1.vals[li]), x: x(li), t: s1.name + " " + fmt(s1.vals[li]) });
+      });
+      ends.sort(function (p, q) { return p.y - q.y; });
+      for (var k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 14) ends[k].y = ends[k - 1].y + 14;   // keep end labels apart
+      ends.forEach(function (e) { mk("text", { x: e.x + 8, y: e.y + 4, "font-size": 11, fill: "#333" }, e.t); });
+      var cross = mk("line", { x1: 0, x2: 0, y1: T, y2: H - B, stroke: "#999", "stroke-width": 1, "stroke-dasharray": "3 3", visibility: "hidden" });
+      var hit = mk("rect", { x: L - 10, y: 0, width: W - L - R + 20, height: H, fill: "transparent" });
+      box.appendChild(svg);
+      var tip = el("div", "dchr-tr-tip"); tip.style.display = "none"; box.appendChild(tip);
+      function show(ev) {
+        var r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+        var i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+        cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+        tip.innerHTML = ""; tip.appendChild(el("b", null, "Week ending " + shortDate(weeks[i].end) + (weeks[i].partial ? " (so far)" : "")));
+        series.forEach(function (s1) { var d = el("div"); var dot = el("i"); dot.style.background = "var(" + s1.cls + ")"; d.appendChild(dot); d.appendChild(document.createTextNode(s1.name + ": " + (s1.vals[i] == null ? "\u2013" : fmt(s1.vals[i])))); tip.appendChild(d); });
+        tip.style.display = "block";
+        var left = x(i) * r.width / W + 12; if (left + tip.offsetWidth > box.clientWidth) left = x(i) * r.width / W - tip.offsetWidth - 12;
+        tip.style.left = left + "px"; tip.style.top = "8px";
+      }
+      hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", function (e) { show(e.touches[0]); }, { passive: true });
+      hit.addEventListener("mouseleave", function () { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+    }
+    function legend(box, items) { box.innerHTML = ""; items.forEach(function (it) { var s1 = el("span"); var i = el("i"); i.style.background = "var(" + it[1] + ")"; s1.appendChild(i); s1.appendChild(document.createTextNode(it[0])); box.appendChild(s1); }); }
+    function spark(vals) {
+      var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), W = 90, H = 22, max = 0;
+      vals.forEach(function (v) { if (v != null) max = Math.max(max, v); });
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+      var d = "", st = false;
+      vals.forEach(function (v, i) { if (v == null) { st = false; return; } var px = vals.length === 1 ? W / 2 : 3 + i * (W - 6) / (vals.length - 1), py = H - 3 - (H - 6) * (max ? v / max : 0); d += (st ? "L" : "M") + px + " " + py; st = true; });
+      var p = document.createElementNS(ns, "path"); p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", "var(--tr-s1)"); p.setAttribute("stroke-width", 2); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
+      svg.appendChild(p); return svg;
+    }
+    function drawTrends() {
+      var tb = $("dchr-tr-tiles"); tb.innerHTML = "";
+      $("dchr-lede").textContent = "";
+      if (!TR || !TR.genders || !TR.genders[S.g]) { tb.appendChild(el("div", "dchr-muted", "Loading season trends\u2026")); return; }
+      var d = TR.genders[S.g], all = d.season.all, ar = d.season.area, wk = d.weeks;
+      var label = S.g === "G" ? "Girls" : "Boys";
+      $("dchr-lede").textContent = label + " \u00B7 " + all.games + " games statewide, " + ar.games + " involving area teams, through the latest update.";
+      function f1(v) { return v == null ? "\u2013" : v.toFixed(1); }
+      function pc(v) { return v == null ? "\u2013" : Math.round(v * 100) + "%"; }
+      [["Penalties per game", f1(all.ppg), "Our area " + f1(ar.ppg)],
+       ["Goals per game", f1(all.gpg), "Our area " + f1(ar.gpg)],
+       ["Home teams win", pc(all.home_w), "of games not tied \u00B7 our area " + pc(ar.home_w)],
+       ["One-goal games", pc(all.one), "our area " + pc(ar.one)],
+       ["Majors, misc. & DQs", all.maj + all.mis + all.dq, "one every " + (all.bigpg ? (1 / all.bigpg).toFixed(1) : "\u2013") + " games \u00B7 " + all.dq + " DQ" + (all.dq === 1 ? "" : "s")]].forEach(function (t) {
+        var c = el("div", "dchr-tr-tile"); c.appendChild(el("div", "l", t[0])); c.appendChild(el("div", "v", t[1])); c.appendChild(el("div", "s", t[2])); tb.appendChild(c);
+      });
+      legend($("dchr-tr-lg1"), [["Statewide", "--tr-s1"], ["Our area", "--tr-s2"]]);
+      legend($("dchr-tr-lg2"), [["Statewide", "--tr-s1"], ["Our area", "--tr-s2"]]);
+      lineChart($("dchr-tr-c1"), wk, [{ name: "Statewide", cls: "--tr-s1", vals: wk.map(function (w) { return w.all.ppg; }) },
+                                      { name: "Our area", cls: "--tr-s2", vals: wk.map(function (w) { return w.area.ppg; }) }], f1);
+      lineChart($("dchr-tr-c2"), wk, [{ name: "Statewide", cls: "--tr-s1", vals: wk.map(function (w) { return w.all.gpg; }) },
+                                      { name: "Our area", cls: "--tr-s2", vals: wk.map(function (w) { return w.area.gpg; }) }], f1);
+      $("dchr-tr-callsub").textContent = "Statewide. Per game = both teams combined. Change compares the early weeks (" + (d.early || []).map(shortDate).join(", ") +
+        ") with the last two (" + (d.recent || []).map(shortDate).join(", ") + "); red = called more lately, blue = less.";
+      var cb = $("dchr-tr-calls"); cb.innerHTML = "";
+      d.calls.forEach(function (c) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, c.call)); tr.appendChild(el("td", "n", c.n)); tr.appendChild(el("td", "n", c.pg == null ? "\u2013" : c.pg.toFixed(2)));
+        tr.appendChild(el("td", "n flat", c.early == null ? "\u2013" : c.early.toFixed(2))); tr.appendChild(el("td", "n flat", c.recent == null ? "\u2013" : c.recent.toFixed(2)));
+        var ch = c.early && c.recent != null ? (c.recent - c.early) / c.early : null;
+        var big = ch != null && Math.abs(ch) >= 0.2 && c.n >= 20;
+        tr.appendChild(el("td", "n" + (big ? (ch > 0 ? " tr-up" : " tr-down") : " flat"), ch == null ? "\u2013" : (ch > 0 ? "\u25B2 +" : ch < 0 ? "\u25BC " : "") + Math.round(ch * 100) + "%"));
+        var sp = el("td"); sp.appendChild(spark(c.weekly)); tr.appendChild(sp);
+        cb.appendChild(tr);
+      });
+      var hb = $("dchr-tr-home"); hb.innerHTML = "";
+      [["Goals per game", f1(all.hgpg), f1(all.agpg)], ["Penalties per game", f1(all.hppg), f1(all.appg)]].forEach(function (r) {
+        var tr = el("tr"); tr.appendChild(el("td", null, r[0])); tr.appendChild(el("td", "n", r[1])); tr.appendChild(el("td", "n", r[2])); hb.appendChild(tr);
+      });
+      $("dchr-tr-homenote").textContent = "Statewide, per team per game. Home teams win " + pc(all.home_w) + " of games that aren\u2019t tied.";
+      var bg = $("dchr-tr-bg"); bg.innerHTML = "";
+      var B = TR.genders.B && TR.genders.B.season.all, G2 = TR.genders.G && TR.genders.G.season.all;
+      if (B && G2) [["Games", B.games, G2.games], ["Goals per game", f1(B.gpg), f1(G2.gpg)], ["Penalties per game", f1(B.ppg), f1(G2.ppg)], ["PIM per game", f1(B.pimpg), f1(G2.pimpg)],
+                    ["Majors, misc. & DQs per 10 games", f1(B.bigpg * 10), f1(G2.bigpg * 10)], ["One-goal games", pc(B.one), pc(G2.one)], ["Home teams win", pc(B.home_w), pc(G2.home_w)]].forEach(function (r) {
+        var tr = el("tr"); tr.appendChild(el("td", null, r[0])); tr.appendChild(el("td", "n", r[1])); tr.appendChild(el("td", "n", r[2])); bg.appendChild(tr);
+      });
+    }
     var PO = null;
     function pct(v) { return v >= 0.995 ? ">99%" : v > 0 && v < 0.005 ? "<1%" : Math.round(v * 100) + "%"; }
     function poCell(v, max) {
@@ -754,13 +896,14 @@
       });
       var ds = $("dchr-div"); ds.hidden = !hasDiv(); ds.value = S.div;
       root.querySelectorAll("[data-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === S.view)); });
-      $("dchr-rankview").hidden = S.view !== "rank"; $("dchr-penview").hidden = S.view !== "pen"; $("dchr-poview").hidden = S.view !== "po";
-      var po = S.view === "po";
+      $("dchr-rankview").hidden = S.view !== "rank"; $("dchr-penview").hidden = S.view !== "pen"; $("dchr-poview").hidden = S.view !== "po"; $("dchr-trview").hidden = S.view !== "tr";
+      var po = S.view === "po" || S.view === "tr";
       root.querySelectorAll("[data-scope]").forEach(function (b) { if (po) b.hidden = true; });
       var scopeGroup = root.querySelector("[aria-label='Which teams']"); if (scopeGroup) scopeGroup.style.display = po ? "none" : "";
       if (po) { ds.hidden = true; }
       $("dchr-week").hidden = po; $("dchr-note").hidden = po || $("dchr-note").hidden;
-      if (po) { drawPlayoffs(); return; }
+      if (S.view === "po") { drawPlayoffs(); return; }
+      if (S.view === "tr") { drawTrends(); return; }
       drawWeeks(); drawLede();
       if (S.view === "pen") { drawPen(); } else { drawMovers(); drawTable(); drawChart(); drawTeam(); }
     }
@@ -791,6 +934,7 @@
     $("dchr-week").addEventListener("change", function (e) { S.week = e.target.value; drawAll(); });
     var lastW = 0; window.addEventListener("resize", function () { if (D && Math.abs(window.innerWidth - lastW) > 40) { lastW = window.innerWidth; drawChart(); } });
 
+    fetch(TR_URL + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) { TR = p; if (D && S.view === "tr") drawAll(); }).catch(function () {});
     fetch(PO_URL + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) { PO = p; if (D && S.view === "po") drawAll(); }).catch(function () {});
     fetch(PEN_URL + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) { P = p; if (D) drawAll(); }).catch(function () {});
     fetch(DATA_URL + "?t=" + Date.now()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {

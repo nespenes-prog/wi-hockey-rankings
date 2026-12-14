@@ -80,6 +80,10 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         continue-on-error: true
         run: python scripts/build_penalties.py
+      - name: Season trends
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/trends.py
       - name: Save results
         if: steps.check.outputs.skip != 'true'
         run: |
