@@ -1,6 +1,6 @@
 name: Re-read past dates (one-off)
 
-# Manual only. Re-reads the schedule pages for a date range (about 2 pages per day,
+# Manual only. Reads the schedule pages for a date range, past or future (about 2 pages per day,
 # 2-5 s apart) to fill in details like rinks for older games. Does not count as the
 # daily run and does not read box scores.
 on:

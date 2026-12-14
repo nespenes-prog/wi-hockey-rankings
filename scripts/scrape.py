@@ -123,7 +123,7 @@ def main():
     one_off = bool(args.date_from)
     if one_off:
         start = max(first, dt.date.fromisoformat(args.date_from))
-        end = min(last, today, dt.date.fromisoformat(args.date_to or args.date_from))
+        end = min(last, dt.date.fromisoformat(args.date_to or args.date_from))  # future dates allowed (schedule)
 
     teams, warnings = {}, []
     for g, (li, ss, page) in C.LEAGUES.items():
