@@ -111,4 +111,4 @@ MN_SITE = "https://stats.mnhockeyhub.com"
 
 # Goals and assists (jersey numbers only) are read from box scores. Older games were read before
 # this existed; switch on once new games check out to re-read them in the background, last in line.
-GOALS_BACKFILL = False
+GOALS_BACKFILL = True
