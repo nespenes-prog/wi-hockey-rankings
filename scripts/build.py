@@ -96,9 +96,13 @@ def main():
         first = min(dt.date.fromisoformat(x["date"]) for x in played)
         latest = max(dt.date.fromisoformat(x["date"]) for x in played)
         cuts, sun = [], first + dt.timedelta(days=(6 - first.weekday()) % 7)
-        while sun < latest:
+        # Every Sunday that has passed closes a week, even with no games since; "Latest" is only added
+        # when there are results after the last Sunday.
+        today = dt.date.today()
+        while sun < today and sun <= dt.date.fromisoformat(C.SEASON_LAST_DAY):
             cuts.append(sun); sun += dt.timedelta(days=7)
-        cuts.append(latest)
+        if not cuts or latest > cuts[-1]:
+            cuts.append(latest)
         weeks, prev = [], {}
         for c in cuts:
             gs = [x for x in played if dt.date.fromisoformat(x["date"]) <= c]
@@ -117,11 +121,13 @@ def main():
             prev = {r["id"]: r["rk"] for r in rows}
             ranked_ids = {r["id"] for r in rows}
             before = [x for x in played if dt.date.fromisoformat(x["date"]) <= cuts[cuts.index(c) - 1]] if cuts.index(c) else []
-            wk = dict(through=c.isoformat(), live=(c == latest and c.weekday() != 6), rows=rows)
+            wk = dict(through=c.isoformat(), live=(c == latest and c != cuts[-2 if len(cuts) > 1 else -1] and c.weekday() != 6) if c == cuts[-1] else False, rows=rows)
+            if c == cuts[-1] and not wk["live"]:
+                wk["latest"] = latest.isoformat()   # last week is also the latest data; results through this date
             if before:
                 wk["sum"] = summarize(before, gs, ranked_ids, names)
                 wk["sum"]["since"] = cuts[cuts.index(c) - 1].isoformat()
-            if c == latest:  # the most recent game day on its own ("last night")
+            if c == cuts[-1]:  # the most recent game day on its own ("last night")
                 prior = [x for x in played if dt.date.fromisoformat(x["date"]) < latest]
                 if prior:
                     wk["night"] = summarize(prior, gs, ranked_ids, names)

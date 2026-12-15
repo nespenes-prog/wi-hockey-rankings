@@ -287,7 +287,7 @@
       var f = r.find(function (x) { return S.scope !== "state" && inScope(x); }) || r.find(function (x) { return a.has(x.id); }) || r[0];
       return f ? f.id : null;
     }
-    function weekLabel(w) { return (w.live ? "Latest \u00B7 games thru " : "Week ending ") + fmtDate(w.through); }
+    function weekLabel(w) { return w.live ? "Latest \u00B7 games thru " + fmtDate(w.through) : "Week ending " + fmtDate(w.through) + (w.latest ? " \u00B7 latest (games thru " + fmtDate(w.latest) + ")" : ""); }
 
     function drawLede() {
       if (S.view === "pen") return drawPenLede();
