@@ -99,7 +99,7 @@ DIVISION2_TEAM_IDS = {
 }
 
 # Penalty data (box scores)
-BOX_MAX_PER_RUN = 20      # most game pages fetched in one run (keeps the backfill gentle)
+BOX_MAX_PER_RUN = 30      # most game pages fetched in one run (keeps the backfill gentle)
 BOX_PAUSE_MIN = 10.0      # game pages are bigger, so wait longer between them
 BOX_PAUSE_MAX = 15.0
 BOX_RECHECK_DAYS = 7      # keep re-checking a game with no penalty details for this many days

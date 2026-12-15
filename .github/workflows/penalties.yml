@@ -11,6 +11,10 @@ on:
     # until the next day. The 10:15 AM daily run reads the first 20 box scores.
     - cron: "15 18 * 11,12,1,2,3 *"   # 12:15 PM Central
     - cron: "15 21 * 11,12,1,2,3 *"   # 3:15 PM Central (done by about 3:45)
+    # TEMPORARY, Dec 15-17 only: extra hourly catch-ups to finish re-reading older box scores for goals.
+    # 6:15, 7:15, 8:15, 9:15 AM, 1:15, 2:15, 4:15 PM Central (skips the hours around the 10:15 daily run
+    # and the regular 12:15 / 3:15 catch-ups). These dates don't come around again, so it stops on its own.
+    - cron: "15 12-15,19,20,22 15-17 12 *"
   workflow_dispatch:
 
 permissions:
