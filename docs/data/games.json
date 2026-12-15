@@ -7137,7 +7137,7 @@
 "id": "45938304",
 "ot": false,
 "rink": "Blue Line Family Ice Center",
-"time": "5:00 PM"
+"time": "5:30 PM"
 },
 "45938313": {
 "a": "9644975",
@@ -20759,5 +20759,20 @@
 "ot": false,
 "rink": "Community First Champion Center",
 "time": "11:30 AM"
+},
+"46109348": {
+"a": "9645434",
+"a_name": "Northland Pines",
+"ag": null,
+"date": "2026-12-15",
+"final": false,
+"g": "G",
+"h": "9645433",
+"h_name": "Medford",
+"hg": null,
+"id": "46109348",
+"ot": false,
+"rink": "Simek Recreation Center",
+"time": "5:00 PM"
 }
 }
