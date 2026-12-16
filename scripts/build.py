@@ -42,6 +42,16 @@ def goal_rating(games):
         if done: break
     return R
 
+def goal_win(xa, xh):
+    """Chance the home team wins if goals are Poisson with these means; a tie counts as half."""
+    import math
+    pa = [math.exp(-xa) * xa ** k / math.factorial(k) for k in range(16)]
+    ph = [math.exp(-xh) * xh ** k / math.factorial(k) for k in range(16)]
+    win = sum(ph[h] * pa[a] for h in range(16) for a in range(h))
+    tie = sum(ph[k] * pa[k] for k in range(16))
+    return win + tie / 2
+
+
 def score_model(games):
     """Attack and defense strengths so that expected goals = avg * attack(team) * defense(opponent).
     Each team is pulled toward average by SCORE_PRIOR_GAMES imaginary average games."""
@@ -144,7 +154,9 @@ def main():
             a, h = x["a"] or "?", x["h"] or "?"
             tbd = a == "?" or h == "?" or "TBD" in (x["a_name"] + x["h_name"]).upper()
             ka, kh = K.get(a, C.GHOST_RATING), K.get(h, C.GHOST_RATING)  # unplayed teams count as average
-            ph = None if tbd else round(kh / (ka + kh), 3)
+            # Win chance: half KRACH (who's been winning), half the goal model (by how much), so the chance
+            # agrees with the projected score. The rankings themselves stay pure KRACH.
+            ph = None if tbd else round(0.5 * kh / (ka + kh) + 0.5 * goal_win(avg * att.get(a, 1.0) * dfn.get(h, 1.0), avg * att.get(h, 1.0) * dfn.get(a, 1.0)), 3)
             upcoming.append([x["date"], a, h, ph, None if tbd else xg(a, h), None if tbd else xg(h, a)])
             names.setdefault(a, x["a_name"]); names.setdefault(h, x["h_name"])
         # Games already played (date before today) with no score posted yet, last 14 days
