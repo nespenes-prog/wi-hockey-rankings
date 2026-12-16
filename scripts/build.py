@@ -150,7 +150,7 @@ def main():
         results = sorted(([x["date"], x["a"], x["h"], x["ag"], x["hg"], int(x["ot"])] for x in played), reverse=True)
         upcoming = []
         for x in sorted((x for x in games if x["g"] == g and x["ag"] is None and dt.date.fromisoformat(x["date"]) >= today), key=lambda x: x["date"]):
-            if not ((x["a"] in area) or (x["h"] in area)): continue
+            # every upcoming game statewide (pages filter by team), so holiday tournaments etc. get projections too
             a, h = x["a"] or "?", x["h"] or "?"
             tbd = a == "?" or h == "?" or "TBD" in (x["a_name"] + x["h_name"]).upper()
             ka, kh = K.get(a, C.GHOST_RATING), K.get(h, C.GHOST_RATING)  # unplayed teams count as average
