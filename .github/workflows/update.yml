@@ -2,9 +2,9 @@ name: Update rankings
 
 on:
   schedule:
-    - cron: "15 16 * 11,12,1,2,3 *"   # 10:15 AM Central, November through March only (GitHub's clock is UTC);
-                                      # the first step then waits a random 0-30 minutes, so it runs 10:15-10:45
-    - cron: "15 19 * 11,12,1,2,3 *"   # 1:15 PM Central backup, in case GitHub skips the morning run;
+    - cron: "15 14 * 11,12,1,2,3 *"   # 8:15 AM Central, November through March only (GitHub's clock is UTC);
+                                      # the first step then waits a random 0-30 minutes, so it runs 8:15-8:45
+    - cron: "15 17 * 11,12,1,2,3 *"   # 11:15 AM Central backup, in case GitHub skips the morning run;
                                       # it does nothing if the day's update already happened
   workflow_dispatch:         # adds a "Run workflow" button on the Actions tab
     inputs:
