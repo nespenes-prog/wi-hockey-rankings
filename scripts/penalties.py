@@ -202,6 +202,15 @@ def main():
                     break
                 continue
             r["checked"] = today.isoformat()
+            # Timing log (no extra reads): when we first tried this game's box score, and when we first found it entered.
+            # Older games that were already read before this existed get no timing (they'd skew it).
+            prev = box.get(g["id"], {})
+            now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+            if not prev or "first_try" in prev:
+                r["first_try"] = prev.get("first_try", now)
+                r["tries"] = prev.get("tries", 0) + 1
+                if r["status"] == "ok":
+                    r["found"] = prev.get("found", now)
             if r["status"] == "ok":
                 # Goals only count when they add up to the final score (guards against misreading the page)
                 r["gok"] = len(r.get("a_goals", [])) == g["ag"] and len(r.get("h_goals", [])) == g["hg"]
