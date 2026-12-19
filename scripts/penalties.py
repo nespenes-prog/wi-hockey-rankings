@@ -159,7 +159,14 @@ def main():
         mn_game = g["a"].startswith("x") or g["h"].startswith("x")
         if b and b["status"] == "missing":
             if b.get("checked") == today.isoformat():
-                continue
+                # Already tried today. Recent games (last 2 days) get another look by a later run, at least 2 hours on,
+                # since many box scores are entered later in the morning; older ones wait until tomorrow.
+                last = b.get("last_try") or (b.get("first_try") if b.get("tries", 0) == 1 else None)
+                if not last or (today - gday).days > 2:
+                    continue
+                age = dt.datetime.now(dt.timezone.utc) - dt.datetime.strptime(last, "%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc)
+                if age < dt.timedelta(hours=2):
+                    continue
             if (today - gday).days > C.BOX_RECHECK_DAYS and not (mn_game and not b.get("mn_tried")):
                 continue
         todo.append(g)
@@ -206,6 +213,7 @@ def main():
             # Older games that were already read before this existed get no timing (they'd skew it).
             prev = box.get(g["id"], {})
             now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+            r["last_try"] = now
             if not prev or "first_try" in prev:
                 r["first_try"] = prev.get("first_try", now)
                 r["tries"] = prev.get("tries", 0) + 1
