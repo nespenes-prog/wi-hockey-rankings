@@ -4412,15 +4412,15 @@
 "45913209": {
 "a": "9645056",
 "a_name": "Wisconsin Rapids",
-"ag": null,
+"ag": 3,
 "date": "2026-12-19",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645021",
 "h_name": "Antigo",
-"hg": null,
+"hg": 2,
 "id": "45913209",
-"ot": false,
+"ot": true,
 "rink": "Langlade County Fairgrounds",
 "time": "4:00 PM"
 },
@@ -6975,8 +6975,8 @@
 "time": "7:00 PM"
 },
 "45933915": {
-"a": null,
-"a_name": "TBD",
+"a": "9645026",
+"a_name": "Northland Pines",
 "ag": null,
 "date": "2026-12-29",
 "final": false,
@@ -8257,7 +8257,7 @@
 "hg": null,
 "id": "45944780",
 "ot": false,
-"rink": "Marathon County Ice Arena",
+"rink": "Greenheck Field House",
 "time": "7:00 PM"
 },
 "45944805": {
@@ -13649,7 +13649,7 @@
 "id": "46021294",
 "ot": false,
 "rink": "Beaver Dam Family Center Ice Arena",
-"time": null
+"time": "8:00 PM"
 },
 "46021621": {
 "a": "9645437",
@@ -14974,13 +14974,13 @@
 "46036939": {
 "a": "9644959",
 "a_name": "Oregon",
-"ag": null,
+"ag": 1,
 "date": "2026-12-19",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644998",
 "h_name": "Arrowhead",
-"hg": null,
+"hg": 5,
 "id": "46036939",
 "ot": false,
 "rink": "Howard G. Mullett Ice Center",
@@ -16727,13 +16727,13 @@
 "46047746": {
 "a": "9645029",
 "a_name": "Waupaca",
-"ag": null,
+"ag": 7,
 "date": "2026-12-19",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644978",
 "h_name": "Beloit Memorial",
-"hg": null,
+"hg": 3,
 "id": "46047746",
 "ot": false,
 "rink": "Telfer Pavilion & Edwards Ice Arena",
@@ -18401,16 +18401,16 @@
 "46056177": {
 "a": "9645028",
 "a_name": "Tomahawk",
-"ag": null,
+"ag": 6,
 "date": "2026-12-19",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9691313",
 "h_name": "Merrill",
-"hg": null,
+"hg": 5,
 "id": "46056177",
-"ot": false,
-"rink": "Smith Multi-Purpose Center",
+"ot": true,
+"rink": "Smith Multi-Purpose Center - Merrill",
 "time": "2:00 PM"
 },
 "46056181": {
@@ -18549,19 +18549,19 @@
 "time": "2:00 PM"
 },
 "46060870": {
-"a": null,
-"a_name": "TBD",
+"a": "9644999",
+"a_name": "Brookfield",
 "ag": null,
 "date": "2026-12-28",
 "final": false,
 "g": "B",
-"h": "9644999",
-"h_name": "Brookfield",
+"h": "9645055",
+"h_name": "Wausau West",
 "hg": null,
 "id": "46060870",
 "ot": false,
 "rink": "Cornerstone Community Center",
-"time": "1:00 PM"
+"time": "12:30 PM"
 },
 "46060871": {
 "a": null,
@@ -18579,19 +18579,19 @@
 "time": "1:00 PM"
 },
 "46060872": {
-"a": null,
-"a_name": "TBD",
+"a": "9644999",
+"a_name": "Brookfield",
 "ag": null,
 "date": "2026-12-30",
 "final": false,
 "g": "B",
-"h": "9644999",
-"h_name": "Brookfield",
+"h": "9644990",
+"h_name": "Eau Claire Memorial",
 "hg": null,
 "id": "46060872",
 "ot": false,
-"rink": null,
-"time": "1:00 PM"
+"rink": "Cornerstone Community Center",
+"time": "12:30 PM"
 },
 "46060874": {
 "a": "9644998",
@@ -20760,6 +20760,21 @@
 "rink": "1st National Bank Arena",
 "time": "6:00 PM"
 },
+"46113034": {
+"a": "9645026",
+"a_name": "Northland Pines",
+"ag": null,
+"date": "2026-12-22",
+"final": false,
+"g": "B",
+"h": "9645051",
+"h_name": "Marshfield",
+"hg": null,
+"id": "46113034",
+"ot": false,
+"rink": "Marshfield Area Ice Arena",
+"time": "7:00 PM"
+},
 "46113425": {
 "a": "9645029",
 "a_name": "Waupaca",
@@ -20775,6 +20790,21 @@
 "rink": "SARA Park",
 "time": "7:00 PM"
 },
+"46115914": {
+"a": "9645006",
+"a_name": "Marquette",
+"ag": null,
+"date": "2026-12-22",
+"final": false,
+"g": "B",
+"h": "9645025",
+"h_name": "Mosinee",
+"hg": null,
+"id": "46115914",
+"ot": false,
+"rink": "Mosinee City Recreation Center",
+"time": "6:00 PM"
+},
 "46115933": {
 "a": "9645016",
 "a_name": "Sheboygan",
@@ -20789,6 +20819,66 @@
 "ot": false,
 "rink": "Appleton Family Ice Center",
 "time": "7:30 PM"
+},
+"46116122": {
+"a": null,
+"a_name": "TBD",
+"ag": null,
+"date": "2026-12-29",
+"final": false,
+"g": "G",
+"h": "9645437",
+"h_name": "Coulee Region",
+"hg": null,
+"id": "46116122",
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": null
+},
+"46116125": {
+"a": null,
+"a_name": "TBD",
+"ag": null,
+"date": "2026-12-30",
+"final": false,
+"g": "G",
+"h": "9645437",
+"h_name": "Coulee Region",
+"hg": null,
+"id": "46116125",
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": null
+},
+"46117046": {
+"a": "9645435",
+"a_name": "Wis Valley Union",
+"ag": null,
+"date": "2026-12-30",
+"final": false,
+"g": "G",
+"h": "9645407",
+"h_name": "Hudson",
+"hg": null,
+"id": "46117046",
+"ot": false,
+"rink": null,
+"time": "1:30 PM"
+},
+"46117447": {
+"a": "x9533617",
+"a_name": "Northern Lakes",
+"ag": null,
+"date": "2026-12-28",
+"final": false,
+"g": "B",
+"h": "9645037",
+"h_name": "Somerset",
+"hg": null,
+"id": "46117447",
+"ot": false,
+"rink": "Aspirus St. Luke's Sports & Event Center",
+"time": "12:00 PM"
 },
 "46118751": {
 "a": "9644992",
