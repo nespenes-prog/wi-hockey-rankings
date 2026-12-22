@@ -1,0 +1,17 @@
+Team Center page - setup
+
+1. In WordPress, add a new page titled "WI High School Team Center".
+2. Set the page address (permalink) to: wi-high-school-team-center
+   The other pages link to /wi-high-school-team-center/ on the same site.
+   If you use a different address, tell Claude so the links get updated.
+3. Set Visibility to Private, like the other two pages.
+4. Open it in Beaver Builder, add an HTML module, and paste the whole team-center-block.html file.
+5. Save and publish.
+
+Then update the two existing pages so their new "Full profile" links show up:
+- Rankings page: paste the new rankings-block.html into its HTML module.
+- Officials Dashboard: paste the new Officials_Dashboard_Block.html into its HTML module.
+
+Linking straight to a team: /wi-high-school-team-center/?g=B&team=<team id>
+Other views: ?view=conf (Conferences) and ?view=h2h&a=<id>&b=<id> (Head-to-head).
+The data updates with each daily run (teams.json), so the page never needs pasting again unless the design changes.
