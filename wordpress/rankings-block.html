@@ -68,6 +68,10 @@
     #dchr th { text-align: left; font-size: 12px; color: #666; font-weight: 600; padding: 6px 8px; border-bottom: 2px solid #E5E5E5; white-space: nowrap; }
     #dchr td { padding: 7px 8px; border-bottom: 1px solid #E5E5E5; white-space: nowrap; }
     #dchr .n { text-align: right; }
+    #dchr th[data-psort] { cursor: pointer; user-select: none; }
+    #dchr th[data-psort]:hover { color: #1F4E79; }
+    #dchr th[data-psort].dchr-sorted { color: #1F4E79; }
+    #dchr th[data-psort].dchr-sorted::after { content: attr(data-arrow); margin-left: 3px; }
     #dchr tbody.dchr-click tr { cursor: pointer; }
     #dchr tbody.dchr-click tr:hover td { background: #F4F8FC; }
     #dchr tr.dchr-sel td { background: #E8F0F8; font-weight: 600; }
@@ -203,7 +207,7 @@
   <div class="dchr-card">
     <div class="dchr-scroll">
       <table>
-        <thead><tr><th class="n">State #</th><th class="n" id="dchr-pcol2">Area #</th><th class="n" data-tip="Change in this ranking since the previous week. &#x25B2; = more penalized than before, &#x25BC; = less.">Move<span class="dchr-q">?</span></th><th>Team</th><th>Conf.</th><th class="n" id="dchr-pdivcol">Div.</th><th class="n" data-tip="Games with penalty details in the box score. Games where the penalties weren&#x2019;t entered are left out.">Games<span class="dchr-q">?</span></th><th class="n" data-tip="Penalties taken per game (number of infractions, not minutes).">Pen/game<span class="dchr-q">?</span></th><th class="n" data-tip="Penalty minutes per game. Misconducts add a lot of minutes, which is why the ranking counts penalties instead.">PIM/game<span class="dchr-q">?</span></th><th class="n" id="dchr-pmj" data-tip="5-minute majors, season total. Shown only when a team in this list has one.">Majors<span class="dchr-q">?</span></th><th class="n" id="dchr-pmc" data-tip="10-minute misconducts, season total. Shown only when a team in this list has one.">Misc.<span class="dchr-q">?</span></th><th class="n" id="dchr-pdq" data-tip="Disqualifications: game misconducts, match penalties and gross misconducts, season total. Shown only when a team in this list has one.">DQs<span class="dchr-q">?</span></th><th class="n" id="dchr-pun" data-tip="Majors, misconducts and DQs from games read before they were counted separately. These games are being re-read and will move into the three columns.">Not yet sorted<span class="dchr-q">?</span></th><th class="n" data-tip="Taking rating: how often this team goes to the box compared with what its opponents usually cause. 100 = average. 150 = 50% more penalties than expected given who they played. This is what the ranking is sorted by.">Taking<span class="dchr-q">?</span></th><th class="n" data-tip="Drawing rating: how often opponents go to the box against this team, compared with what those opponents usually take. 100 = average. High usually means a fast, skilled team that forces penalties.">Drawing<span class="dchr-q">?</span></th></tr></thead>
+        <thead><tr><th data-psort="rk" class="n">State #</th><th data-psort="pos" class="n" id="dchr-pcol2">Area #</th><th data-psort="chg" class="n" data-tip="Change in this ranking since the previous week. &#x25B2; = more penalized than before, &#x25BC; = less.">Move<span class="dchr-q">?</span></th><th data-psort="name">Team</th><th data-psort="conf">Conf.</th><th data-psort="div" class="n" id="dchr-pdivcol">Div.</th><th data-psort="gp" class="n" data-tip="Games with penalty details in the box score. Games where the penalties weren&#x2019;t entered are left out.">Games<span class="dchr-q">?</span></th><th data-psort="ppg" class="n" data-tip="Penalties taken per game (number of infractions, not minutes).">Pen/game<span class="dchr-q">?</span></th><th data-psort="pimpg" class="n" data-tip="Penalty minutes per game. Misconducts add a lot of minutes, which is why the ranking counts penalties instead.">PIM/game<span class="dchr-q">?</span></th><th data-psort="mj" class="n" id="dchr-pmj" data-tip="5-minute majors, season total. Shown only when a team in this list has one.">Majors<span class="dchr-q">?</span></th><th data-psort="mc" class="n" id="dchr-pmc" data-tip="10-minute misconducts, season total. Shown only when a team in this list has one.">Misc.<span class="dchr-q">?</span></th><th data-psort="dq" class="n" id="dchr-pdq" data-tip="Disqualifications: game misconducts, match penalties and gross misconducts, season total. Shown only when a team in this list has one.">DQs<span class="dchr-q">?</span></th><th data-psort="unsorted" class="n" id="dchr-pun" data-tip="Majors, misconducts and DQs from games read before they were counted separately. These games are being re-read and will move into the three columns.">Not yet sorted<span class="dchr-q">?</span></th><th data-psort="take" class="n" data-tip="Taking rating: how often this team goes to the box compared with what its opponents usually cause. 100 = average. 150 = 50% more penalties than expected given who they played. This is what the ranking is sorted by.">Taking<span class="dchr-q">?</span></th><th data-psort="draw" class="n" data-tip="Drawing rating: how often opponents go to the box against this team, compared with what those opponents usually take. 100 = average. High usually means a fast, skilled team that forces penalties.">Drawing<span class="dchr-q">?</span></th></tr></thead>
         <tbody id="dchr-ptable" class="dchr-click"></tbody>
       </table>
     </div>
@@ -580,6 +584,32 @@
       $("dchr-pcover").textContent = P ? "Penalty details from " + cov[0] + " of " + cov[1] + " completed " + (S.g === "B" ? "boys" : "girls") + " games so far. Grayed rows have fewer than 3 games." : "";
       if (!P) { var td0 = el("td", "dchr-muted", "Penalty data isn\u2019t available yet. It\u2019s added by the daily job."); td0.colSpan = 12; tb.appendChild(el("tr")).appendChild(td0); return; }
       var sel = selTeam(), r = penRows().filter(inScope);
+      var pos = {}; r.forEach(function (q, i) { pos[q.id] = i + 1; });   // place within this list, before re-sorting
+      var ps = S.psort || { k: "rk", dir: 1 };
+      var val = function (q) {
+        switch (ps.k) {
+          case "pos": return pos[q.id];
+          case "name": return name(q.id).toLowerCase();
+          case "conf": return ((D.conf && D.conf[q.id]) || "").toLowerCase() || null;
+          case "div": return divOf(q.id) || null;
+          case "chg": return q.chg == null ? null : q.chg;
+          case "mj": case "mc": case "dq": case "unsorted": return q[ps.k] || 0;
+          default: return q[ps.k];
+        }
+      };
+      r = r.slice().sort(function (a, b) {
+        var va = val(a), vb = val(b);
+        if (va == null && vb == null) return a.rk - b.rk;
+        if (va == null) return 1; if (vb == null) return -1;   // blanks always last
+        if (va === vb) return a.rk - b.rk;
+        return (va < vb ? -1 : 1) * ps.dir;
+      });
+      root.querySelectorAll("th[data-psort]").forEach(function (th) {
+        var on = th.getAttribute("data-psort") === ps.k;
+        th.classList.toggle("dchr-sorted", on);
+        th.setAttribute("data-arrow", on ? (ps.dir > 0 ? "\u25B2" : "\u25BC") : "");
+        th.title = "Click to sort";
+      });
       var show = {};
       ["mj", "mc", "dq", "unsorted"].forEach(function (k) { show[k] = r.some(function (q) { return (q[k] || 0) > 0; }); });
       $("dchr-pmj").hidden = !show.mj; $("dchr-pmc").hidden = !show.mc; $("dchr-pdq").hidden = !show.dq; $("dchr-pun").hidden = !show.unsorted;
@@ -588,7 +618,7 @@
         var tr = el("tr");
         if (x.id === sel) tr.className = "dchr-sel"; else if (x.gp < 3) tr.className = "dchr-thin";
         function c(t, cls) { var td = el("td", cls, t); tr.appendChild(td); return td; }
-        c(x.rk, "n"); c(idx + 1, "n");
+        c(x.rk, "n"); c(pos[x.id], "n");
         if (x.chg == null) c("new", "n flat"); else if (x.chg > 0) c("\u25B2" + x.chg, "n down"); else if (x.chg < 0) c("\u25BC" + (-x.chg), "n up"); else c("\u2013", "n flat");
         var t = c(name(x.id)); t.style.fontWeight = 600;
         if (S.scope === "state" && area().has(x.id)) t.appendChild(el("span", "dchr-tag", "area"));
@@ -886,7 +916,7 @@
       });
       grid.querySelectorAll("th[data-tip]").forEach(function (th) {
         th.addEventListener("mouseenter", function () { showTip(th); }); th.addEventListener("mouseleave", hideTip);
-        th.addEventListener("click", function () { if (pop) hideTip(); else showTip(th); });
+        th.addEventListener("click", function (e) { if (th.hasAttribute("data-psort") && !e.target.closest(".dchr-q")) { hideTip(); return; } if (pop) hideTip(); else showTip(th); });
       });
     }
     function drawAll() {
@@ -912,6 +942,15 @@
 
     root.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { S.view = b.getAttribute("data-view"); S.week = null; drawAll(); }); });
     root.querySelectorAll("[data-pod]").forEach(function (b) { b.addEventListener("click", function () { S.pod = b.getAttribute("data-pod"); drawAll(); }); });
+    root.querySelectorAll("th[data-psort]").forEach(function (th) {
+      th.addEventListener("click", function () {
+        var k = th.getAttribute("data-psort"), cur = S.psort || { k: "rk", dir: 1 };
+        // text and rank columns start low-to-high; number columns start high-to-low
+        var lowFirst = ["rk", "pos", "name", "conf", "div"].indexOf(k) >= 0;
+        S.psort = cur.k === k ? { k: k, dir: -cur.dir } : { k: k, dir: lowFirst ? 1 : -1 };
+        drawPen();
+      });
+    });
     root.querySelectorAll("[data-g]").forEach(function (b) { b.addEventListener("click", function () { S.g = b.getAttribute("data-g"); S.team = null; S.week = null; if (isConf()) S.scope = "area"; if (S.g !== "B") S.div = ""; drawAll(); }); });
     root.querySelectorAll("[data-scope]").forEach(function (b) { b.addEventListener("click", function () { S.scope = b.getAttribute("data-scope"); S.team = null; drawAll(); }); });
     var pop = null;
@@ -929,7 +968,7 @@
       th.addEventListener("mouseleave", hideTip);
       th.addEventListener("focus", function () { showTip(th); });
       th.addEventListener("blur", hideTip);
-      th.addEventListener("click", function () { if (pop) hideTip(); else showTip(th); });
+      th.addEventListener("click", function (e) { if (th.hasAttribute("data-psort") && !e.target.closest(".dchr-q")) { hideTip(); return; } if (pop) hideTip(); else showTip(th); });
     });
     window.addEventListener("scroll", hideTip, true);
     $("dchr-div").addEventListener("change", function (e) { S.div = e.target.value; S.team = null; drawAll(); });
