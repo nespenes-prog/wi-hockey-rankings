@@ -60,7 +60,7 @@ LIST_PAGE = """<table><tr><td>Regis/Altoona/McDonell</td><td>8 minutes on 4 infr
 </ul><table><tr><th>PIM</th></tr></table>"""
 r = parse_box(LIST_PAGE, "Regis/Altoona/McDonell", "Viroqua")
 assert r["a_types"] == {"Tripping": 1, "Elbowing": 1, "Too Many Men On The Ice": 1}, r["a_types"]
-assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 5, r
+assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 6, r
 assert r["h_big"] == [["1st", "7:56", "20", "Boarding", "Major"], ["1st", "7:56", "20", "Boarding", "Game Misconduct"]], r["h_big"]
 assert r["a_big"] == []
 assert r["h_kinds"] == {"Major": 1, "Misconduct": 0, "DQ": 1} and r["a_kinds"] == {"Major": 0, "Misconduct": 0, "DQ": 0}, r["h_kinds"]
@@ -69,3 +69,23 @@ assert "Gronemus" not in str(r) and "Daniel" not in str(r)
 assert r["a_goals"] == [["", "4:41", "12", ["19"], ["PP"]]] and r["h_goals"] == [], (r["a_goals"], r["h_goals"])
 assert "Isak" not in str(r) and "Wagner" not in str(r)   # jersey numbers only, never names
 print("list layout ok (goals too)")
+
+
+def test_unmatched_label_goes_to_other_team():
+    from penalties import parse_box
+    html = """
+    <table><tr><td>SPASH</td><td>4 minutes on 2 infractions</td></tr>
+    <tr><td>Wausau West</td><td>2 minutes on 1 infractions</td></tr></table>
+    <ul><li class="interval_row">1st Period</li>
+    <li class="scoring_info"><ul><li class="team_name">SPASH</li><li class="play_details">#9 Goal (#4, #22) PPG</li><li class="game_clock">3:10</li></ul></li>
+    <li class="scoring_info"><ul><li class="team_name">Wausau West</li><li class="play_details">#5 Goal</li><li class="game_clock">8:00</li></ul></li>
+    <li class="scoring_info"><ul><li class="team_name">SPASH</li><li class="play_details">#17 Tripping - Minor (2:00)</li><li class="game_clock">9:00</li></ul></li>
+    </ul>"""
+    r = parse_box(html, "Wausau West", "Stevens Point")
+    assert r["h_goals"] == [["1st", "3:10", "9", ["4", "22"], ["PP"]]], r
+    assert r["a_goals"] == [["1st", "8:00", "5", [], []]], r
+    assert r["h_players"] == {"17": [1, 2]}, r
+
+
+test_unmatched_label_goes_to_other_team()
+print("unmatched label ok")

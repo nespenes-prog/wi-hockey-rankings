@@ -13,7 +13,7 @@ from scrape import get, DATA
 
 GAMES_FILE = DATA / "games.json"
 BOX_FILE = DATA / "boxscores.json"
-PARSER_VERSION = 5  # bump when the reader improves; older games get re-read once, last in line
+PARSER_VERSION = 6  # bump when the reader improves; older games get re-read once, last in line
 TOTALS_RE = re.compile(r"(\d+)\s+minutes?\s+on\s+(\d+)\s+infractions?", re.I)
 TYPE_RE = re.compile(r"[-–]\s*(Double Minor|Minor|Major|Gross Misconduct|Game Misconduct|Misconduct|Match)\b", re.I)
 
@@ -64,6 +64,8 @@ def parse_box(html, a_name, h_name):
         return dict(status="missing", reason="no penalty totals")
     totals = totals[:2]
     side = [which_team(t[0], a_name, h_name) for t in totals]
+    if side.count(None) == 1 and side.count("a") + side.count("h") == 1:
+        side = [s or ("h" if "a" in side else "a") for s in side]  # one label matched: the other is the other team
     if sorted(s for s in side if s) != ["a", "h"]:
         side = ["a", "h"]  # fall back to page order: visitor first, like the scoreboard
     out = dict(status="ok", v=PARSER_VERSION)
@@ -100,10 +102,25 @@ def parse_box(html, a_name, h_name):
                 t = next((c.get_text(" ", strip=True) for c in cells if c is not d and which_team(c.get_text(" ", strip=True), a_name, h_name)), "")
                 clk = next((c.get_text(strip=True) for c in cells if re.fullmatch(r"\d{1,2}:\d{2}", c.get_text(strip=True))), "")
                 lines.append((t, d, per, clk))
+    # Some sites label a team differently from the schedule (a school's short name, say),
+    # so a label we can't match is given to the other team when that's the only way it can go.
+    known = {lab: s for (lab, _, _), s in zip(totals, side) if lab}
+    def team_of(label):
+        if label in known:
+            return known[label]
+        t = which_team(label, a_name, h_name)
+        if t:
+            return t
+        labels = {l for l, *_ in lines}
+        unknown = [l for l in labels if l not in known and not which_team(l, a_name, h_name)]
+        matched = {known.get(l) or which_team(l, a_name, h_name) for l in labels} - {None}
+        if len(unknown) == 1 and len(matched) == 1:
+            return "h" if matched == {"a"} else "a"
+        return None
     for label, desc_cell, per, clk in lines:
         if not (TYPE_RE.search(desc_cell.get_text(" ", strip=True)) and "(" in desc_cell.get_text()):
             # a goal, not a penalty: keep jersey numbers only (scorer first, then assists), never names
-            team = which_team(label, a_name, h_name)
+            team = team_of(label)
             full = desc_cell.get_text(" ", strip=True)
             nums = re.findall(r"#\s*(\d+)", full)
             if team and nums and not re.search(r"\(\d{1,2}:\d{2}\)", full):
@@ -111,7 +128,7 @@ def parse_box(html, a_name, h_name):
                         if re.search(pat, full, re.I)]
                 out[team + "_goals"].append([per, clk, nums[0], nums[1:3], tags])
             continue
-        team = which_team(label, a_name, h_name)
+        team = team_of(label)
         if not team:
             continue
         full = desc_cell.get_text(" ", strip=True)
@@ -151,8 +168,9 @@ def main():
         b = box.get(gid)
         if b and b["status"] == "ok":
             v = b.get("v", 1)
-            if v < 3 or (v < PARSER_VERSION and (b.get("a_major", 0) + b.get("h_major", 0)) > 0) \
-                    or (C.GOALS_BACKFILL and "gok" not in b):  # re-read older games once for goals, when switched on
+            if v < 3 or (v < 5 and (b.get("a_major", 0) + b.get("h_major", 0)) > 0) \
+                    or (C.GOALS_BACKFILL and "gok" not in b) \
+                    or (b.get("v", 0) < 6 and b.get("status") == "ok" and not b.get("gok")):  # re-read older games once for goals, when switched on
                 redo.append(g)
             continue
         gday = dt.date.fromisoformat(g["date"])

@@ -84,6 +84,10 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         continue-on-error: true
         run: python scripts/trends.py
+      - name: Team Center
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/teams.py
       - name: Save results
         if: steps.check.outputs.skip != 'true'
         run: |

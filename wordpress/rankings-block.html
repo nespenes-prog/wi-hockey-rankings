@@ -146,7 +146,7 @@
       <div class="dchr-chart" id="dchr-chart"></div>
     </div>
     <div class="dchr-card">
-      <div><span class="dchr-big" id="dchr-team">&#x2014;</span> <span class="dchr-muted" id="dchr-teamline"></span></div>
+      <div><span class="dchr-big" id="dchr-team">&#x2014;</span> <span class="dchr-muted" id="dchr-teamline"></span> <a id="dchr-tclink" href="#" style="font-size:13px;font-weight:600;color:#1F4E79;white-space:nowrap" hidden>Full profile &rarr;</a></div>
       <div class="dchr-why" id="dchr-why" hidden></div>
       <div class="dchr-sub">Results</div>
       <div class="dchr-scroll"><table><tbody id="dchr-results"></tbody></table></div>
@@ -252,6 +252,7 @@
   <script>
   (function () {
     // Data file published by GitHub Pages each morning.
+    var TC_PAGE = "/wi-high-school-team-center/";  // Team Center page address (same site)
     var DATA_URL = "https://nespenes-prog.github.io/wi-hockey-rankings/data/rankings.json";
 
     var root = document.getElementById("dchr");
@@ -469,6 +470,7 @@
       var id = selTeam(), x = rows().find(function (r) { return r.id === id; });
       $("dchr-team").textContent = id ? name(id) : "\u2014";
       $("dchr-teamline").textContent = x ? "#" + x.rk + " statewide \u00B7 " + x.w + "-" + x.l + "-" + x.t + " \u00B7 rating " + x.k : "";
+      var tc = $("dchr-tclink"); tc.hidden = !id; if (id) tc.href = TC_PAGE + "?g=" + S.g + "&team=" + encodeURIComponent(id);
       drawWhy(id);
       var tb = $("dchr-results"); tb.innerHTML = "";
       var res = G().results.filter(function (g) { return g[1] === id || g[2] === id; });

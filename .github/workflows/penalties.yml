@@ -65,12 +65,16 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         continue-on-error: true
         run: python scripts/trends.py
+      - name: Team Center
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/teams.py
       - name: Save results
         if: steps.check.outputs.skip != 'true'
         run: |
           git config user.name "rankings-bot"
           git config user.email "rankings-bot@users.noreply.github.com"
-          git add docs/data/boxscores.json docs/data/penalties.json docs/data/trends.json
+          git add docs/data/boxscores.json docs/data/penalties.json docs/data/trends.json docs/data/teams.json
           git commit -m "Penalty catch-up $(date -u +%Y-%m-%dT%H:%M)" || echo "No changes"
           git pull --rebase -X theirs origin main
           git push origin HEAD:main
