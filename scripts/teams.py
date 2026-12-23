@@ -1,7 +1,7 @@
 """Team Center data: a full profile for every team, plus conference standings.
 
 Reads the files the other steps already write (games, box scores, rankings,
-penalties, playoffs) and writes docs/data/teams.json. Nothing is fetched.
+penalties, playoffs) and writes docs/data/team_center.json. Nothing is fetched.
 
 Notes
 - Goal clocks count up (time elapsed in the period), so goals can be put in order.
@@ -239,7 +239,7 @@ def main():
             )
         out["genders"][g] = dict(profiles=profiles, conferences=conf_tables, area=RG.get("area", []), avg_k=round(sum(K.values()) / len(K)) if K else None)
     out["names"] = names
-    (DATA / "teams.json").write_text(json.dumps(out, separators=(",", ":")))
+    (DATA / "team_center.json").write_text(json.dumps(out, separators=(",", ":")))
     for g, d in out["genders"].items():
         print(f"{g}: {len(d['profiles'])} team profiles, {len(d['conferences'])} conference tables")
 

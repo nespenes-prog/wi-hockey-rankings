@@ -14,4 +14,4 @@ Then update the two existing pages so their new "Full profile" links show up:
 
 Linking straight to a team: /wi-high-school-team-center/?g=B&team=<team id>
 Other views: ?view=conf (Conferences) and ?view=h2h&a=<id>&b=<id> (Head-to-head).
-The data updates with each daily run (teams.json), so the page never needs pasting again unless the design changes.
+The data updates with each daily run (team_center.json), so the page never needs pasting again unless the design changes.
