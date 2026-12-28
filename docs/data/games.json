@@ -1016,7 +1016,7 @@
 "hg": null,
 "id": "45892673",
 "ot": false,
-"rink": "McFarland Community Ice Arena",
+"rink": "McFarland Community Ice Arena - Main Rink",
 "time": "7:30 PM"
 },
 "45895905": {
@@ -5160,14 +5160,14 @@
 "time": "7:00 PM"
 },
 "45918530": {
-"a": "x9533629",
-"a_name": "La Crescent-Hokah",
+"a": "9645033",
+"a_name": "Baldwin-Woodville",
 "ag": null,
 "date": "2026-12-28",
 "final": false,
 "g": "B",
-"h": "9645033",
-"h_name": "Baldwin-Woodville",
+"h": "x9533629",
+"h_name": "La Crescent-Hokah",
 "hg": null,
 "id": "45918530",
 "ot": false,
@@ -5802,7 +5802,7 @@
 "id": "45924768",
 "ot": false,
 "rink": "Madison Ice Arena",
-"time": "7:30 PM"
+"time": "6:30 PM"
 },
 "45924797": {
 "a": "9645032",
@@ -6986,8 +6986,8 @@
 "hg": null,
 "id": "45933915",
 "ot": false,
-"rink": "McFarland Community Ice Arena",
-"time": "7:00 PM"
+"rink": "McFarland Community Ice Arena - Main Rink",
+"time": "7:30 PM"
 },
 "45933916": {
 "a": null,
@@ -13000,13 +13000,13 @@
 "date": "2026-12-29",
 "final": false,
 "g": "B",
-"h": null,
-"h_name": "TBD",
+"h": "9645055",
+"h_name": "Wausau West",
 "hg": null,
 "id": "46008184",
 "ot": false,
-"rink": "Cornerstone Community Center - Rink 3",
-"time": null
+"rink": "Cornerstone Community Center - Rink 4",
+"time": "7:30 PM"
 },
 "46008188": {
 "a": "9644998",
@@ -13802,8 +13802,8 @@
 "time": "7:00 PM"
 },
 "46023115": {
-"a": null,
-"a_name": "TBD",
+"a": "9645412",
+"a_name": "Bay Area",
 "ag": null,
 "date": "2026-12-28",
 "final": false,
@@ -13814,7 +13814,7 @@
 "id": "46023115",
 "ot": false,
 "rink": "Beaver Dam Family Center Ice Arena",
-"time": null
+"time": "4:00 PM"
 },
 "46023118": {
 "a": null,
@@ -15154,13 +15154,13 @@
 "46039301": {
 "a": "9645014",
 "a_name": "De Pere",
-"ag": null,
+"ag": 1,
 "date": "2026-12-27",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645073",
 "h_name": "Houghton, MI",
-"hg": null,
+"hg": 6,
 "id": "46039301",
 "ot": false,
 "rink": "John Macinnes Student Ice Arena",
@@ -19865,18 +19865,18 @@
 "time": null
 },
 "46078075": {
-"a": "9644958",
-"a_name": "McFarland",
+"a": "9644996",
+"a_name": "River Falls",
 "ag": null,
 "date": "2026-12-28",
 "final": false,
 "g": "B",
-"h": "9644996",
-"h_name": "River Falls",
+"h": "9644958",
+"h_name": "McFarland",
 "hg": null,
 "id": "46078075",
 "ot": false,
-"rink": "McFarland Community Ice Arena",
+"rink": "McFarland Community Ice Arena - Main Rink",
 "time": "7:30 PM"
 },
 "46078076": {
@@ -20461,14 +20461,14 @@
 "time": null
 },
 "46104233": {
-"a": "x9533594",
-"a_name": "Fairmont",
+"a": "9645037",
+"a_name": "Somerset",
 "ag": null,
 "date": "2026-12-29",
 "final": false,
 "g": "B",
-"h": "9645037",
-"h_name": "Somerset",
+"h": "x9533594",
+"h_name": "Fairmont",
 "hg": null,
 "id": "46104233",
 "ot": false,
@@ -20637,8 +20637,8 @@
 "hg": null,
 "id": "46105552",
 "ot": false,
-"rink": "Duluth Heritage Sports Center",
-"time": "3:00 PM"
+"rink": "Heritage Holiday Classic",
+"time": "11:30 AM"
 },
 "46105559": {
 "a": "9645059",
@@ -20865,21 +20865,6 @@
 "rink": null,
 "time": "1:30 PM"
 },
-"46117447": {
-"a": "x9533617",
-"a_name": "Northern Lakes",
-"ag": null,
-"date": "2026-12-28",
-"final": false,
-"g": "B",
-"h": "9645037",
-"h_name": "Somerset",
-"hg": null,
-"id": "46117447",
-"ot": false,
-"rink": "Aspirus St. Luke's Sports & Event Center",
-"time": "12:00 PM"
-},
 "46118751": {
 "a": "9644992",
 "a_name": "Hudson",
@@ -20895,6 +20880,36 @@
 "rink": "Iron Trail Motors Event Center",
 "time": "3:00 PM"
 },
+"46122167": {
+"a": "9645060",
+"a_name": "WSFLG",
+"ag": null,
+"date": "2027-01-05",
+"final": false,
+"g": "B",
+"h": "x9533624",
+"h_name": "SPA",
+"hg": null,
+"id": "46122167",
+"ot": false,
+"rink": "Drake Arena",
+"time": "7:00 PM"
+},
+"46122192": {
+"a": "9645060",
+"a_name": "WSFLG",
+"ag": null,
+"date": "2027-01-11",
+"final": false,
+"g": "B",
+"h": "x9533636",
+"h_name": "Moose Lake Area",
+"hg": null,
+"id": "46122192",
+"ot": false,
+"rink": "First National Bank Arena",
+"time": "6:00 PM"
+},
 "46122675": {
 "a": "9645133",
 "a_name": "Calumet (MI)",
@@ -20908,6 +20923,21 @@
 "id": "46122675",
 "ot": false,
 "rink": "SDC - Student Development Complex",
+"time": "2:00 PM"
+},
+"46122847": {
+"a": "x9533726",
+"a_name": "Robbinsdale Armstrong/Cooper",
+"ag": null,
+"date": "2026-12-29",
+"final": false,
+"g": "B",
+"h": "9645053",
+"h_name": "Stevens Point",
+"hg": null,
+"id": "46122847",
+"ot": false,
+"rink": "Community First Champion Center",
 "time": "2:00 PM"
 }
 }
