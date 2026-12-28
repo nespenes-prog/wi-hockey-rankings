@@ -1,0 +1,83 @@
+name: Holiday tournament runs
+
+# Temporary: extra full runs at 2, 5 and 9 PM Central on Dec 28-30, 2026, the busy holiday
+# tournament days (about 140 games). Quiet hours are lifted for these runs only; pacing is the
+# same as always (2-5 s per schedule page, 10-15 s per box score) and any 403/429/503 still stops it.
+# The normal 10:15 AM / 1:15 PM catch-ups skip these days; the 8:15 AM daily run is unchanged.
+# Delete this file after Dec 30.
+on:
+  schedule:
+    - cron: "0 20 28,29,30 12 *"   # 2 PM Central
+    - cron: "0 23 28,29,30 12 *"   # 5 PM Central
+    - cron: "0 3 29,30,31 12 *"    # 9 PM Central (3 AM UTC the next day)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: rankings
+
+jobs:
+  holiday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      BOX_MAX_PER_RUN: "40"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Only on Dec 28-30 (Central time)
+        id: check
+        run: |
+          D=$(date -u -d "-6 hours" +%Y%m%d)
+          case "$D" in 20261228|20261229|20261230) ;; *)
+            echo "Not a holiday tournament day - nothing to do."; echo "skip=true" >> "$GITHUB_OUTPUT";; esac
+      - name: Short random start (0-5 min)
+        if: github.event_name == 'schedule' && steps.check.outputs.skip != 'true'
+        run: sleep $(( RANDOM % 301 ))
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+        if: steps.check.outputs.skip != 'true'
+      - name: Fetch games
+        if: steps.check.outputs.skip != 'true'
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: python scripts/scrape.py
+      - name: Compute ratings
+        if: steps.check.outputs.skip != 'true'
+        run: python scripts/build.py
+      - name: Playoff picture
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/playoffs.py
+      - name: Fetch box scores (penalties)
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: python scripts/penalties.py
+      - name: Compute penalty ratings
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/build_penalties.py
+      - name: Season trends
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/trends.py
+      - name: Team Center
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/teams.py
+      - name: Save results   # leaves last_run.txt alone, so the next morning's 8:15 run still happens
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          git config user.name "rankings-bot"
+          git config user.email "rankings-bot@users.noreply.github.com"
+          git add docs/data
+          git commit -m "Holiday tournament update $(date -u +%Y-%m-%dT%H:%MZ)" || echo "No changes"
+          git pull --rebase -X theirs origin main
+          git push origin HEAD:main
