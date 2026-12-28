@@ -1,14 +1,15 @@
 name: Holiday tournament runs
 
-# Temporary: extra full runs at 2, 5 and 9 PM Central on Dec 28-30, 2026, the busy holiday
+# Temporary: extra full runs at 3, 6 and 9 PM Central (2, 6, 9 on Dec 28) on Dec 28-30, 2026, the busy holiday
 # tournament days (about 140 games). Quiet hours are lifted for these runs only; pacing is the
 # same as always (2-5 s per schedule page, 10-15 s per box score) and any 403/429/503 still stops it.
 # The normal 10:15 AM / 1:15 PM catch-ups skip these days; the 8:15 AM daily run is unchanged.
 # Delete this file after Dec 30.
 on:
   schedule:
-    - cron: "0 20 28,29,30 12 *"   # 2 PM Central
-    - cron: "0 23 28,29,30 12 *"   # 5 PM Central
+    - cron: "0 20 28 12 *"         # 2 PM Central, Dec 28 only (the first day started at 2)
+    - cron: "0 21 29,30 12 *"      # 3 PM Central
+    - cron: "0 0 29,30,31 12 *"    # 6 PM Central (midnight UTC, the next day)
     - cron: "0 3 29,30,31 12 *"    # 9 PM Central (3 AM UTC the next day)
   workflow_dispatch:
 
