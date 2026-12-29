@@ -68,7 +68,9 @@
     #dchr th { text-align: left; font-size: 12px; color: #666; font-weight: 600; padding: 6px 8px; border-bottom: 2px solid #E5E5E5; white-space: nowrap; }
     #dchr td { padding: 7px 8px; border-bottom: 1px solid #E5E5E5; white-space: nowrap; }
     #dchr .n { text-align: right; }
-    #dchr th[data-psort] { cursor: pointer; user-select: none; }
+    #dchr th[data-psort], #dchr th[data-rsort] { cursor: pointer; user-select: none; }
+    #dchr th[data-rsort]:hover, #dchr th[data-rsort].dchr-sorted { color: #1F4E79; }
+    #dchr th[data-rsort].dchr-sorted::after { content: attr(data-arrow); margin-left: 3px; }
     #dchr th[data-psort]:hover { color: #1F4E79; }
     #dchr th[data-psort].dchr-sorted { color: #1F4E79; }
     #dchr th[data-psort].dchr-sorted::after { content: attr(data-arrow); margin-left: 3px; }
@@ -136,7 +138,7 @@
   <div class="dchr-card">
     <div class="dchr-scroll">
       <table>
-        <thead><tr><th class="n">State #</th><th class="n" id="dchr-col2">Area #</th><th class="n" data-tip="Change in statewide rank since the previous week. &#x25B2; = moved up, &#x25BC; = moved down, &#x201C;new&#x201D; = first week with a game.">Move<span class="dchr-q">?</span></th><th>Team</th><th>Conf.</th><th class="n" id="dchr-divcol">Div.</th><th>Record</th><th class="n" data-tip="Power rating (KRACH). Built from who beat whom and how strong those opponents are. Score margins don&#x2019;t count, so running up the score earns nothing. 100 = an average team. A team rated twice as high as another is expected to win about 2 of 3 meetings.">Rating<span class="dchr-q">?</span></th><th class="n" data-tip="Strength of schedule: the average rating of the opponents this team has played so far. 100 = an average opponent. Higher means a tougher schedule, which is why a team with losses can still rank well.">Sched. strength<span class="dchr-q">?</span></th><th class="n" data-tip="A second opinion based on scores: how many goals per game better (+) or worse (&#x2212;) than an average team, adjusted for opponents. Each game counts at most a 5-goal margin so blowouts don&#x2019;t skew it. When this and Rating disagree, a team has likely been lucky or unlucky in close games.">Goal rating<span class="dchr-q">?</span></th></tr></thead>
+        <thead><tr><th class="n" data-rsort="rk">State #</th><th class="n" id="dchr-col2">Area #</th><th class="n" data-rsort="chg" data-tip="Change in statewide rank since the previous week. &#x25B2; = moved up, &#x25BC; = moved down, &#x201C;new&#x201D; = first week with a game.">Move<span class="dchr-q">?</span></th><th>Team</th><th>Conf.</th><th class="n" id="dchr-divcol">Div.</th><th data-rsort="rec">Record</th><th class="n" data-rsort="k" data-tip="Power rating (KRACH). Built from who beat whom and how strong those opponents are. Score margins don&#x2019;t count, so running up the score earns nothing. 100 = an average team. A team rated twice as high as another is expected to win about 2 of 3 meetings.">Rating<span class="dchr-q">?</span></th><th class="n" data-rsort="sos" data-tip="Strength of schedule: the average rating of the opponents this team has played so far. 100 = an average opponent. Higher means a tougher schedule, which is why a team with losses can still rank well.">Sched. strength<span class="dchr-q">?</span></th><th class="n" data-rsort="gr" data-tip="A second opinion based on scores: how many goals per game better (+) or worse (&#x2212;) than an average team, adjusted for opponents. Each game counts at most a 5-goal margin so blowouts don&#x2019;t skew it. When this and Rating disagree, a team has likely been lucky or unlucky in close games.">Goal rating<span class="dchr-q">?</span></th></tr></thead>
         <tbody id="dchr-table" class="dchr-click"></tbody>
       </table>
     </div>
@@ -322,11 +324,28 @@
       $("dchr-col2").textContent = isConf() ? "Conf #" : (S.div && hasDiv() && S.scope === "state") ? "Div #" : "Area #";
       $("dchr-divcol").hidden = !hasDiv();
       if (!r.length) { var td = el("td", "dchr-muted", "No results yet."); td.colSpan = 10; tb.appendChild(el("tr")).appendChild(td); }
+      var place = {}; r.forEach(function (x, i) { place[x.id] = i + 1; });   // Area/Conf/Div # before re-sorting
+      var rs = S.rsort || { k: "rk", dir: 1 };
+      var rv = function (x) {
+        if (rs.k === "rec") { var gp = x.w + x.l + x.t; return gp ? (x.w + x.t / 2) / gp + x.w / 1000 : null; }   // win %, then wins
+        return x[rs.k] == null ? null : x[rs.k];
+      };
+      r = r.slice().sort(function (a2, b2) {
+        var va = rv(a2), vb = rv(b2);
+        if (va == null && vb == null) return a2.rk - b2.rk;
+        if (va == null) return 1; if (vb == null) return -1;
+        if (va === vb) return a2.rk - b2.rk;
+        return (va < vb ? -1 : 1) * rs.dir;
+      });
+      root.querySelectorAll("th[data-rsort]").forEach(function (th) {
+        var on = th.getAttribute("data-rsort") === rs.k;
+        th.classList.toggle("dchr-sorted", on); th.setAttribute("data-arrow", on ? (rs.dir > 0 ? "\u25B2" : "\u25BC") : "");
+      });
       r.forEach(function (x, idx) {
         var tr = el("tr");
         if (x.id === sel) tr.className = "dchr-sel"; else if (x.w + x.l + x.t < 3) tr.className = "dchr-thin";
         function c(t, cls) { var td = el("td", cls, t); tr.appendChild(td); return td; }
-        c(x.rk, "n"); c(rankedView() ? idx + 1 : (x.ark || ""), "n");
+        c(x.rk, "n"); c(rankedView() ? place[x.id] : (x.ark || ""), "n");
         if (x.chg == null) c("new", "n flat"); else if (x.chg > 0) c("\u25B2" + x.chg, "n up"); else if (x.chg < 0) c("\u25BC" + (-x.chg), "n down"); else c("\u2013", "n flat");
         var t = c(name(x.id)); t.style.fontWeight = 600;
         if (S.scope === "state" && a.has(x.id)) t.appendChild(el("span", "dchr-tag", "area"));
@@ -916,7 +935,7 @@
       });
       grid.querySelectorAll("th[data-tip]").forEach(function (th) {
         th.addEventListener("mouseenter", function () { showTip(th); }); th.addEventListener("mouseleave", hideTip);
-        th.addEventListener("click", function (e) { if (th.hasAttribute("data-psort") && !e.target.closest(".dchr-q")) { hideTip(); return; } if (pop) hideTip(); else showTip(th); });
+        th.addEventListener("click", function (e) { if ((th.hasAttribute("data-psort") || th.hasAttribute("data-rsort")) && !e.target.closest(".dchr-q")) { hideTip(); return; } if (pop) hideTip(); else showTip(th); });
       });
     }
     function drawAll() {
@@ -942,6 +961,13 @@
 
     root.querySelectorAll("[data-view]").forEach(function (b) { b.addEventListener("click", function () { S.view = b.getAttribute("data-view"); S.week = null; drawAll(); }); });
     root.querySelectorAll("[data-pod]").forEach(function (b) { b.addEventListener("click", function () { S.pod = b.getAttribute("data-pod"); drawAll(); }); });
+    root.querySelectorAll("th[data-rsort]").forEach(function (th) {
+      th.addEventListener("click", function () {
+        var k = th.getAttribute("data-rsort"), cur = S.rsort || { k: "rk", dir: 1 };
+        S.rsort = cur.k === k ? { k: k, dir: -cur.dir } : { k: k, dir: k === "rk" ? 1 : -1 };   // rank starts at #1; the rest start highest
+        drawTable();
+      });
+    });
     root.querySelectorAll("th[data-psort]").forEach(function (th) {
       th.addEventListener("click", function () {
         var k = th.getAttribute("data-psort"), cur = S.psort || { k: "rk", dir: 1 };
@@ -968,7 +994,7 @@
       th.addEventListener("mouseleave", hideTip);
       th.addEventListener("focus", function () { showTip(th); });
       th.addEventListener("blur", hideTip);
-      th.addEventListener("click", function (e) { if (th.hasAttribute("data-psort") && !e.target.closest(".dchr-q")) { hideTip(); return; } if (pop) hideTip(); else showTip(th); });
+      th.addEventListener("click", function (e) { if ((th.hasAttribute("data-psort") || th.hasAttribute("data-rsort")) && !e.target.closest(".dchr-q")) { hideTip(); return; } if (pop) hideTip(); else showTip(th); });
     });
     window.addEventListener("scroll", hideTip, true);
     $("dchr-div").addEventListener("change", function (e) { S.div = e.target.value; S.team = null; drawAll(); });
