@@ -170,7 +170,6 @@
       var pp = p.pp, gg = p.goal_games || 0;
       var exw = p.ahead.reduce(function (s, a) { return s + a[3]; }, 0);
       return {
-        ppPct: pp.opp ? pp.g / pp.opp : null, pkPct: pp.own ? 1 - pp.ga / pp.own : null,
         gfpg: p.gp ? p.gf / p.gp : null, gapg: p.gp ? p.ga / p.gp : null,
         projW: p.rec[0] + exw, projL: p.rec[1] + (p.ahead.length - exw), gg: gg
       };
@@ -192,8 +191,8 @@
       var t = function (v, l, s) { return '<div class="tile"><div class="v">' + v + '</div><div class="l">' + l + "</div>" + (s ? '<div class="s">' + s + "</div>" : "") + "</div>"; };
       h += '<div class="tiles">'
         + t(f1(c.gfpg) + " – " + f1(c.gapg), "Goals for – against per game", (p.gf - p.ga >= 0 ? "+" : "") + (p.gf - p.ga) + " goal difference")
-        + t(pct(c.ppPct), "Power play (est.)", p.pp.g + " PP goals in " + c.gg + " games with goal details")
-        + t(pct(c.pkPct), "Penalty kill (est.)", p.pp.ga + " PP goals allowed")
+        + t(p.pp.g + " – " + p.pp.ga, "Power-play goals for – against", c.gg + " games with goal details")
+        + t(p.pp.shg + " – " + p.pp.shga, "Shorthanded goals for – against", "")
         + t(f1(p.disc.pimpg), "Penalty minutes per game", p.disc.rk ? "#" + p.disc.rk + " most penalized" : "")
         + t(p.sos_left ? p.sos_left : "–", "Avg. rating of opponents left", "league average " + G().avg_k + (p.sos_left ? (p.sos_left > G().avg_k ? " · tougher than average" : " · easier than average") : ""))
         + t(Math.round(c.projW) + "-" + Math.round(c.projL), "Projected final record", p.ahead.length + " games left")
@@ -212,15 +211,12 @@
       h += '<div class="card"><h3>Scoring by period</h3>' + periodChart(p) + (p.goal_games ? '<table style="margin-top:8px"><thead><tr><th></th>' + ["1st", "2nd", "3rd", "OT1", "OT2"].slice(0, perCount(p)).map(function (l) { return '<th class="n">' + l + "</th>"; }).join("") + '</tr></thead><tbody><tr><td>Scored</td>' + pf.slice(0, perCount(p)).map(function (v) { return '<td class="n">' + v + "</td>"; }).join("") + "</tr><tr><td>Allowed</td>" + pa.slice(0, perCount(p)).map(function (v) { return '<td class="n">' + v + "</td>"; }).join("") + "</tr><tr><td>Difference</td>" + pf.slice(0, perCount(p)).map(function (v, i) { var d = v - pa[i]; return '<td class="n ' + (d > 0 ? "W-txt" : d < 0 ? "L-txt" : "") + '">' + (d > 0 ? "+" : "") + d + "</td>"; }).join("") + '</tr></tbody></table><p class="muted">From ' + p.goal_games + " of " + p.gp + " games (the ones with full goal details).</p>" : "") + "</div>";
       // special teams
       h += '<div class="card"><h3>Special teams</h3><div class="kv">'
-        + "<div>Power-play goals</div><div>" + p.pp.g + "</div>"
-        + "<div>Opponent minors (≈ power plays)</div><div>" + p.pp.opp + "</div>"
-        + "<div>Power play %</div><div>" + pct(c.ppPct, 1) + "</div>"
-        + "<div>Power-play goals allowed</div><div>" + p.pp.ga + "</div>"
-        + "<div>Own minors (≈ times shorthanded)</div><div>" + p.pp.own + "</div>"
-        + "<div>Penalty kill %</div><div>" + pct(c.pkPct, 1) + "</div>"
-        + "<div>Shorthanded goals for / against</div><div>" + p.pp.shg + " / " + p.pp.shga + "</div>"
+        + "<div>Power-play goals for</div><div>" + p.pp.g + "</div>"
+        + "<div>Power-play goals against</div><div>" + p.pp.ga + "</div>"
+        + "<div>Shorthanded goals for</div><div>" + p.pp.shg + "</div>"
+        + "<div>Shorthanded goals against</div><div>" + p.pp.shga + "</div>"
         + "<div>Empty-net goals</div><div>" + p.pp.eng + "</div>"
-        + '</div><p class="muted" style="margin-top:10px">Estimated: each minor penalty counts as one power play. Matching minors and 5-on-3s make it a little rough.</p></div>';
+        + '</div><p class="muted" style="margin-top:10px">Counted from the goal labels in the box scores (' + c.gg + " of " + p.gp + ' games). Power-play goals against are the other team\'s power-play goals; shorthanded goals against are ones the other team scored while killing a penalty.</p></div>';
       // scorers
       h += '<div class="card"><h3>Scoring leaders</h3>' + (p.scorers.length ? '<div class="scroll"><table><thead><tr><th>Jersey</th><th class="n">G</th><th class="n">A</th><th class="n">Pts</th><th class="n">PP pts</th><th class="n">Pts/GP</th><th class="n">PIM</th></tr></thead><tbody>'
         + p.scorers.map(function (s) { return "<tr><td>#" + esc(s[0]) + '</td><td class="n">' + s[1] + '</td><td class="n">' + s[2] + '</td><td class="n"><b>' + s[3] + '</b></td><td class="n">' + s[4] + '</td><td class="n">' + (p.goal_games ? (s[3] / p.goal_games).toFixed(2) : "–") + '</td><td class="n">' + s[6] + "</td></tr>"; }).join("")
@@ -300,8 +296,10 @@
         + '<tr><td class="n">' + rec(A.rec) + '</td><td style="text-align:center;color:#666">Record</td><td>' + rec(B.rec) + "</td></tr>"
         + row("Goals for / game", ca.gfpg, cb.gfpg, "hi", f1)
         + row("Goals against / game", ca.gapg, cb.gapg, "lo", f1)
-        + row("Power play %", ca.ppPct, cb.ppPct, "hi", pct)
-        + row("Penalty kill %", ca.pkPct, cb.pkPct, "hi", pct)
+        + row("Power-play goals for", A.pp.g, B.pp.g, "hi")
+        + row("Power-play goals against", A.pp.ga, B.pp.ga, "lo")
+        + row("Shorthanded goals for", A.pp.shg, B.pp.shg, "hi")
+        + row("Shorthanded goals against", A.pp.shga, B.pp.shga, "lo")
         + row("Penalty minutes / game", A.disc.pimpg, B.disc.pimpg, "lo", f1)
         + row("Majors + misc. + DQs", (A.disc.mj || 0) + (A.disc.mc || 0) + (A.disc.dq || 0), (B.disc.mj || 0) + (B.disc.mc || 0) + (B.disc.dq || 0), "lo")
         + row("Win % when scoring first", winp(A.flow.first), winp(B.flow.first), "hi", pct)
