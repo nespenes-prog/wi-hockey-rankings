@@ -2192,13 +2192,13 @@
 "45904222": {
 "a": "9644954",
 "a_name": "Madison Edgewood",
-"ag": null,
+"ag": 6,
 "date": "2026-12-28",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644971",
 "h_name": "Fond du Lac Springs",
-"hg": null,
+"hg": 0,
 "id": "45904222",
 "ot": false,
 "rink": "Cornerstone Community Center",
@@ -2931,13 +2931,13 @@
 "date": "2026-12-29",
 "final": false,
 "g": "G",
-"h": null,
-"h_name": "TBD",
+"h": "9645437",
+"h_name": "Coulee Region",
 "hg": null,
 "id": "45905087",
 "ot": false,
 "rink": "Beaver Dam Family Center Ice Arena",
-"time": null
+"time": "4:00 PM"
 },
 "45905088": {
 "a": "9645405",
@@ -3150,8 +3150,8 @@
 "time": "5:30 PM"
 },
 "45905227": {
-"a": null,
-"a_name": "TBD",
+"a": "9644983",
+"a_name": "Middleton",
 "ag": null,
 "date": "2026-12-29",
 "final": false,
@@ -3162,7 +3162,7 @@
 "id": "45905227",
 "ot": false,
 "rink": "Poppy Waterman Ice Arena",
-"time": null
+"time": "5:30 PM"
 },
 "45905230": {
 "a": null,
@@ -10106,19 +10106,19 @@
 "time": "7:00 PM"
 },
 "45966433": {
-"a": null,
-"a_name": "TBD",
+"a": "9644952",
+"a_name": "Baraboo/Portage",
 "ag": null,
 "date": "2026-12-29",
 "final": false,
 "g": "B",
-"h": "9644952",
-"h_name": "Baraboo/Portage",
+"h": "x9533629",
+"h_name": "La Crescent-Hokah",
 "hg": null,
 "id": "45966433",
 "ot": false,
 "rink": "Poppy Waterman Ice Arena",
-"time": null
+"time": "10:00 AM"
 },
 "45966434": {
 "a": null,
@@ -12067,13 +12067,13 @@
 "45996891": {
 "a": "9644955",
 "a_name": "Milton",
-"ag": null,
+"ag": 5,
 "date": "2026-12-28",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9644981",
 "h_name": "Madison Memorial",
-"hg": null,
+"hg": 6,
 "id": "45996891",
 "ot": false,
 "rink": "Madison Ice Arena",
@@ -15368,13 +15368,13 @@
 "date": "2026-12-29",
 "final": false,
 "g": "B",
-"h": null,
-"h_name": "TBD",
+"h": "9644978",
+"h_name": "Beloit Memorial",
 "hg": null,
 "id": "46040235",
 "ot": false,
 "rink": "Poppy Waterman Ice Arena",
-"time": null
+"time": "3:00 PM"
 },
 "46040239": {
 "a": "9645046",
@@ -19119,8 +19119,8 @@
 "time": "7:00 PM"
 },
 "46063723": {
-"a": null,
-"a_name": "TBD",
+"a": "9645397",
+"a_name": "Beaver Dam",
 "ag": null,
 "date": "2026-12-29",
 "final": false,
@@ -19130,8 +19130,8 @@
 "hg": null,
 "id": "46063723",
 "ot": false,
-"rink": null,
-"time": null
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "8:00 PM"
 },
 "46063724": {
 "a": null,
@@ -20705,7 +20705,7 @@
 "a_name": "Bay Area Storm",
 "ag": 2,
 "date": "2026-12-28",
-"final": false,
+"final": true,
 "g": "B",
 "h": "9645003",
 "h_name": "Muskego",
@@ -20926,14 +20926,14 @@
 "time": "2:00 PM"
 },
 "46122847": {
-"a": "x9533726",
-"a_name": "Robbinsdale Armstrong/Cooper",
+"a": "9645053",
+"a_name": "Stevens Point",
 "ag": null,
 "date": "2026-12-29",
 "final": false,
 "g": "B",
-"h": "9645053",
-"h_name": "Stevens Point",
+"h": "x9533726",
+"h_name": "Robbinsdale Armstrong/Cooper",
 "hg": null,
 "id": "46122847",
 "ot": false,
@@ -20999,5 +20999,20 @@
 "ot": false,
 "rink": "Howard G. Mullett Ice Center - 700 North Avenue, Hartland",
 "time": null
+},
+"46128746": {
+"a": "9645431",
+"a_name": "Black River Falls",
+"ag": null,
+"date": "2026-12-29",
+"final": false,
+"g": "G",
+"h": "9645411",
+"h_name": "Arrowhead",
+"hg": null,
+"id": "46128746",
+"ot": false,
+"rink": "Beaver Dam Family Center Ice Arena",
+"time": "2:00 PM"
 }
 }
