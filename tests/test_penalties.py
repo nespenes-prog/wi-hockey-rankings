@@ -92,7 +92,7 @@ print("unmatched label ok")
 
 
 from penalties import period_name, fix_ot
-for t, want in [("1st Period", "1st"), ("3rd Period", "3rd"), ("Overtime", "OT"), ("1st Overtime", "OT"), ("OT 1", "OT"), ("4th Period", "OT")]:
+for t, want in [("1st Period", "1st"), ("3rd Period", "3rd"), ("Overtime", "OT"), ("1st Overtime", "OT"), ("OT 1", "OT"), ("4th Period", "OT"), ("OT1 Period", "OT"), ("OT2 Period", "OT2"), ("2nd Overtime", "OT2"), ("5th Period", "OT2")]:
     assert period_name(t) == want, (t, period_name(t))
 _r = {"status": "ok", "a_goals": [["1st", "2:00", "9", [], []], ["3rd", "1:08", "4", [], []]], "h_goals": [["2nd", "3:00", "5", [], []]]}
 fix_ot(_r, {"ot": True, "ag": 2, "hg": 1}); assert _r["a_goals"][-1][0] == "OT"

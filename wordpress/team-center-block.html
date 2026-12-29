@@ -132,10 +132,10 @@
 
     // ---------- goals by period chart ----------
     function periodChart(p) {
-      var labs = ["1st", "2nd", "3rd", "OT"], f = p.per_f.slice(0, 4), a = p.per_a.slice(0, 4);
+      var n = perCount(p), labs = ["1st", "2nd", "3rd", "OT1", "OT2"].slice(0, n), f = p.per_f.slice(0, n), a = p.per_a.slice(0, n);
       if (!p.goal_games) return '<p class="empty">No goal details yet for this team.</p>';
       var W = 480, H = 200, L = 30, R = 8, T = 10, B = 24, mx = Math.max(4, Math.max.apply(null, f.concat(a)));
-      var gw = (W - L - R) / 4, bw = Math.min(34, gw / 2 - 8), Y = function (v) { return T + (H - T - B) * (1 - v / mx); };
+      var gw = (W - L - R) / n, bw = Math.min(34, gw / 2 - 8), Y = function (v) { return T + (H - T - B) * (1 - v / mx); };
       var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Goals by period">', step = Math.ceil(mx / 4);
       for (var v = 0; v <= mx; v += step) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="' + (v ? "#EEF1F4" : "#C9D1DA") + '"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" font-size="11" fill="#777" text-anchor="end">' + v + "</text>";
       function barPath(x, v) { var y = Y(v), h = Y(0) - y; if (h <= 0) return ""; var r = Math.min(4, h); return '<path d="M' + x + "," + Y(0) + " V" + (y + r) + " Q" + x + "," + y + " " + (x + r) + "," + y + " H" + (x + bw - r) + " Q" + (x + bw) + "," + y + " " + (x + bw) + "," + (y + r) + " V" + Y(0) + ' Z"'; }
@@ -148,6 +148,8 @@
       });
       return '<div class="legend"><span><i style="background:var(--s1)"></i>Scored</span><span><i style="background:var(--s2)"></i>Allowed</span></div><div class="chart" data-chart="per">' + s + '</svg><div class="tip"></div></div>';
     }
+    // 1st, 2nd, 3rd, OT1 (8 min, 5-on-5) and, only when it has a goal, OT2 (5 min, 3-on-3)
+    function perCount(p) { return (p.per_f[4] || 0) + (p.per_a[4] || 0) > 0 ? 5 : 4; }
     function wireCharts(p) {
       body.querySelectorAll(".chart").forEach(function (box) {
         var kind = box.dataset.chart;
@@ -155,7 +157,7 @@
           r.addEventListener("mousemove", function (e) {
             var i = +r.dataset.i, bb = box.getBoundingClientRect(), html;
             if (kind === "rank") { var x = p.hist[i]; html = "<b>Week ending " + d8(x[0]) + (i === p.hist.length - 1 ? " (latest)" : "") + "</b><br>Rank #" + x[1] + " · rating " + x[2]; }
-            else { var lab = ["1st period", "2nd period", "3rd period", "Overtime"][i]; html = "<b>" + lab + "</b><br>Scored " + p.per_f[i] + " · allowed " + p.per_a[i]; }
+            else { var lab = ["1st period", "2nd period", "3rd period", "1st overtime (8 min, 5-on-5)", "2nd overtime (5 min, 3-on-3)"][i]; html = "<b>" + lab + "</b><br>Scored " + p.per_f[i] + " · allowed " + p.per_a[i]; }
             tipOn(box, html, e.clientX - bb.left, e.clientY - bb.top);
           });
           r.addEventListener("mouseleave", function () { tipOff(box); });
@@ -207,7 +209,7 @@
       }).join("") + '</tbody></table><p class="muted" style="margin-top:8px">Shutouts: ' + p.shutouts + " · shut out: " + p.shutout_l + "</p></div>";
       // periods
       var pf = p.per_f, pa = p.per_a;
-      h += '<div class="card"><h3>Scoring by period</h3>' + periodChart(p) + (p.goal_games ? '<table style="margin-top:8px"><thead><tr><th></th><th class="n">1st</th><th class="n">2nd</th><th class="n">3rd</th><th class="n">OT</th></tr></thead><tbody><tr><td>Scored</td>' + pf.slice(0, 4).map(function (v) { return '<td class="n">' + v + "</td>"; }).join("") + "</tr><tr><td>Allowed</td>" + pa.slice(0, 4).map(function (v) { return '<td class="n">' + v + "</td>"; }).join("") + "</tr><tr><td>Difference</td>" + pf.slice(0, 4).map(function (v, i) { var d = v - pa[i]; return '<td class="n ' + (d > 0 ? "W-txt" : d < 0 ? "L-txt" : "") + '">' + (d > 0 ? "+" : "") + d + "</td>"; }).join("") + '</tr></tbody></table><p class="muted">From ' + p.goal_games + " of " + p.gp + " games (the ones with full goal details).</p>" : "") + "</div>";
+      h += '<div class="card"><h3>Scoring by period</h3>' + periodChart(p) + (p.goal_games ? '<table style="margin-top:8px"><thead><tr><th></th>' + ["1st", "2nd", "3rd", "OT1", "OT2"].slice(0, perCount(p)).map(function (l) { return '<th class="n">' + l + "</th>"; }).join("") + '</tr></thead><tbody><tr><td>Scored</td>' + pf.slice(0, perCount(p)).map(function (v) { return '<td class="n">' + v + "</td>"; }).join("") + "</tr><tr><td>Allowed</td>" + pa.slice(0, perCount(p)).map(function (v) { return '<td class="n">' + v + "</td>"; }).join("") + "</tr><tr><td>Difference</td>" + pf.slice(0, perCount(p)).map(function (v, i) { var d = v - pa[i]; return '<td class="n ' + (d > 0 ? "W-txt" : d < 0 ? "L-txt" : "") + '">' + (d > 0 ? "+" : "") + d + "</td>"; }).join("") + '</tr></tbody></table><p class="muted">From ' + p.goal_games + " of " + p.gp + " games (the ones with full goal details).</p>" : "") + "</div>";
       // special teams
       h += '<div class="card"><h3>Special teams</h3><div class="kv">'
         + "<div>Power-play goals</div><div>" + p.pp.g + "</div>"

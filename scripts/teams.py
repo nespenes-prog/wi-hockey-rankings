@@ -16,7 +16,7 @@ from collections import defaultdict
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "docs" / "data"
-PER = {"1st": 1, "2nd": 2, "3rd": 3, "OT": 4}
+PER = {"1st": 1, "2nd": 2, "3rd": 3, "OT": 4, "OT2": 5}
 SIMS = 5000
 
 
