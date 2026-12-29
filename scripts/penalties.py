@@ -13,7 +13,7 @@ from scrape import get, DATA
 
 GAMES_FILE = DATA / "games.json"
 BOX_FILE = DATA / "boxscores.json"
-PARSER_VERSION = 6  # bump when the reader improves; older games get re-read once, last in line
+PARSER_VERSION = 7  # bump when the reader improves; older games get re-read once, last in line
 TOTALS_RE = re.compile(r"(\d+)\s+minutes?\s+on\s+(\d+)\s+infractions?", re.I)
 TYPE_RE = re.compile(r"[-–]\s*(Double Minor|Minor|Major|Gross Misconduct|Game Misconduct|Misconduct|Match)\b", re.I)
 
@@ -39,12 +39,26 @@ def period_name(text):
     t = (text or "").strip().lower()
     m = re.match(r"(1st|2nd|3rd|\d+th)\b.*period|period\s*(\d)", t)
     if m:
-        return m.group(1) or {"1": "1st", "2": "2nd", "3": "3rd"}.get(m.group(2), m.group(2) + "th")
-    if re.match(r"(\d*\s*)?(ot|overtime)\b", t):
+        n = m.group(1) or {"1": "1st", "2": "2nd", "3": "3rd"}.get(m.group(2), m.group(2) + "th")
+        return n if n in ("1st", "2nd", "3rd") else "OT"   # a 4th period is overtime
+    if re.match(r"(\d*\s*)?(ot|overtime)\b", t) or re.match(r"\d+(st|nd|rd|th)?\s*(ot|overtime)\b", t) \
+            or re.match(r"(ot|overtime)\s*\d", t) or re.match(r"[4-9]th\b", t):
         return "OT"
     if re.match(r"(so|shootout)\b", t):
         return "SO"
     return None
+
+def fix_ot(r, g):
+    """Overtime is sudden death: if a box score files every goal under the 3rd period,
+    the winner's last goal listed is the overtime winner."""
+    if r.get("status") != "ok" or not g.get("ot") or g["ag"] is None or abs(g["ag"] - g["hg"]) != 1:
+        return
+    w = "a" if g["ag"] > g["hg"] else "h"
+    gl = r.get(w + "_goals") or []
+    if gl and len(gl) == (g["ag"] if w == "a" else g["hg"]) and gl[-1][0] == "3rd" \
+            and not any(e[0] == "OT" for e in (r.get("a_goals") or []) + (r.get("h_goals") or [])):
+        gl[-1][0] = "OT"
+
 
 def parse_box(html, a_name, h_name):
     soup = BeautifulSoup(html, "html.parser")
@@ -85,7 +99,10 @@ def parse_box(html, a_name, h_name):
     per = ""
     for li in soup.select("li.interval_row, li.scoring_info"):
         if "interval_row" in (li.get("class") or []):
-            per = period_name(li.get_text(" ", strip=True)) or per
+            name = period_name(li.get_text(" ", strip=True))
+            if not name and per in ("3rd", "OT"):
+                name = "OT"   # a heading we don't recognize after the 3rd period is overtime
+            per = name or per
             continue
         t, d, c = li.select_one(".team_name"), li.select_one(".play_details"), li.select_one(".game_clock")
         if t and d:
@@ -170,7 +187,8 @@ def main():
             v = b.get("v", 1)
             if v < 3 or (v < 5 and (b.get("a_major", 0) + b.get("h_major", 0)) > 0) \
                     or (C.GOALS_BACKFILL and "gok" not in b) \
-                    or (b.get("v", 0) < 6 and b.get("status") == "ok" and not b.get("gok")):  # re-read older games once for goals, when switched on
+                    or (b.get("v", 0) < 6 and b.get("status") == "ok" and not b.get("gok")) \
+                    or (v < 7 and g.get("ot")):   # overtime goals and penalties were filed under the 3rd period before v7  # re-read older games once for goals, when switched on
                 redo.append(g)
             continue
         gday = dt.date.fromisoformat(g["date"])
@@ -226,6 +244,7 @@ def main():
                     stopped = "Too many failed box score pages - check the page layout."
                     break
                 continue
+            fix_ot(r, g)
             r["checked"] = today.isoformat()
             # Timing log (no extra reads): when we first tried this game's box score, and when we first found it entered.
             # Older games that were already read before this existed get no timing (they'd skew it).

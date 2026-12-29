@@ -60,7 +60,7 @@ LIST_PAGE = """<table><tr><td>Regis/Altoona/McDonell</td><td>8 minutes on 4 infr
 </ul><table><tr><th>PIM</th></tr></table>"""
 r = parse_box(LIST_PAGE, "Regis/Altoona/McDonell", "Viroqua")
 assert r["a_types"] == {"Tripping": 1, "Elbowing": 1, "Too Many Men On The Ice": 1}, r["a_types"]
-assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 6, r
+assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 7, r
 assert r["h_big"] == [["1st", "7:56", "20", "Boarding", "Major"], ["1st", "7:56", "20", "Boarding", "Game Misconduct"]], r["h_big"]
 assert r["a_big"] == []
 assert r["h_kinds"] == {"Major": 1, "Misconduct": 0, "DQ": 1} and r["a_kinds"] == {"Major": 0, "Misconduct": 0, "DQ": 0}, r["h_kinds"]
@@ -89,3 +89,18 @@ def test_unmatched_label_goes_to_other_team():
 
 test_unmatched_label_goes_to_other_team()
 print("unmatched label ok")
+
+
+from penalties import period_name, fix_ot
+for t, want in [("1st Period", "1st"), ("3rd Period", "3rd"), ("Overtime", "OT"), ("1st Overtime", "OT"), ("OT 1", "OT"), ("4th Period", "OT")]:
+    assert period_name(t) == want, (t, period_name(t))
+_r = {"status": "ok", "a_goals": [["1st", "2:00", "9", [], []], ["3rd", "1:08", "4", [], []]], "h_goals": [["2nd", "3:00", "5", [], []]]}
+fix_ot(_r, {"ot": True, "ag": 2, "hg": 1}); assert _r["a_goals"][-1][0] == "OT"
+_html = """<table><tr><td>Onalaska</td><td>2 minutes on 1 infractions</td></tr><tr><td>Waunakee</td><td>2 minutes on 1 infractions</td></tr></table>
+<ul><li class="interval_row">3rd Period</li>
+<li class="scoring_info"><ul><li class="team_name">Waunakee</li><li class="play_details">#5 Goal</li><li class="game_clock">8:00</li></ul></li>
+<li class="interval_row">Sudden Victory</li>
+<li class="scoring_info"><ul><li class="team_name">Onalaska</li><li class="play_details">#9 Goal</li><li class="game_clock">1:08</li></ul></li></ul>"""
+_p = parse_box(_html, "Onalaska", "Waunakee")
+assert _p["a_goals"][0][0] == "OT", _p
+print("overtime ok")
