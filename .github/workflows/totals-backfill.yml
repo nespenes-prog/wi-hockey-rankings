@@ -1,6 +1,6 @@
 name: Game totals catch-up
 
-# Temporary: re-reads every stored box score once (parser v8) to pick up power plays and shots
+# Temporary: re-reads every stored box score once (parser v9) to pick up power plays and shots
 # from the GAME TOTALS block. Hourly, 50 box scores per run at the usual pace (10-15 s apart),
 # around the clock (Nano lifted quiet hours for this catch-up). Stops by itself once nothing is left,
 # and the date check ends it after Jan 3. Delete this file when it's done.
@@ -36,7 +36,7 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           b = json.load(open("docs/data/boxscores.json"))
-          left = sum(1 for v in b.values() if v.get("status") == "ok" and v.get("v", 0) < 8)
+          left = sum(1 for v in b.values() if v.get("status") == "ok" and v.get("v", 0) < 9)
           print("left=%d" % left)
           PY
       - name: Nothing left to re-read
@@ -59,6 +59,7 @@ jobs:
         run: |
           python scripts/build_penalties.py
           python scripts/teams.py
+          python scripts/totals_check.py
       - name: Save results
         if: steps.check.outputs.skip != 'true' && steps.check.outputs.left != '0'
         run: |

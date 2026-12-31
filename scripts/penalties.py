@@ -13,7 +13,7 @@ from scrape import get, DATA
 
 GAMES_FILE = DATA / "games.json"
 BOX_FILE = DATA / "boxscores.json"
-PARSER_VERSION = 8  # bump when the reader improves; older games get re-read once, last in line
+PARSER_VERSION = 9  # bump when the reader improves; older games get re-read once, last in line
 TOTALS_RE = re.compile(r"(\d+)\s+minutes?\s+on\s+(\d+)\s+infractions?", re.I)
 TYPE_RE = re.compile(r"[-–]\s*(Double Minor|Minor|Major|Gross Misconduct|Game Misconduct|Misconduct|Match)\b", re.I)
 
@@ -141,6 +141,7 @@ def parse_box(html, a_name, h_name):
         out[s + "_players"] = {}   # jersey number -> [penalties, minutes]; names are not stored
         out[s + "_kinds"] = {"Major": 0, "Misconduct": 0, "DQ": 0}  # DQ = game misconduct, match or gross misconduct
         out[s + "_big"] = []
+        out[s + "_pens"] = []   # every penalty: [period, clock, minutes] - for checking power-play counts (coincidentals, 5-on-3s)
         out[s + "_goals"] = []  # each goal: [period, clock, scorer #, [assist #s], tags like PP/SH/EN]  # each major/misconduct/DQ: [period, clock, jersey, call, kind], for finding video
 
     # Penalty summary lines. The site lists them as
@@ -204,6 +205,7 @@ def parse_box(html, a_name, h_name):
         full = desc_cell.get_text(" ", strip=True)
         num = re.search(r"#\s*(\d+)", full)
         mins = re.search(r"\((\d+):(\d+)\)", full)
+        out[team + "_pens"].append([per, clk, int(mins.group(1)) if mins else 0])
         if num:
             p = out[team + "_players"].setdefault(num.group(1), [0, 0])
             p[0] += 1
@@ -243,7 +245,7 @@ def main():
                     or (C.GOALS_BACKFILL and "gok" not in b) \
                     or (b.get("v", 0) < 6 and b.get("status") == "ok" and not b.get("gok")) \
                     or (v < 7 and g.get("ot")) \
-                    or (v < 8 and b.get("status") == "ok"):   # v7: overtime periods; v8: power plays and shots from GAME TOTALS
+                    or (v < 9 and b.get("status") == "ok"):   # v7: overtime periods; v8: power plays and shots; v9: penalty times
                 redo.append(g)
             continue
         gday = dt.date.fromisoformat(g["date"])
@@ -324,11 +326,11 @@ def main():
     have = sum(1 for b in box.values() if b["status"] == "ok")
     print(f"Box scores: read {done} this run ({ok} with penalties, {goals_ok} with goals matching the score, {mn_found} of them from Minnesota Hockey Hub, {miss} not entered yet, {err} errors); "
           f"{len(todo) - done} still waiting; {have} games with penalty data in total")
-    v8 = [b for b in box.values() if b.get("status") == "ok" and b.get("v", 0) >= 8]
+    v8 = [b for b in box.values() if b.get("status") == "ok" and b.get("v", 0) >= 9]
     pp = [b for b in v8 if "a_pp" in b and "h_pp" in b]
     sog = [b for b in v8 if all(x is not None for x in (b.get("a_sog") or [None]) + (b.get("h_sog") or [None]))]
     off = [b for b in pp if b.get("gok") and any(b[s + "_pp"][0] != sum(1 for e in b[s + "_goals"] if "PP" in e[4]) for s in "ah")]
-    print(f"Game totals (v8): {len(v8)} box scores read so far; {len(pp)} with power plays, {len(sog)} with shots for every period; "
+    print(f"Game totals (v9): {len(v8)} box scores read so far; {len(pp)} with power plays, {len(sog)} with shots for every period; "
           f"{len(off)} where the power-play goals don't match the goal labels")
     if stopped:
         sys.exit(stopped)

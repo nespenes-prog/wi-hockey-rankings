@@ -60,7 +60,7 @@ LIST_PAGE = """<table><tr><td>Regis/Altoona/McDonell</td><td>8 minutes on 4 infr
 </ul><table><tr><th>PIM</th></tr></table>"""
 r = parse_box(LIST_PAGE, "Regis/Altoona/McDonell", "Viroqua")
 assert r["a_types"] == {"Tripping": 1, "Elbowing": 1, "Too Many Men On The Ice": 1}, r["a_types"]
-assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 8, r
+assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 9, r
 assert r["h_big"] == [["1st", "7:56", "20", "Boarding", "Major"], ["1st", "7:56", "20", "Boarding", "Game Misconduct"]], r["h_big"]
 assert r["a_big"] == []
 assert r["h_kinds"] == {"Major": 1, "Misconduct": 0, "DQ": 1} and r["a_kinds"] == {"Major": 0, "Misconduct": 0, "DQ": 0}, r["h_kinds"]
