@@ -1,21 +1,21 @@
 {
  "summary": {
-  "games": 244,
-  "chances_vs_penalties": 171,
-  "games_with_coincidentals": 66,
-  "games_with_10_minute_misconducts": 18,
-  "shots_missing_period": 25,
-  "pp_more_goals_than_chances": 1
+  "games": 293,
+  "chances_vs_penalties": 200,
+  "games_with_coincidentals": 79,
+  "games_with_10_minute_misconducts": 21,
+  "shots_missing_period": 27,
+  "pp_more_goals_than_chances": 2
  },
  "coincidental_check": {
-  "left out (chances = penalties minus coincidentals)": 98,
-  "neither": 21,
-  "counted (chances = all penalties)": 13
+  "left out (chances = penalties minus coincidentals)": 112,
+  "neither": 30,
+  "counted (chances = all penalties)": 16
  },
  "major_check": {
   "no extra chance": 13,
-  "extra chance added": 1,
-  "neither": 1
+  "neither": 2,
+  "extra chance added": 1
  },
  "games": [
   {
@@ -4441,6 +4441,712 @@
    "flags": [
     "a: 3 chances vs 4 penalties by the other team",
     "h: 3 chances vs 4 penalties by the other team",
+    "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "45924620",
+   "date": "2026-12-15",
+   "game": "Northwest Icemen 3 @ Ashland 6",
+   "pp": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "pens": [
+    2,
+    4
+   ],
+   "sog": [
+    [
+     13,
+     12,
+     11
+    ],
+    [
+     5,
+     13,
+     17
+    ]
+   ],
+   "flags": [
+    "a: 3 chances vs 4 penalties by the other team",
+    "h: 1 chances vs 2 penalties by the other team",
+    "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "45925080",
+   "date": "2026-12-15",
+   "game": "Eau Claire North 3 @ Wisconsin Rapids 2",
+   "pp": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "pens": [
+    7,
+    7
+   ],
+   "sog": [
+    [
+     10,
+     5,
+     11
+    ],
+    [
+     7,
+     14,
+     4
+    ]
+   ],
+   "flags": [
+    "a: 6 chances vs 7 penalties by the other team",
+    "h: 5 chances vs 7 penalties by the other team",
+    "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "45928873",
+   "date": "2026-12-15",
+   "game": "Viroqua 3 @ Black River Falls 6",
+   "pp": [
+    [
+     1,
+     2
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "pens": [
+    3,
+    3
+   ],
+   "sog": [
+    [
+     20,
+     14,
+     3
+    ],
+    [
+     19,
+     14,
+     14
+    ]
+   ],
+   "flags": [
+    "a: 2 chances vs 3 penalties by the other team",
+    "h: 2 chances vs 3 penalties by the other team",
+    "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "45947618",
+   "date": "2026-12-15",
+   "game": "Amery 2 @ River Falls 7",
+   "pp": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "pens": [
+    2,
+    1
+   ],
+   "sog": [
+    [
+     11,
+     11,
+     5
+    ],
+    [
+     15,
+     13,
+     13
+    ]
+   ],
+   "flags": [
+    "a: 0 chances vs 1 penalties by the other team",
+    "h: 0 chances vs 2 penalties by the other team",
+    "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "45967246",
+   "date": "2026-12-15",
+   "game": "Fond du Lac 1 @ Bay Area 2",
+   "pp": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "pens": [
+    4,
+    4
+   ],
+   "sog": [
+    [
+     2,
+     6,
+     6
+    ],
+    [
+     7,
+     4,
+     15
+    ]
+   ],
+   "flags": [
+    "h: 3 chances vs 4 penalties by the other team"
+   ]
+  },
+  {
+   "gid": "46003935",
+   "date": "2026-12-15",
+   "game": "Fond du Lac Springs 0 @ Fox Cities 3",
+   "pp": [
+    [
+     0,
+     6
+    ],
+    [
+     1,
+     5
+    ]
+   ],
+   "pens": [
+    6,
+    7
+   ],
+   "sog": [
+    [
+     4,
+     12,
+     6
+    ],
+    [
+     10,
+     12,
+     8
+    ]
+   ],
+   "flags": [
+    "a: 6 chances vs 7 penalties by the other team",
+    "h: 5 chances vs 6 penalties by the other team",
+    "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "46035476",
+   "date": "2026-12-15",
+   "game": "Sauk Prairie 9 @ Monroe 0",
+   "pp": [
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "pens": [
+    7,
+    8
+   ],
+   "sog": [
+    [
+     24,
+     11,
+     20
+    ],
+    [
+     9,
+     17,
+     9
+    ]
+   ],
+   "flags": [
+    "a: 5 chances vs 8 penalties by the other team",
+    "h: 4 chances vs 7 penalties by the other team",
+    "2 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "46039294",
+   "date": "2026-12-15",
+   "game": "Bay Area Storm 3 @ De Pere 6",
+   "pp": [
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     6
+    ]
+   ],
+   "pens": [
+    9,
+    13
+   ],
+   "sog": [
+    [
+     4,
+     6,
+     6
+    ],
+    [
+     11,
+     10,
+     10
+    ]
+   ],
+   "flags": [
+    "a: 6 chances vs 13 penalties by the other team",
+    "h: 6 chances vs 9 penalties by the other team",
+    "3 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "46040193",
+   "date": "2026-12-15",
+   "game": "Tomah/Sparta 6 @ West Salem 3",
+   "pp": [
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "pens": [
+    3,
+    5
+   ],
+   "sog": [
+    [
+     13,
+     16,
+     21
+    ],
+    [
+     4,
+     5,
+     6
+    ]
+   ],
+   "flags": [
+    "a: 3 chances vs 5 penalties by the other team"
+   ]
+  },
+  {
+   "gid": "46042421",
+   "date": "2026-12-15",
+   "game": "Sheboygan 5 @ Waupun 3",
+   "pp": [
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     5
+    ]
+   ],
+   "pens": [
+    5,
+    6
+   ],
+   "sog": [
+    [
+     10,
+     12,
+     18
+    ],
+    [
+     14,
+     6,
+     14
+    ]
+   ],
+   "flags": [
+    "2 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "46044949",
+   "date": "2026-12-15",
+   "game": "Madison West 0 @ Middleton 7",
+   "pp": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "pens": [
+    2,
+    5
+   ],
+   "sog": [
+    [
+     4,
+     4,
+     4
+    ],
+    [
+     20,
+     17,
+     8
+    ]
+   ],
+   "flags": [
+    "a: 3 chances vs 5 penalties by the other team",
+    "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "46105256",
+   "date": "2026-12-15",
+   "game": "Wausau West 2 @ Merrill 6",
+   "pp": [
+    [
+     0,
+     5
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "pens": [
+    8,
+    7
+   ],
+   "sog": [
+    [
+     9,
+     7,
+     9
+    ],
+    [
+     11,
+     22,
+     6
+    ]
+   ],
+   "flags": [
+    "a: 5 chances vs 7 penalties by the other team",
+    "h: 6 chances vs 8 penalties by the other team",
+    "2 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "46106325",
+   "date": "2026-12-15",
+   "game": "Spooner 4 @ North Shore 7",
+   "pp": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "pens": [
+    4,
+    2
+   ],
+   "sog": [
+    [
+     7,
+     7,
+     5
+    ],
+    [
+     9,
+     12,
+     5
+    ]
+   ],
+   "flags": [
+    "a: 1 chances vs 2 penalties by the other team",
+    "h: 3 chances vs 4 penalties by the other team",
+    "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "46109348",
+   "date": "2026-12-15",
+   "game": "Northland Pines 9 @ Medford 0",
+   "pp": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "pens": [
+    0,
+    1
+   ],
+   "sog": [
+    [
+     26,
+     19,
+     20
+    ],
+    [
+     1,
+     null,
+     null
+    ]
+   ],
+   "flags": [
+    "h: shots missing for a period"
+   ]
+  },
+  {
+   "gid": "45891853",
+   "date": "2026-12-12",
+   "game": "Onalaska/La Crosse 3 @ Amery 2",
+   "pp": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "pens": [
+    4,
+    5
+   ],
+   "sog": [
+    [
+     16,
+     8,
+     9
+    ],
+    [
+     5,
+     15,
+     9
+    ]
+   ],
+   "flags": [
+    "a: 4 chances vs 5 penalties by the other team",
+    "h: 2 chances vs 4 penalties by the other team",
+    "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "45895913",
+   "date": "2026-12-12",
+   "game": "Madison Memorial 6 @ Avalanche 5",
+   "pp": [
+    [
+     4,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "pens": [
+    3,
+    4
+   ],
+   "sog": [
+    [
+     8,
+     9,
+     13
+    ],
+    [
+     15,
+     12,
+     12
+    ]
+   ],
+   "flags": [
+    "a: 4 for 3",
+    "a: 3 chances vs 4 penalties by the other team"
+   ]
+  },
+  {
+   "gid": "45925077",
+   "date": "2026-12-12",
+   "game": "Neenah/Hortonville/Menasha 7 @ Eau Claire North 0",
+   "pp": [
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "pens": [
+    0,
+    3
+   ],
+   "sog": [
+    [
+     28,
+     16,
+     14
+    ],
+    [
+     2,
+     null,
+     6
+    ]
+   ],
+   "flags": [
+    "h: shots missing for a period"
+   ]
+  },
+  {
+   "gid": "45928871",
+   "date": "2026-12-12",
+   "game": "Stoughton 3 @ Black River Falls 4",
+   "pp": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "pens": [
+    4,
+    1
+   ],
+   "sog": [
+    [
+     11,
+     9,
+     5
+    ],
+    [
+     10,
+     15,
+     14
+    ]
+   ],
+   "flags": [
+    "h: 3 chances vs 4 penalties by the other team"
+   ]
+  },
+  {
+   "gid": "45938301",
+   "date": "2026-12-12",
+   "game": "Oshkosh 3 @ Sauk Prairie 6",
+   "pp": [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "pens": [
+    4,
+    7
+   ],
+   "sog": [
+    [
+     7,
+     10,
+     8
+    ],
+    [
+     19,
+     16,
+     10
+    ]
+   ],
+   "flags": [
+    "a: 6 chances vs 7 penalties by the other team",
+    "h: 3 chances vs 4 penalties by the other team",
+    "h: 1 PP goal(s) during a major"
+   ]
+  },
+  {
+   "gid": "45939600",
+   "date": "2026-12-12",
+   "game": "Muskego 5 @ Sun Prairie 1",
+   "pp": [
+    [
+     1,
+     5
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "pens": [
+    6,
+    7
+   ],
+   "sog": [
+    [
+     10,
+     10,
+     18
+    ],
+    [
+     5,
+     11,
+     8
+    ]
+   ],
+   "flags": [
+    "a: 5 chances vs 7 penalties by the other team",
+    "h: 4 chances vs 6 penalties by the other team",
     "1 coincidental pair(s)"
    ]
   }
