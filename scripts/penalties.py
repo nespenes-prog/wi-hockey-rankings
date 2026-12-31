@@ -13,7 +13,7 @@ from scrape import get, DATA
 
 GAMES_FILE = DATA / "games.json"
 BOX_FILE = DATA / "boxscores.json"
-PARSER_VERSION = 7  # bump when the reader improves; older games get re-read once, last in line
+PARSER_VERSION = 8  # bump when the reader improves; older games get re-read once, last in line
 TOTALS_RE = re.compile(r"(\d+)\s+minutes?\s+on\s+(\d+)\s+infractions?", re.I)
 TYPE_RE = re.compile(r"[-–]\s*(Double Minor|Minor|Major|Gross Misconduct|Game Misconduct|Misconduct|Match)\b", re.I)
 
@@ -62,6 +62,53 @@ def fix_ot(r, g):
     if gl and len(gl) == (g["ag"] if w == "a" else g["hg"]) and gl[-1][0] == "3rd" \
             and not any(e[0] in ("OT", "OT2") for e in (r.get("a_goals") or []) + (r.get("h_goals") or [])):
         gl[-1][0] = "OT"
+
+
+PP_RE = re.compile(r"^(\d+)\s*for\s*(\d+)\b", re.I)
+
+
+def _cell_texts(tr):
+    return [c.get_text(" ", strip=True) for c in tr.find_all(["td", "th"])]
+
+
+def game_totals(soup, out, team_of):
+    """The GAME TOTALS block: power plays ("1 for 2 (50.0%)") and shots by period.
+    Stored as <side>_pp = [goals, chances] and <side>_sog = [shots per period, None where the site shows "-"]."""
+    rows = [tr for tr in soup.find_all("tr") if not tr.find("tr")]
+    for tr in rows:
+        cells = _cell_texts(tr)
+        for i, c in enumerate(cells):
+            m = PP_RE.match(c)
+            if not m:
+                continue
+            label = next((x for x in reversed(cells[:i]) if x and not re.fullmatch(r"[-\d.%() ]+", x)), "")
+            side = team_of(label) if label else None
+            if side and (side + "_pp") not in out:
+                out[side + "_pp"] = [int(m.group(1)), int(m.group(2))]
+    # shots: a header row starting with SHOTS, then one row per team
+    for i, tr in enumerate(rows):
+        head = _cell_texts(tr)
+        if not head or head[0].strip().lower() != "shots":
+            continue
+        pers = []
+        for h in head[1:]:
+            if re.fullmatch(r"\d|ot\d?|so", h.strip(), re.I): pers.append(h.strip().upper())
+            else: break
+        if not pers:
+            continue
+        for tr2 in rows[i + 1:i + 3]:
+            cells = _cell_texts(tr2)
+            if len(cells) < 1 + len(pers):
+                continue
+            side = team_of(cells[0])
+            vals = []
+            for v in cells[1:1 + len(pers)]:
+                v = v.strip()
+                vals.append(int(v) if v.isdigit() else None)
+            if side and (side + "_sog") not in out:
+                out[side + "_sog"] = vals
+                out["sog_periods"] = pers
+        break
 
 
 def parse_box(html, a_name, h_name):
@@ -178,6 +225,7 @@ def parse_box(html, a_name, h_name):
     # A zero-zero game with no player stats table is "not entered", not "clean"
     if out["a_pen"] == 0 and out["h_pen"] == 0 and "PIM" not in soup.get_text():
         return dict(status="missing", reason="zero penalties and no player stats")
+    game_totals(soup, out, team_of)
     return out
 
 def main():
@@ -194,7 +242,8 @@ def main():
             if v < 3 or (v < 5 and (b.get("a_major", 0) + b.get("h_major", 0)) > 0) \
                     or (C.GOALS_BACKFILL and "gok" not in b) \
                     or (b.get("v", 0) < 6 and b.get("status") == "ok" and not b.get("gok")) \
-                    or (v < 7 and g.get("ot")):   # overtime goals and penalties were filed under the 3rd period before v7  # re-read older games once for goals, when switched on
+                    or (v < 7 and g.get("ot")) \
+                    or (v < 8 and b.get("status") == "ok"):   # v7: overtime periods; v8: power plays and shots from GAME TOTALS
                 redo.append(g)
             continue
         gday = dt.date.fromisoformat(g["date"])
@@ -275,6 +324,12 @@ def main():
     have = sum(1 for b in box.values() if b["status"] == "ok")
     print(f"Box scores: read {done} this run ({ok} with penalties, {goals_ok} with goals matching the score, {mn_found} of them from Minnesota Hockey Hub, {miss} not entered yet, {err} errors); "
           f"{len(todo) - done} still waiting; {have} games with penalty data in total")
+    v8 = [b for b in box.values() if b.get("status") == "ok" and b.get("v", 0) >= 8]
+    pp = [b for b in v8 if "a_pp" in b and "h_pp" in b]
+    sog = [b for b in v8 if all(x is not None for x in (b.get("a_sog") or [None]) + (b.get("h_sog") or [None]))]
+    off = [b for b in pp if b.get("gok") and any(b[s + "_pp"][0] != sum(1 for e in b[s + "_goals"] if "PP" in e[4]) for s in "ah")]
+    print(f"Game totals (v8): {len(v8)} box scores read so far; {len(pp)} with power plays, {len(sog)} with shots for every period; "
+          f"{len(off)} where the power-play goals don't match the goal labels")
     if stopped:
         sys.exit(stopped)
 

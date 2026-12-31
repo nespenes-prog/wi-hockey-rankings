@@ -1,0 +1,72 @@
+name: Game totals catch-up
+
+# Temporary: re-reads every stored box score once (parser v8) to pick up power plays and shots
+# from the GAME TOTALS block. Hourly, 50 box scores per run at the usual pace (10-15 s apart),
+# inside the normal hours (5:30 AM - 5:30 PM Central). Stops by itself once nothing is left,
+# and the date check ends it after Jan 3. Delete this file when it's done.
+on:
+  schedule:
+    - cron: "20 * * * *"
+  workflow_dispatch:
+    inputs:
+      box_max:
+        description: "Box scores to read"
+        default: "50"
+
+permissions:
+  contents: write
+
+concurrency: rankings
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BOX_MAX_PER_RUN: ${{ github.event.inputs.box_max || '50' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check the hours and dates (Central time)
+        id: check
+        run: |
+          D=$(date -u -d "-6 hours" +%Y%m%d); HM=$(date -u -d "-6 hours" +%H%M)
+          if [ "$D" -gt 20270103 ]; then echo "Past Jan 3 - done."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$HM" -lt 0530 ] || [ "$HM" -ge 1730 ]; }; then
+            echo "Quiet hours."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          b = json.load(open("docs/data/boxscores.json"))
+          left = sum(1 for v in b.values() if v.get("status") == "ok" and v.get("v", 0) < 8)
+          print("left=%d" % left)
+          PY
+      - name: Nothing left to re-read
+        if: steps.check.outputs.left == '0'
+        run: echo "Every box score has the game totals - nothing to do."
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.left != '0'
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.left != '0'
+      - name: Re-read box scores
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.left != '0'
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: python scripts/penalties.py
+      - name: Rebuild penalty and team pages
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.left != '0'
+        continue-on-error: true
+        run: |
+          python scripts/build_penalties.py
+          python scripts/teams.py
+      - name: Save results
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.left != '0'
+        run: |
+          git config user.name "rankings-bot"
+          git config user.email "rankings-bot@users.noreply.github.com"
+          git add docs/data
+          git commit -m "Game totals catch-up $(date -u +%Y-%m-%dT%H:%MZ)" || echo "No changes"
+          git pull --rebase -X theirs origin main
+          git push origin HEAD:main

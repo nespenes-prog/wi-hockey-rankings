@@ -60,7 +60,7 @@ LIST_PAGE = """<table><tr><td>Regis/Altoona/McDonell</td><td>8 minutes on 4 infr
 </ul><table><tr><th>PIM</th></tr></table>"""
 r = parse_box(LIST_PAGE, "Regis/Altoona/McDonell", "Viroqua")
 assert r["a_types"] == {"Tripping": 1, "Elbowing": 1, "Too Many Men On The Ice": 1}, r["a_types"]
-assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 7, r
+assert r["h_types"] == {"Boarding": 2} and r["h_major"] == 2 and r["v"] == 8, r
 assert r["h_big"] == [["1st", "7:56", "20", "Boarding", "Major"], ["1st", "7:56", "20", "Boarding", "Game Misconduct"]], r["h_big"]
 assert r["a_big"] == []
 assert r["h_kinds"] == {"Major": 1, "Misconduct": 0, "DQ": 1} and r["a_kinds"] == {"Major": 0, "Misconduct": 0, "DQ": 0}, r["h_kinds"]
@@ -104,3 +104,15 @@ _html = """<table><tr><td>Onalaska</td><td>2 minutes on 1 infractions</td></tr><
 _p = parse_box(_html, "Onalaska", "Waunakee")
 assert _p["a_goals"][0][0] == "OT", _p
 print("overtime ok")
+
+
+_gt = """<table><tr><td>Onalaska/La Crosse Hilltoppers</td><td>2 minutes on 1 infraction</td></tr><tr><td>McFarland Spartans</td><td>4 minutes on 2 infractions</td></tr></table>
+<table><tr><th>SCORING</th><th>1</th><th>2</th><th>3</th><th>POWER PLAYS</th><th></th></tr>
+<tr><td>Onalaska/La Crosse Hilltoppers</td><td>0</td><td>1</td><td>1</td><td>Onalaska/La Crosse Hilltoppers</td><td>1 for 2 (50.0%)</td></tr>
+<tr><td>McFarland Spartans</td><td>1</td><td>2</td><td>0</td><td>McFarland Spartans</td><td>1 for 1 (100.0%)</td></tr>
+<tr><th>SHOTS</th><th>1</th><th>2</th><th>3</th></tr>
+<tr><td>Onalaska/La Crosse Hilltoppers</td><td>-</td><td>1</td><td>20</td></tr><tr><td>McFarland Spartans</td><td>1</td><td>2</td><td>26</td></tr></table>"""
+_r = parse_box(_gt, "Onalaska/La Crosse", "McFarland")
+assert _r["a_pp"] == [1, 2] and _r["h_pp"] == [1, 1], _r
+assert _r["a_sog"] == [None, 1, 20] and _r["h_sog"] == [1, 2, 26], _r
+print("game totals ok")

@@ -35,8 +35,6 @@ jobs:
             echo "Off-season (runs Nov 15 - Mar 15) - nothing to do."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
-          case "$MD" in 1228|1229|1230)   # holiday tournament days: the Holiday tournament runs take over
-            echo "Holiday tournament day - the 3/6/9 PM runs cover it."; echo "skip=true" >> "$GITHUB_OUTPUT";; esac
           HM=$(date -u -d "-6 hours" +%H%M)   # Central time, for the quiet hours check
           if [ "$HM" -lt 0530 ] || [ "$HM" -ge 1730 ]; then
             echo "Quiet hours (5:30 PM - 5:30 AM Central) - nothing to do."
