@@ -88,6 +88,10 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         continue-on-error: true
         run: python scripts/teams.py
+      - name: Data check
+        if: steps.check.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/strength.py
       - name: Save results
         if: steps.check.outputs.skip != 'true'
         run: |

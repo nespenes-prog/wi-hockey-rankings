@@ -48,6 +48,13 @@
     #dctc .h2h-top .vs { font-weight: 700; color: #888; }
     #dctc td.better { font-weight: 700; color: var(--navy); }
     #dctc .empty { color: #888; font-style: italic; }
+    #dctc .chip { display: inline-block; font: inherit; font-size: 13px; padding: 4px 11px; margin: 0 6px 6px 0; border: 1px solid #D5DEE8; border-radius: 999px; background: #fff; color: #1F4E79; cursor: pointer; }
+    #dctc .chip[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+    #dctc .tag { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 8px; padding: 1px 7px; margin: 0 4px 3px 0; background: #FDE6D6; color: #8A3B0B; white-space: nowrap; }
+    #dctc tr.ck td:first-child { white-space: nowrap; }
+    #dctc tr.ck { cursor: pointer; } #dctc tr.ck:hover td { background: #F4F8FC; }
+    #dctc tr.ckd > td { background: #F7F9FC; }
+    #dctc td.bad { color: #B42318; font-weight: 700; } #dctc td.good { color: #1E7B4A; }
     @media (max-width: 960px) { #dctc .grid { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { #dctc .grid { grid-template-columns: 1fr; } #dctc .hero .nm { font-size: 22px; } #dctc .hero .rk { font-size: 32px; } #dctc .h2h-top { grid-template-columns: 1fr; } }
   </style>
@@ -58,13 +65,14 @@
 
   <div class="controls">
     <div class="seg" id="tc-g"><button data-g="B" aria-pressed="true">Boys</button><button data-g="G" aria-pressed="false">Girls</button></div>
-    <div class="seg" id="tc-v"><button data-v="team" aria-pressed="true">Team profiles</button><button data-v="conf" aria-pressed="false">Conferences</button><button data-v="h2h" aria-pressed="false">Head-to-head</button></div>
+    <div class="seg" id="tc-v"><button data-v="team" aria-pressed="true">Team profiles</button><button data-v="conf" aria-pressed="false">Conferences</button><button data-v="h2h" aria-pressed="false">Head-to-head</button><button data-v="check" aria-pressed="false">Data check</button></div>
   </div>
   <div id="tc-body"></div>
 
   <script>
   (function () {
     var URL_T = "https://nespenes-prog.github.io/wi-hockey-rankings/data/team_center.json";
+    var URL_C = "https://nespenes-prog.github.io/wi-hockey-rankings/data/data_check.json", CK = null, CKF = "all";
     var root = document.getElementById("dctc"), body = document.getElementById("tc-body");
     var D = null;
     var q = new URLSearchParams(location.search);
@@ -328,9 +336,70 @@
       document.getElementById("tc-b").addEventListener("change", function (e) { S.b = e.target.value; setURL(); draw(); });
     }
 
+    // ---------- data check: where the box score numbers don't line up ----------
+    var ISSUES = {
+      goal_strength: ["Goal strength", "A goal's label (power play / shorthanded / even) doesn't match the strength worked out from the penalty times."],
+      chances: ["PP chances", "The site's power-play chances differ from ours (one per penalty that puts a team up a skater, coincidentals cancelled, plus one for each PP goal during a major)."],
+      power_plays_not_entered: ["PP not entered", "Penalties were called, but both teams show 0 power-play chances."],
+      more_goals_than_chances: ["Goals > chances", "More power-play goals than chances, like \u201C1 for 0\u201D."],
+      pp_goals_vs_labels: ["PP goals vs labels", "The site's power-play goals differ from the goals labeled power play."],
+      shots_missing: ["Shots missing", "A period shows \u201C\u2013\u201D for shots."],
+      fewer_shots_than_goals: ["Shots < goals", "Fewer shots than goals in a period."],
+      penalty_minutes_missing: ["Minutes missing", "A penalty with no minutes listed (taken as a minor)."]
+    };
+    function drawCheck() {
+      if (!CK) {
+        body.innerHTML = '<p class="muted">Loading the data check...</p>';
+        fetch(URL_C + "?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) { CK = d; drawCheck(); })
+          .catch(function () { body.innerHTML = '<p class="empty">Couldn\'t load the data check.</p>'; });
+        return;
+      }
+      var T = CK.totals || {}, pc = function (a, b) { return b ? Math.round(a / b * 1000) / 10 + "%" : "\u2013"; };
+      var rows = CK.games.filter(function (r) { return r.g === S.g && (CKF === "all" || r.issues.indexOf(CKF) >= 0); });
+      var h = '<p class="muted" style="margin-top:0">Compares what each box score says with what the penalty times say. Click a game to see its goals and penalties. ' +
+        (CK.left ? "<b>" + CK.left + " box scores are still being re-read</b>, so these numbers will grow." : "Every box score is in.") + "</p>";
+      var t = function (v, l, sub) { return '<div class="tile"><div class="v">' + v + '</div><div class="l">' + l + "</div>" + (sub ? '<div class="s">' + sub + "</div>" : "") + "</div>"; };
+      h += '<div class="tiles">' + t(T.games || 0, "Games checked", "boys and girls") +
+        t(pc(T.goals_match || 0, T.goals), "Goals where our strength matches the label", (T.goals_match || 0) + " of " + (T.goals || 0) + " goals") +
+        t(pc(T.chances_match || 0, T.sides), "Team-games where our PP chances match the site's", (T.chances_match || 0) + " of " + (T.sides || 0)) + "</div>";
+      h += '<div style="margin:16px 0 4px">' + '<button class="chip" data-ckf="all" aria-pressed="' + (CKF === "all") + '">All flagged</button>' +
+        Object.keys(ISSUES).map(function (k) { var n = CK.games.filter(function (r) { return r.g === S.g && r.issues.indexOf(k) >= 0; }).length;
+          return n ? '<button class="chip" data-ckf="' + k + '" aria-pressed="' + (CKF === k) + '" title="' + esc(ISSUES[k][1]) + '">' + ISSUES[k][0] + " \u00B7 " + n + "</button>" : ""; }).join("") + "</div>";
+      if (CKF !== "all") h += '<p class="muted" style="margin:0 0 8px">' + esc(ISSUES[CKF][1]) + "</p>";
+      var pp = function (x) { return x ? x[0] + " for " + x[1] : "\u2013"; };
+      h += '<div class="card" style="margin-top:6px"><div class="scroll"><table><thead><tr><th>Date</th><th>Game</th><th>What doesn\'t line up</th><th class="n">Site PP (away / home)</th><th class="n">Our chances</th><th></th></tr></thead><tbody>' +
+        (rows.length ? rows.map(function (r, i) {
+          return '<tr class="ck" data-ck="' + i + '"><td>' + d8(r.date) + "</td><td>" + esc(r.a) + " " + r.ag + " @ " + esc(r.h) + " " + r.hg + (r.ot ? " OT" : "") +
+            "</td><td>" + r.issues.map(function (k) { return '<span class="tag">' + (ISSUES[k] ? ISSUES[k][0] : k) + "</span>"; }).join("") +
+            '</td><td class="n">' + pp(r.site_pp[0]) + " / " + pp(r.site_pp[1]) + '</td><td class="n">' + r.our_ch[0] + " / " + r.our_ch[1] +
+            '</td><td><a href="https://www.wisconsinprephockey.net/game/show/' + r.gid + '" target="_blank" rel="noopener" style="color:#1F4E79;font-size:13px">Box score \u2197</a></td></tr>';
+        }).join("") : '<tr><td colspan="6" class="empty">Nothing flagged here.</td></tr>') + "</tbody></table></div></div>";
+      body.innerHTML = h;
+      body.querySelectorAll("[data-ckf]").forEach(function (b) { b.addEventListener("click", function () { CKF = b.getAttribute("data-ckf"); drawCheck(); }); });
+      body.querySelectorAll("tr.ck").forEach(function (tr) {
+        tr.addEventListener("click", function (e) {
+          if (e.target.closest("a")) return;
+          var nx = tr.nextSibling;
+          if (nx && nx.classList && nx.classList.contains("ckd")) { nx.remove(); return; }
+          var r = rows[+tr.getAttribute("data-ck")], side = function (s) { return s === "a" ? r.a : r.h; };
+          var gl = '<table style="background:#fff"><thead><tr><th>Period</th><th>Clock</th><th>Team</th><th>Box score says</th><th>Penalty times say</th><th></th></tr></thead><tbody>' +
+            r.goals.map(function (x) { var lab = { PP: "Power play", SH: "Shorthanded", EV: "Even strength", EN: "Empty net" }[x[3]];
+              return "<tr><td>" + x[0] + "</td><td>" + x[1] + "</td><td>" + esc(side(x[2])) + "</td><td>" + lab + "</td><td>" + x[4] + '</td><td class="' + (x[5] ? "good" : "bad") + '">' + (x[5] ? "\u2713" : "\u2717") + "</td></tr>"; }).join("") + "</tbody></table>";
+          var pl = function (k) { var p = r.ptimes[k] || []; return p.length ? p.map(function (q) { return q[0] + " " + q[1] + " (" + (q[2] || "?") + ")"; }).join(" \u00B7 ") : "none"; };
+          var sg = function (k) { var x = r.sog[k]; return x ? x.map(function (v) { return v == null ? "\u2013" : v; }).join(" / ") : "\u2013"; };
+          var d = document.createElement("tr"); d.className = "ckd";
+          d.innerHTML = '<td colspan="6"><div class="sub" style="margin-top:4px">Goals</div>' + gl +
+            '<div class="sub">Penalties (period, clock, minutes)</div><div style="font-size:13px;line-height:1.6"><b>' + esc(r.a) + ":</b> " + pl(0) + "<br><b>" + esc(r.h) + ":</b> " + pl(1) + "</div>" +
+            '<div class="sub">Shots by period</div><div style="font-size:13px"><b>' + esc(r.a) + ":</b> " + sg(0) + " &nbsp; <b>" + esc(r.h) + ":</b> " + sg(1) + "</div>" +
+            '<p class="muted" style="margin-top:8px">Strength is from the scoring team\'s side (5v4 = they had 5 skaters to 4). Pulled goalies and delayed penalties aren\'t in the box score, so a few \u2717s are expected.</p></td>';
+          tr.parentNode.insertBefore(d, tr.nextSibling);
+        });
+      });
+    }
+
     function draw() {
       seg("tc-g", "g"); seg("tc-v", "v");
-      if (S.v === "conf") drawConf(); else if (S.v === "h2h") drawH2H(); else drawTeam();
+      if (S.v === "conf") drawConf(); else if (S.v === "h2h") drawH2H(); else if (S.v === "check") drawCheck(); else drawTeam();
     }
     root.addEventListener("click", function (e) {
       var a = e.target.closest("[data-team]");

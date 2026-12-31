@@ -60,6 +60,7 @@ jobs:
           python scripts/build_penalties.py
           python scripts/teams.py
           python scripts/totals_check.py
+          python scripts/strength.py
       - name: Save results
         if: steps.check.outputs.skip != 'true' && steps.check.outputs.left != '0'
         run: |
