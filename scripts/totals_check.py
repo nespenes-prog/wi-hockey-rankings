@@ -27,6 +27,7 @@ def main():
     games = json.loads((DATA / "games.json").read_text())
     out, counts = [], Counter()
     coinc_cases = Counter()
+    major_cases = Counter()
     for gid, b in box.items():
         g = games.get(gid)
         if not g or b.get("status") != "ok" or b.get("v", 0) < 9 or "a_pp" not in b or "h_pp" not in b:
@@ -62,6 +63,26 @@ def main():
                 flags.append(f"{coinc} coincidental pair(s)")
             if any(tens):
                 counts["games_with_10_minute_misconducts"] += 1
+            # majors: does a power-play goal during a 5-minute major add another chance? ("1 for 2")
+            PO = {"1st": 0, "2nd": 1, "3rd": 2, "OT": 3, "OT2": 4}
+            def tsec(per, clk):
+                try:
+                    m_, s_ = clk.split(":"); return PO.get(per, 9) * 1200 + int(m_) * 60 + int(s_)
+                except Exception:
+                    return None
+            for s, o in (("a", "h"), ("h", "a")):
+                majors = [tsec(p[0], p[1]) for p in b[o + "_pens"] if p[2] == 5]
+                ppg = [tsec(e[0], e[1]) for e in b.get(s + "_goals", []) if "PP" in e[4]]
+                during = sum(1 for g_ in ppg if g_ is not None and any(m is not None and m <= g_ < m + 300 for m in majors))
+                if not during:
+                    continue
+                own = Counter((p[0], p[1], p[2]) for p in b[s + "_pens"] if p[1])
+                oth = Counter((p[0], p[1], p[2]) for p in b[o + "_pens"] if p[1])
+                c2 = sum(min(own[k], oth[k]) for k in oth if k in own)
+                base = sum(1 for p in b[o + "_pens"] if p[2] in (2, 4, 5)) - c2
+                ch = b[s + "_pp"][1]
+                major_cases["extra chance added" if ch == base + during else "no extra chance" if ch == base else "neither"] += 1
+                flags.append(f"{s}: {during} PP goal(s) during a major")
         for s in "ah":
             sog = b.get(s + "_sog")
             if not sog:
@@ -79,10 +100,11 @@ def main():
                             pp=[b["a_pp"], b["h_pp"]], pens=[b.get("a_pen"), b.get("h_pen")],
                             sog=[b.get("a_sog"), b.get("h_sog")], flags=flags))
     out.sort(key=lambda r: r["date"], reverse=True)
-    report = dict(summary=dict(counts), coincidental_check=dict(coinc_cases), games=out)
+    report = dict(summary=dict(counts), coincidental_check=dict(coinc_cases), major_check=dict(major_cases), games=out)
     (DATA / "totals_check.json").write_text(json.dumps(report, indent=1))
     print("Game totals check:", dict(counts))
     print("  Coincidental penalties - how the site counts chances:", dict(coinc_cases))
+    print("  Power-play goals during a major - does the site add a chance:", dict(major_cases))
     for r in out[:15]:
         print("  ", r["date"], r["game"], "|", "; ".join(r["flags"]))
 

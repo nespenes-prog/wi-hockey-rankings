@@ -12,6 +12,10 @@
   "neither": 11,
   "counted (chances = all penalties)": 6
  },
+ "major_check": {
+  "no extra chance": 10,
+  "extra chance added": 1
+ },
  "games": [
   {
    "gid": "45892673",
@@ -115,7 +119,8 @@
    "flags": [
     "a: 10 chances vs 11 penalties by the other team",
     "h: 8 chances vs 9 penalties by the other team",
-    "1 coincidental pair(s)"
+    "1 coincidental pair(s)",
+    "a: 4 PP goal(s) during a major"
    ]
   },
   {
@@ -221,7 +226,8 @@
     ]
    ],
    "flags": [
-    "h: 6 chances vs 7 penalties by the other team"
+    "h: 6 chances vs 7 penalties by the other team",
+    "h: 1 PP goal(s) during a major"
    ]
   },
   {
@@ -328,6 +334,40 @@
     "a: 3 chances vs 4 penalties by the other team",
     "h: 6 chances vs 7 penalties by the other team",
     "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "46060872",
+   "date": "2026-12-30",
+   "game": "Brookfield 3 @ Eau Claire Memorial 7",
+   "pp": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "pens": [
+    3,
+    4
+   ],
+   "sog": [
+    [
+     10,
+     14,
+     6
+    ],
+    [
+     18,
+     10,
+     13
+    ]
+   ],
+   "flags": [
+    "a: 1 PP goal(s) during a major"
    ]
   },
   {
@@ -539,7 +579,8 @@
     ]
    ],
    "flags": [
-    "a: 4 chances vs 5 penalties by the other team"
+    "a: 4 chances vs 5 penalties by the other team",
+    "a: 1 PP goal(s) during a major"
    ]
   },
   {
@@ -609,7 +650,9 @@
    "flags": [
     "a: 2 chances vs 5 penalties by the other team",
     "h: 5 chances vs 6 penalties by the other team",
-    "1 coincidental pair(s)"
+    "1 coincidental pair(s)",
+    "a: 2 PP goal(s) during a major",
+    "h: 1 PP goal(s) during a major"
    ]
   },
   {
@@ -643,7 +686,8 @@
     ]
    ],
    "flags": [
-    "a: 5 chances vs 6 penalties by the other team"
+    "a: 5 chances vs 6 penalties by the other team",
+    "a: 2 PP goal(s) during a major"
    ]
   },
   {
@@ -854,6 +898,40 @@
    "flags": [
     "a: 3 chances vs 5 penalties by the other team",
     "1 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "45999061",
+   "date": "2026-12-29",
+   "game": "New Richmond 8 @ Bay Area Storm 4",
+   "pp": [
+    [
+     2,
+     4
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "pens": [
+    3,
+    4
+   ],
+   "sog": [
+    [
+     8,
+     17,
+     11
+    ],
+    [
+     9,
+     10,
+     10
+    ]
+   ],
+   "flags": [
+    "a: 1 PP goal(s) during a major"
    ]
   },
   {
@@ -1423,7 +1501,42 @@
     "a: 6 chances vs 7 penalties by the other team",
     "h: 7 chances vs 8 penalties by the other team",
     "2 coincidental pair(s)",
+    "h: 1 PP goal(s) during a major",
     "h: shots missing for a period"
+   ]
+  },
+  {
+   "gid": "46027880",
+   "date": "2026-12-28",
+   "game": "Baldwin-Woodville 6 @ La Crescent-Hokah 2",
+   "pp": [
+    [
+     2,
+     6
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "pens": [
+    4,
+    6
+   ],
+   "sog": [
+    [
+     6,
+     11,
+     10
+    ],
+    [
+     9,
+     6,
+     11
+    ]
+   ],
+   "flags": [
+    "a: 2 PP goal(s) during a major"
    ]
   },
   {
@@ -1632,7 +1745,8 @@
     ]
    ],
    "flags": [
-    "a: 4 chances vs 5 penalties by the other team"
+    "a: 4 chances vs 5 penalties by the other team",
+    "a: 1 PP goal(s) during a major"
    ]
   },
   {
