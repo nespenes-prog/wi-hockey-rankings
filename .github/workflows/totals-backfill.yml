@@ -2,7 +2,7 @@ name: Game totals catch-up
 
 # Temporary: re-reads every stored box score once (parser v8) to pick up power plays and shots
 # from the GAME TOTALS block. Hourly, 50 box scores per run at the usual pace (10-15 s apart),
-# inside the normal hours (5:30 AM - 5:30 PM Central). Stops by itself once nothing is left,
+# around the clock (Nano lifted quiet hours for this catch-up). Stops by itself once nothing is left,
 # and the date check ends it after Jan 3. Delete this file when it's done.
 on:
   schedule:
@@ -33,8 +33,6 @@ jobs:
         run: |
           D=$(date -u -d "-6 hours" +%Y%m%d); HM=$(date -u -d "-6 hours" +%H%M)
           if [ "$D" -gt 20270103 ]; then echo "Past Jan 3 - done."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
-          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$HM" -lt 0530 ] || [ "$HM" -ge 1730 ]; }; then
-            echo "Quiet hours."; echo "skip=true" >> "$GITHUB_OUTPUT"; fi
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           b = json.load(open("docs/data/boxscores.json"))
