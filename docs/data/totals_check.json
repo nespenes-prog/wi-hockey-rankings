@@ -1,9 +1,9 @@
 {
  "summary": {
-  "games": 616,
+  "games": 617,
   "chances_vs_penalties": 445,
   "games_with_coincidentals": 194,
-  "shots_missing_period": 57,
+  "shots_missing_period": 59,
   "games_with_10_minute_misconducts": 44,
   "pp_more_goals_than_chances": 14,
   "shots_fewer_than_goals": 1
@@ -193,6 +193,43 @@
     "a: 4 chances vs 6 penalties by the other team",
     "h: 6 chances vs 9 penalties by the other team",
     "2 coincidental pair(s)"
+   ]
+  },
+  {
+   "gid": "45960365",
+   "date": "2026-12-30",
+   "game": "Sheboygan 9 @ D.C. Everest 1",
+   "pp": [
+    [
+     2,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "pens": [
+    3,
+    2
+   ],
+   "sog": [
+    [
+     14,
+     13,
+     7,
+     null
+    ],
+    [
+     6,
+     10,
+     5,
+     null
+    ]
+   ],
+   "flags": [
+    "a: shots missing for a period",
+    "h: shots missing for a period"
    ]
   },
   {
