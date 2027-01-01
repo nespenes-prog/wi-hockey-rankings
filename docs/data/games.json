@@ -419,18 +419,18 @@
 "rink": "Hudson Sports & Civic Center",
 "time": "6:00 PM"
 },
-"45891654": {
+"45891655": {
 "a": "9644992",
 "a_name": "Hudson",
-"ag": null,
+"ag": 4,
 "date": "2026-12-31",
-"final": false,
+"final": true,
 "g": "B",
 "h": "x9533766",
 "h_name": "Holy Angels",
-"hg": null,
-"id": "45891654",
-"ot": false,
+"hg": 5,
+"id": "45891655",
+"ot": true,
 "rink": "Richfield Ice Arena",
 "time": "2:00 PM"
 },
@@ -2951,7 +2951,7 @@
 "hg": 3,
 "id": "45905088",
 "ot": false,
-"rink": "Beaver Dam Family Center Ice Arena",
+"rink": "Beaver Dam Family Ice Center",
 "time": "10:00 AM"
 },
 "45905089": {
@@ -9471,7 +9471,7 @@
 "h_name": "D.C. Everest",
 "hg": 1,
 "id": "45960365",
-"ot": false,
+"ot": true,
 "rink": "Greenheck Turner Community Center (GTCC) - Weston, WI",
 "time": "2:30 PM"
 },
@@ -15632,16 +15632,16 @@
 "46041363": {
 "a": "9645409",
 "a_name": "Western Wisconsin",
-"ag": null,
+"ag": 3,
 "date": "2026-12-31",
-"final": false,
+"final": true,
 "g": "G",
 "h": "x9535045",
 "h_name": "Stillwater",
-"hg": null,
+"hg": 2,
 "id": "46041363",
-"ot": false,
-"rink": "St. Croix Valley Recreation Center",
+"ot": true,
+"rink": "St. Croix Valley Rec Center",
 "time": "3:00 PM"
 },
 "46041372": {
@@ -19106,7 +19106,7 @@
 "46063724": {
 "a": "9645412",
 "a_name": "Bay Area",
-"ag": 7,
+"ag": 6,
 "date": "2026-12-30",
 "final": true,
 "g": "G",
@@ -21104,5 +21104,20 @@
 "ot": false,
 "rink": "Community First Champion Center",
 "time": "7:00 PM"
+},
+"46132798": {
+"a": "9645056",
+"a_name": "Wisconsin Rapids",
+"ag": 8,
+"date": "2026-12-29",
+"final": true,
+"g": "B",
+"h": "9644968",
+"h_name": "Appleton United",
+"hg": 2,
+"id": "46132798",
+"ot": false,
+"rink": "Appleton Family Ice Center",
+"time": null
 }
 }
